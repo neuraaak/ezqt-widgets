@@ -18,7 +18,7 @@ ezqt_widgets/
 │   │             # ToggleIcon, ToggleSwitch
 │   └── shared/   # Animation constants, icon sizes, SVG bytes
 ├── types.py      # Public type aliases (IconSource, SizeType, etc.)
-├── cli/          # Click-based CLI (demo, docs, info, version)
+├── cli/          # Typer CLI (demo, docs, --version)
 └── utils/        # Internal utilities (URL fetching)
 ```
 
@@ -75,29 +75,30 @@ Centralisation prevents drift when tuning feel.
 ## 🔌 CLI architecture
 
 The CLI layer is entirely separate from the widget layer.
-It uses [Click](https://click.palletsprojects.com/) for command declaration and
+It uses Typer for command declaration and
 [Rich](https://rich.readthedocs.io/) for formatted terminal output.
 
 The entry point is registered in `pyproject.toml`:
 
 ```toml
 [project.scripts]
-ezqt-widgets = "ezqt_widgets.cli.main:cli"
+ezqt-widgets = "ezqt_widgets.cli.main:main"
 ```
 
-The CLI exposes four commands: `demo` (a group with `run` and `list` subcommands), `docs`, `info`, and `version`.
-The `demo` commands start the example scripts under `examples/` in a subprocess,
-keeping the CLI layer decoupled from the widget code at runtime.
+The CLI exposes `demo` (with `run` and `list` subcommands), `docs`, and the
+root `--version` option. The runner executes bundled example scripts through
+`runpy` and restores the working directory, arguments and import path afterwards.
+Both source checkouts and installed wheels include the example theme assets.
 
 ## ⚖️ Dependency choices
 
-| Dependency          | Reason                                                                           |
-| ------------------- | -------------------------------------------------------------------------------- |
-| `PySide6`           | Official LGPL Qt binding for Python; preferred over PyQt for licence flexibility |
-| `click`             | Declarative CLI; composable with groups and subcommands                          |
-| `rich`              | Rich terminal output without extra configuration                                 |
-| `PyYAML`            | Future-proof configuration loading                                               |
-| `typing_extensions` | Backports newer typing constructs to Python 3.11                                 |
+| Dependency | Reason                                                                           |
+| ---------- | -------------------------------------------------------------------------------- |
+| `PySide6`  | Official LGPL Qt binding for Python; preferred over PyQt for licence flexibility |
+| `typer`    | Typed commands, grouped options and Rich help                                    |
+| `ezplog`   | Logging framework and shared CLI dependencies                                    |
+| `rich`     | Rich terminal output without extra configuration                                 |
+| `PyYAML`   | YAML palettes for the bundled example themes                                     |
 
 ## 🔗 Relationship to the auto-generated architecture graph
 

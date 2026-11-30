@@ -4,7 +4,7 @@
 [![Python versions](https://img.shields.io/pypi/pyversions/ezqt-widgets?style=flat&logo=python&logoColor=white)](https://pypi.org/project/ezqt-widgets/)
 [![PyPI status](https://img.shields.io/pypi/status/ezqt-widgets?style=flat&logo=pypi&logoColor=white)](https://pypi.org/project/ezqt-widgets/)
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat&logo=github&logoColor=white)](LICENSE)
-[![CI](https://img.shields.io/github/actions/workflow/status/neuraaak/ezqt-widgets/publish-pypi.yml?style=flat&label=publish&logo=githubactions&logoColor=white)](https://github.com/neuraaak/ezqt-widgets/actions/workflows/publish-pypi.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/neuraaak/ezqt-widgets/01-ci.yml?style=flat&label=CI&logo=githubactions&logoColor=white)](https://github.com/neuraaak/ezqt-widgets/actions/workflows/01-ci.yml)
 [![Docs](https://img.shields.io/badge/docs-Github%20Pages-blue?style=flat&logo=materialformkdocs&logoColor=white)](https://neuraaak.github.io/ezqt-widgets/)
 [![uv](https://img.shields.io/badge/package%20manager-uv-DE5FE9?style=flat&logo=uv&logoColor=white)](https://github.com/astral-sh/uv)
 [![linter](https://img.shields.io/badge/linter-ruff-orange?style=flat&logo=ruff&logoColor=white)](https://github.com/astral-sh/ruff)
@@ -15,6 +15,8 @@
 **EzQt-Widgets** is a modern collection of custom and reusable Qt widgets for **PySide6** featuring advanced animated components, full type hints, and a simple API suitable for professional desktop applications.
 
 ## 📦 Installation
+
+Requires Python 3.13 or newer; Python 3.13 and 3.14 are tested.
 
 ```bash
 uv add ezqt-widgets
@@ -30,7 +32,7 @@ Or from source:
 
 ```bash
 git clone https://github.com/neuraaak/ezqt-widgets.git
-cd ezqt-widgets && uv sync --all-extras
+cd ezqt-widgets && uv sync --group dev
 ```
 
 ## 🚀 Quick Start
@@ -90,24 +92,23 @@ Full documentation is available online: **[neuraaak.github.io/ezqt-widgets](http
 
 ## 🧪 Testing
 
-Comprehensive test suite with 211+ test cases covering all widgets.
+The test suite covers widgets, CLI contracts and development tooling on Python 3.13 and 3.14.
 
 ```bash
 # Install dev dependencies
-uv sync --all-extras
+uv sync --group dev
 
 # Run all tests
-uv run pytest tests/
+uv run poe test
 
 # Run specific test types
-uv run python tests/run_tests.py --type unit
+uv run poe test-unit
 
 # With coverage
-uv run python tests/run_tests.py --coverage
+uv run poe test-ci
 
-# Using CLI
-ezqt test --unit
-ezqt test --coverage
+# Full quality gate
+uv run poe check
 ```
 
 See the **[Testing Guide](https://neuraaak.github.io/ezqt-widgets/guides/testing/)** for complete details.
@@ -120,14 +121,13 @@ For contributors and developers:
 # Clone and install in development mode
 git clone https://github.com/neuraaak/ezqt-widgets.git
 cd ezqt-widgets
-uv sync --all-extras
+uv sync --group dev
 
 # Install pre-commit hooks
 uv run pre-commit install
 
 # Verify CLI installation
-ezqt --version
-ezqt info
+uv run ezqt-widgets --version
 ```
 
 See the **[Development Guide](https://neuraaak.github.io/ezqt-widgets/guides/development/)** for detailed setup instructions.
@@ -180,10 +180,10 @@ See the **[Development Guide](https://neuraaak.github.io/ezqt-widgets/guides/dev
 ## 📦 Dependencies
 
 - **PySide6>=6.7.3,<7.0.0** – Qt for Python framework
-- **click>=8.2.1** – Command-line interface toolkit
+- **ezplog>=2.4.1** – Logging framework and CLI dependencies
+- **typer>=0.29.3** – Typed command-line interface
 - **rich>=13.0.0** – Terminal formatting and output
 - **PyYAML>=6.0** – YAML configuration support
-- **typing_extensions>=4.0.0** – Extended typing support
 
 ## 🔧 Quick API Reference
 
