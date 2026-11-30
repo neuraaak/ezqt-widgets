@@ -52,7 +52,8 @@ classifiers = [
 
 dependencies = [
     "PySide6>=6.7.3,<7.0.0",
-    "click>=8.2.1",
+    "ezplog>=2.4.1", # Logging framework and shared CLI dependencies
+    "typer>=0.29.3", # Typed commands and Rich help
     "rich>=13.0.0",
     "PyYAML>=6.0",
 ]
@@ -129,7 +130,7 @@ PyPI = "https://pypi.org/project/ezqt-widgets/"
 # ///////////////////////////////////////////////////////////////
 
 [project.scripts]
-ezqt-widgets = "ezqt_widgets.cli.main:cli"
+ezqt-widgets = "ezqt_widgets.cli.main:main"
 
 # ///////////////////////////////////////////////////////////////
 # ⚡ POE TASKS
@@ -180,6 +181,10 @@ default_item_type = "ref"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/ezqt_widgets"]
+
+# Ship the same demonstrations for editable and wheel installations.
+[tool.hatch.build.targets.wheel.force-include]
+"examples" = "ezqt_widgets/examples"
 
 [tool.hatch.build.targets.sdist]
 exclude = [

@@ -1,165 +1,53 @@
-# CLI reference
+# Command-line interface
 
-One-line description of the top-level `ezqt-widgets` command.
+The Typer CLI runs the bundled widget demonstrations and opens the documentation.
+It is installed with `ezqt-widgets` and is available outside the source checkout.
 
-The CLI is registered as the `ezqt-widgets` entry point in `pyproject.toml`:
-
-```toml
-[project.scripts]
-ezqt-widgets = "ezqt_widgets.cli.main:cli"
-```
-
-## 💻 Usage
+## Help and version
 
 ```bash
-ezqt-widgets [OPTIONS] COMMAND [ARGS]...
-```
-
-## ⚙️ Global options
-
-| Option      | Short | Description               |
-| ----------- | ----- | ------------------------- |
-| `--version` | `-v`  | Show the version and exit |
-| `--help`    | `-h`  | Show help and exit        |
-
-## 📋 Commands
-
-| Command   | Description                                          |
-| --------- | ---------------------------------------------------- |
-| `demo`    | Run and list interactive widget demos                |
-| `docs`    | Open the online documentation in the default browser |
-| `info`    | Display package information                          |
-| `version` | Display version information                          |
-
----
-
-## 🖥️ `ezqt-widgets demo` — Widget demos
-
-The `demo` command group exposes two subcommands: `run` and `list`.
-
-### `demo run` — Run widget examples
-
-```bash
-ezqt-widgets demo run [OPTIONS]
-```
-
-| Option      | Short | Description                                                                                    |
-| ----------- | ----- | ---------------------------------------------------------------------------------------------- |
-| `--all`     | `-a`  | Run all examples with the GUI launcher                                                         |
-| `--buttons` | `-b`  | Run button examples (`DateButton`, `IconButton`, `LoaderButton`)                               |
-| `--inputs`  | `-i`  | Run input examples (`AutoCompleteInput`, `PasswordInput`, `SearchInput`, `TabReplaceTextEdit`) |
-| `--labels`  | `-l`  | Run label examples (`ClickableTagLabel`, `FramedLabel`, `HoverLabel`, `IndicatorLabel`)        |
-| `--misc`    | `-m`  | Run misc examples (`CircularTimer`, `DraggableList`, `OptionSelector`, `ToggleSwitch`)         |
-| `--no-gui`  | —     | Run examples sequentially without the GUI launcher                                             |
-| `--verbose` | `-v`  | Verbose output                                                                                 |
-
-At least one category flag must be provided. Running `ezqt-widgets demo run` with no options prints usage information.
-
-### `demo list` — List available examples
-
-```bash
-ezqt-widgets demo list
-```
-
-Displays all available example scripts and their status.
-
-**Sample output:**
-
-```text
-📋 Available examples:
-========================================
-✅ _button
-✅ _input
-✅ _label
-✅ _misc
-✅ run_all_examples
-
-Total: 5 examples found
-```
-
----
-
-## 📖 `ezqt-widgets docs` — Open documentation
-
-Opens the online documentation website in the default browser.
-
-```bash
-ezqt-widgets docs
-```
-
-If a browser cannot be opened (e.g. in a headless environment), the documentation URL is printed to stdout instead.
-
----
-
-## ℹ️ `ezqt-widgets info` — Package information
-
-Displays information about the installed package.
-
-```bash
-ezqt-widgets info
-```
-
-**Sample output:**
-
-```text
-Package Information
-==================================================
-
-Version: 2.7.0
-Author:  Neuraaak
-URL:     https://github.com/neuraaak/ezqt-widgets
-Path:    /path/to/site-packages/ezqt_widgets
-Examples: 5 found
-```
-
----
-
-## 🔢 `ezqt-widgets version` — Version information
-
-```bash
-ezqt-widgets version [OPTIONS]
-```
-
-| Option   | Short | Description                      |
-| -------- | ----- | -------------------------------- |
-| `--full` | `-f`  | Display full version information |
-
----
-
-## 🧪 Examples
-
-```bash
-# Show installed version
+ezqt-widgets
+ezqt-widgets --help
 ezqt-widgets --version
-
-# Run all demos at once
-ezqt-widgets demo run --all
-
-# Run only button demos with verbose output
-ezqt-widgets demo run --buttons --verbose
-
-# Run multiple categories
-ezqt-widgets demo run --inputs --misc
-
-# List available demos
-ezqt-widgets demo list
-
-# Open online docs
-ezqt-widgets docs
-
-# Show package info
-ezqt-widgets info
-
-# Show full version details
-ezqt-widgets version --full
 ```
 
----
+`-h` and `-v` are aliases for `--help` and `--version` at the root.
+Running without a command displays the welcome panel and help.
 
-## Troubleshooting
+## Demonstrations
 
-| Issue                             | Solution                                                             |
-| --------------------------------- | -------------------------------------------------------------------- |
-| `ezqt-widgets: command not found` | Install with `pip install ezqt-widgets` or `pip install -e ".[dev]"` |
-| Examples not found                | Ensure the `examples/` directory exists at the repository root       |
-| `ImportError: PySide6`            | Install PySide6: `pip install "PySide6>=6.7.3"`                      |
+```bash
+ezqt-widgets demo list
+ezqt-widgets demo run --all
+ezqt-widgets demo run --buttons
+ezqt-widgets demo run --inputs
+ezqt-widgets demo run --labels
+ezqt-widgets demo run --misc
+```
+
+| Option      | Alias | Action                            |
+| ----------- | ----- | --------------------------------- |
+| `--all`     | `-a`  | Open the graphical launcher       |
+| `--buttons` | `-b`  | Run button examples               |
+| `--inputs`  | `-i`  | Run input examples                |
+| `--labels`  | `-l`  | Run label examples                |
+| `--misc`    | `-m`  | Run miscellaneous widget examples |
+| `--verbose` | `-v`  | Show detailed runner output       |
+
+Choose one category per invocation. Close its window to return to the shell.
+The demonstrations require a graphical desktop and include their theme assets.
+
+## Documentation
+
+```bash
+ezqt-widgets docs
+```
+
+Opens the online documentation in the default browser. If a browser cannot be
+opened, the command prints the documentation URL.
+
+## Exit codes
+
+- `0`: successful command or demonstration.
+- `1`: execution failure or interrupted command.
+- `2`: invalid command or options, including a missing demonstration category.

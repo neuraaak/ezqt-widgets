@@ -17,8 +17,6 @@ from __future__ import annotations
 # Local imports
 from ._demo import demo_group
 from ._docs import docs_command
-from ._info import info_command
-from ._version import version_command
 
 # ///////////////////////////////////////////////////////////////
 # PUBLIC API
@@ -27,6 +25,4 @@ from ._version import version_command
 __all__ = [
     "demo_group",
     "docs_command",
-    "info_command",
-    "version_command",
 ]
