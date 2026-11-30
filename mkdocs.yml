@@ -66,32 +66,38 @@ theme:
 
 nav:
   - Home: index.md
-  - Getting Started: getting-started.md
-  - User Guides:
+  - Get started: getting-started.md
+  - Guides:
       - guides/index.md
-      - Configuration: guides/configuration.md
-      - Style guide: guides/style-guide.md
-      - Development: guides/development.md
-      - Testing: guides/testing.md
+      - Choose a widget: guides/choose-widget.md
+      - Read values from input widgets: guides/read-input.md
+      - Show progress and notifications: guides/show-feedback.md
+      - Style widgets with QSS: guides/configuration.md
+      - Apply a light or dark theme to icons: guides/apply-theme.md
+      - Explore the bundled demos: examples/index.md
   - Concepts:
       - concepts/index.md
-      - Architecture: concepts/about-architecture.md
-  - API Reference:
+      - Widgets in a Qt application: concepts/qt-integration.md
+      - Styling and themes: concepts/styling.md
+  - Reference:
       - api/index.md
-      - Reference:
-          - Button: api/reference/button.md
-          - Input: api/reference/input.md
-          - Label: api/reference/label.md
-          - Misc: api/reference/misc.md
-          - Shared constants: api/reference/shared.md
-          - Full reference: api/reference/index.md
-  - CLI Reference:
-      - cli/index.md
-  - Examples:
-      - examples/index.md
-  - Architecture: architecture.md
-  - Coverage: coverage.md
-  - Changelog: changelog.md
+      - Button: api/reference/button.md
+      - Input: api/reference/input.md
+      - Label: api/reference/label.md
+      - Misc: api/reference/misc.md
+      - Shared constants: api/reference/shared.md
+      - QSS style reference: guides/style-guide.md
+      - CLI: cli/index.md
+      - Full API reference: api/reference/index.md
+  - Troubleshooting: troubleshooting.md
+  - FAQ: faq.md
+  - Release notes: changelog.md
+  - Contributing:
+      - Development: guides/development.md
+      - Testing: guides/testing.md
+      - About the architecture: concepts/about-architecture.md
+      - Dependency graph: architecture.md
+      - Coverage: coverage.md
 
 # ///////////////////////////////////////////////////////////////
 # PLUGINS

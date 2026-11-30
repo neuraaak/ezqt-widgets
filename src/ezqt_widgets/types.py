@@ -25,7 +25,7 @@ from __future__ import annotations
 # ///////////////////////////////////////////////////////////////
 # Standard library imports
 from collections.abc import Callable
-from typing import TYPE_CHECKING, Any, TypeAlias
+from typing import TYPE_CHECKING, Any
 
 # Third-party imports
 from PySide6.QtCore import QSize
@@ -44,7 +44,7 @@ if TYPE_CHECKING:
 # Icon Types
 # ------------------------------------------------
 
-IconSource: TypeAlias = QIcon | str | None
+IconSource = QIcon | str | None
 """Type alias for icon sources.
 
 Accepts:
@@ -59,9 +59,9 @@ Used by: IconButton, DateButton, LoaderButton, etc.
 """
 
 if TYPE_CHECKING:
-    IconSourceExtended: TypeAlias = QIcon | QPixmap | str | bytes | ThemeIcon | None
+    IconSourceExtended = QIcon | QPixmap | str | bytes | ThemeIcon | None
 else:
-    IconSourceExtended: TypeAlias = QIcon | QPixmap | str | bytes | None
+    IconSourceExtended = QIcon | QPixmap | str | bytes | None
 """Type alias for extended icon sources (includes QPixmap, ThemeIcon, and bytes).
 
 Accepts:
@@ -80,7 +80,7 @@ Used by: ToggleIcon, HoverLabel, ThemeIcon, IconButton, LoaderButton,
 # Size Types
 # ------------------------------------------------
 
-SizeType: TypeAlias = QSize | tuple[int, int]
+SizeType = QSize | tuple[int, int]
 """Type alias for size specifications.
 
 Accepts:
@@ -94,7 +94,7 @@ Used by: IconButton, widget sizing, etc.
 # Color Types
 # ------------------------------------------------
 
-ColorType: TypeAlias = QColor | str
+ColorType = QColor | str
 """Type alias for color specifications.
 
 Accepts:
@@ -108,7 +108,7 @@ Used by: Widgets with custom painting (ToggleSwitch, CircularTimer, etc.)
 # Widget Types
 # ------------------------------------------------
 
-WidgetParent: TypeAlias = QWidget | None
+WidgetParent = QWidget | None
 """Type alias for widget parent parameter.
 
 Accepts:
@@ -122,7 +122,7 @@ Used by: All widget constructors.
 # Animation Types
 # ------------------------------------------------
 
-AnimationDuration: TypeAlias = int
+AnimationDuration = int
 """Type alias for animation duration in milliseconds.
 
 Used by: Widgets with animations (ToggleSwitch, LoaderButton, etc.)
@@ -132,13 +132,13 @@ Used by: Widgets with animations (ToggleSwitch, LoaderButton, etc.)
 # Callback Types
 # ------------------------------------------------
 
-EventCallback: TypeAlias = Callable[[], None]
+EventCallback = Callable[[], None]
 """Type alias for event callbacks without parameters.
 
 Used by: Click handlers, event callbacks, etc.
 """
 
-ValueCallback: TypeAlias = Callable[[Any], None]
+ValueCallback = Callable[[Any], None]
 """Type alias for value change callbacks.
 
 Used by: Signal handlers, value change callbacks, etc.

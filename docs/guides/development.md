@@ -1,51 +1,54 @@
 # How to set up a development environment
 
-Set up a local environment to contribute to `ezqt-widgets`.
+Use Python 3.14 for development and retain compatibility with Python 3.13.
+Install uv and Git, then run:
 
-## 🔧 Prerequisites
+```bash
+git clone https://github.com/neuraaak/ezqt-widgets.git
+cd ezqt-widgets
+uv sync --frozen --group dev
+uv run pre-commit install
+uv run poe check
+```
 
-- Python >= 3.11 ([python.org](https://www.python.org/downloads/))
-- [uv](https://docs.astral.sh/uv/) installed (`pip install uv`)
-- [git](https://git-scm.com/) installed
+Dependencies and Poe tasks live in `pyproject.toml`. Development groups include
+the test and documentation groups; they are not published as package extras.
+The requirements files mirror these declarations for pip-based installations.
 
-## 📝 Steps
+## Daily commands
 
-1. Clone the repository.
+| Command               | Purpose                                                            |
+| --------------------- | ------------------------------------------------------------------ |
+| `uv run poe check`    | Format check, lint, both type checkers, import contracts and tests |
+| `uv run poe format`   | Format source and tests                                            |
+| `uv run poe lint-fix` | Apply lint fixes                                                   |
+| `uv run poe security` | Bandit and dependency vulnerability audit                          |
+| `uv run poe test-ci`  | Full tests with a 70% coverage gate                                |
+| `uv run poe version`  | Synchronize `_version.py` from `pyproject.toml`                    |
+| `uv run poe build`    | Build wheel and source distribution                                |
 
-   ```bash
-   git clone https://github.com/neuraaak/ezqt-widgets.git
-   cd ezqt-widgets
-   ```
+Public widget methods and signals retain Qt camelCase conventions. Internal
+methods and Python properties use snake_case. Comments, Google-style docstrings,
+CLI help and documentation are written in English. Python modules retain the
+section markers and import grouping used throughout the source tree.
 
-2. Create a virtual environment and install all dependencies.
+## Documentation
 
-    === "uv"
+```bash
+uv run poe docs-coverage
+uv run poe docs-build
+uv run poe docs
+```
 
-        ```bash
-        uv sync --extra dev
-        ```
+The coverage report is a documentation input. `docs-build` refreshes the
+architecture graph and builds the site in strict mode. Release history is
+generated from commits by the documentation workflow; reference pages describe
+the current API and commands.
 
-    === "pip"
+## CI and release
 
-        ```bash
-        pip install -e ".[dev]"
-        ```
+The numbered workflows run the same Poe tasks and test Python 3.13 and 3.14.
+Release tags are immutable. Configure the PyPI trusted publisher for
+`03-publish.yml` and the `pypi` environment before publishing.
 
-   You should see all packages resolved and installed from the lockfile.
-
-3. Install pre-commit hooks.
-
-   ```bash
-   uv run pre-commit install
-   ```
-
-   You should see `pre-commit installed at .git/hooks/pre-commit`.
-
-## ✅ Result
-
-You now have a working development environment. Run `uv run pytest` to verify the test suite passes.
-
-## ➡️ Next steps
-
-- [How to run and write tests](testing.md)
-- [API Reference](../api/index.md)
+See [Testing](testing.md) and the [API reference](../api/index.md).

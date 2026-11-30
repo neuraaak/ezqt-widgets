@@ -17,9 +17,10 @@ import os
 import runpy
 import sys
 from pathlib import Path
+from typing import Annotated
 
 # Third-party imports
-import click
+import typer
 
 # ///////////////////////////////////////////////////////////////
 # CLASSES
@@ -58,22 +59,15 @@ class ExampleRunner:
         Raises:
             FileNotFoundError: If the examples directory cannot be found.
         """
-        # First priority: examples in the project root
-        package_dir = Path(__file__).parent.parent.parent
-        examples_dir = package_dir / "examples"
-
-        if examples_dir.exists():
-            return examples_dir
-
-        # Second priority: examples inside the package (ezqt_widgets/examples/)
-        package_examples = Path(__file__).parent.parent / "examples"
-        if package_examples.exists():
-            return package_examples
-
-        # Fallback: try to find examples in the current directory
-        current_examples = Path.cwd() / "examples"
-        if current_examples.exists():
-            return current_examples
+        module_path = Path(__file__).resolve()
+        candidates = (
+            module_path.parents[2] / "examples",
+            module_path.parents[4] / "examples",
+            Path.cwd() / "examples",
+        )
+        for directory in candidates:
+            if (directory / "run_all_examples.py").is_file():
+                return directory
 
         raise FileNotFoundError("Examples directory not found")
 
@@ -87,7 +81,7 @@ class ExampleRunner:
             True if execution was successful, False otherwise.
         """
         if self.verbose:
-            click.echo(f"🚀 Running: {example_path.name}")
+            typer.echo(f"🚀 Running: {example_path.name}")
 
         try:
             # Change to the examples directory to ensure relative imports work
@@ -104,13 +98,13 @@ class ExampleRunner:
             return True
 
         except SystemExit as exc:
-            code = exc.code if isinstance(exc.code, int) else 1
+            code = 0 if exc.code is None else exc.code
             if code != 0:
-                click.echo(f"❌ Error running {example_path.name}: exit {code}")
+                typer.echo(f"❌ Error running {example_path.name}: exit {code}")
                 return False
             return True
         except Exception as e:
-            click.echo(f"❌ Exception running {example_path.name}: {e}")
+            typer.echo(f"❌ Exception running {example_path.name}: {e}")
             return False
         finally:
             os.chdir(original_cwd)
@@ -128,7 +122,13 @@ class ExampleRunner:
             List of paths to available example files.
         """
         examples: list[Path] = []
-        for pattern in ["_*.py", "run_all_examples.py"]:
+        for pattern in [
+            "_button.py",
+            "_input.py",
+            "_label.py",
+            "_misc.py",
+            "run_all_examples.py",
+        ]:
             examples.extend(self.examples_dir.glob(pattern))
         return sorted(examples)
 
@@ -153,7 +153,7 @@ class ExampleRunner:
             if example_path.exists():
                 return self._execute_example(example_path)
 
-        click.echo(f"❌ Example not found: {example_name}")
+        typer.echo(f"❌ Example not found: {example_name}")
         return False
 
     def run_all_examples(self, use_gui_launcher: bool = True) -> bool:
@@ -170,7 +170,7 @@ class ExampleRunner:
             launcher_path = self.examples_dir / "run_all_examples.py"
             if launcher_path.exists():
                 return self._execute_example(launcher_path)
-            click.echo("⚠️  GUI launcher not found, running examples sequentially")
+            typer.echo("⚠️  GUI launcher not found, running examples sequentially")
             use_gui_launcher = False
 
         # Run each example sequentially
@@ -183,16 +183,16 @@ class ExampleRunner:
         success_count = 0
 
         for example in examples:
-            click.echo(f"\n{'=' * 50}")
-            click.echo(f"🚀 Running: {example}")
-            click.echo(f"{'=' * 50}")
+            typer.echo(f"\n{'=' * 50}")
+            typer.echo(f"🚀 Running: {example}")
+            typer.echo(f"{'=' * 50}")
 
             if self.run_example(example):
                 success_count += 1
             else:
-                click.echo(f"❌ Failed to run: {example}")
+                typer.echo(f"❌ Failed to run: {example}")
 
-        click.echo(f"\n✅ Successfully ran {success_count}/{len(examples)} examples")
+        typer.echo(f"\n✅ Successfully ran {success_count}/{len(examples)} examples")
         return success_count == len(examples)
 
     def list_examples(self) -> None:
@@ -200,17 +200,17 @@ class ExampleRunner:
         examples = self.get_available_examples()
 
         if not examples:
-            click.echo("❌ No examples found")
+            typer.echo("❌ No examples found")
             return
 
-        click.echo("📋 Available examples:")
-        click.echo("=" * 40)
+        typer.echo("📋 Available examples:")
+        typer.echo("=" * 40)
 
         for example in examples:
             status = "✅" if example.exists() else "❌"
-            click.echo(f"{status} {example.stem}")
+            typer.echo(f"{status} {example.stem}")
 
-        click.echo(f"\nTotal: {len(examples)} examples found")
+        typer.echo(f"\nTotal: {len(examples)} examples found")
 
 
 # ///////////////////////////////////////////////////////////////
@@ -238,8 +238,8 @@ def run_example_by_category(category: str, verbose: bool = False) -> bool:
     }
 
     if category not in category_mapping:
-        click.echo(f"❌ Unknown category: {category}")
-        click.echo(f"Available categories: {', '.join(category_mapping.keys())}")
+        typer.echo(f"❌ Unknown category: {category}")
+        typer.echo(f"Available categories: {', '.join(category_mapping.keys())}")
         return False
 
     return runner.run_example(category_mapping[category])
@@ -270,97 +270,71 @@ def list_available_examples() -> None:
 # ///////////////////////////////////////////////////////////////
 
 
-@click.group(name="demo", help="Run and list demo examples")
-def demo_group() -> None:
-    """Demo command group."""
+demo_group = typer.Typer(help="Run and list demo examples", no_args_is_help=True)
 
 
-@demo_group.command(name="run", help="Run widget examples")
-@click.option(
-    "--all", "-a", "run_all", is_flag=True, help="Run all examples with GUI launcher"
-)
-@click.option(
-    "--buttons",
-    "-b",
-    is_flag=True,
-    help="Run button examples (DateButton, IconButton, LoaderButton)",
-)
-@click.option(
-    "--inputs",
-    "-i",
-    is_flag=True,
-    help="Run input examples (AutoComplete, Password, Search, TabReplace)",
-)
-@click.option(
-    "--labels",
-    "-l",
-    is_flag=True,
-    help="Run label examples (ClickableTag, Framed, Hover, Indicator)",
-)
-@click.option(
-    "--misc",
-    "-m",
-    is_flag=True,
-    help="Run misc examples (CircularTimer, DraggableList, OptionSelector, ToggleIcon, ToggleSwitch)",
-)
-@click.option(
-    "--verbose", "-v", is_flag=True, help="Verbose output with detailed information"
-)
+@demo_group.command("run", help="Run widget examples")
 def run_command(
-    run_all: bool,
-    buttons: bool,
-    inputs: bool,
-    labels: bool,
-    misc: bool,
-    verbose: bool,
+    run_all: Annotated[
+        bool, typer.Option("--all", "-a", help="Run all examples with GUI launcher")
+    ] = False,
+    buttons: Annotated[
+        bool, typer.Option("--buttons", "-b", help="Run button examples")
+    ] = False,
+    inputs: Annotated[
+        bool, typer.Option("--inputs", "-i", help="Run input examples")
+    ] = False,
+    labels: Annotated[
+        bool, typer.Option("--labels", "-l", help="Run label examples")
+    ] = False,
+    misc: Annotated[
+        bool, typer.Option("--misc", "-m", help="Run misc examples")
+    ] = False,
+    verbose: Annotated[
+        bool, typer.Option("--verbose", "-v", help="Show detailed output")
+    ] = False,
 ) -> None:
     """Run EzQt Widgets examples."""
     options_selected = any([run_all, buttons, inputs, labels, misc])
 
     if not options_selected:
-        click.echo("❌ Please specify which examples to run.")
-        click.echo("\n📋 Available options:")
-        click.echo("  --all, -a        Run all examples with GUI launcher")
-        click.echo("  --buttons, -b    Run button examples")
-        click.echo("  --inputs, -i     Run input examples")
-        click.echo("  --labels, -l     Run label examples")
-        click.echo("  --misc, -m       Run misc examples")
-        click.echo("\n💡 Example: ezqt run --buttons")
-        return
+        raise typer.BadParameter(
+            "Choose --all, --buttons, --inputs, --labels or --misc."
+        )
 
     if verbose:
-        click.echo("🔍 Verbose mode enabled")
+        typer.echo("🔍 Verbose mode enabled")
 
     success = True
 
     if run_all:
-        click.echo("🎯 Running all examples...")
+        typer.echo("🎯 Running all examples...")
         success = run_all_examples(use_gui=True, verbose=verbose)
 
     elif buttons:
-        click.echo("🎛️  Running button examples...")
+        typer.echo("🎛️  Running button examples...")
         success = run_example_by_category("buttons", verbose)
 
     elif inputs:
-        click.echo("⌨️  Running input examples...")
+        typer.echo("⌨️  Running input examples...")
         success = run_example_by_category("inputs", verbose)
 
     elif labels:
-        click.echo("🏷️  Running label examples...")
+        typer.echo("🏷️  Running label examples...")
         success = run_example_by_category("labels", verbose)
 
     elif misc:
-        click.echo("🔧 Running misc examples...")
+        typer.echo("🔧 Running misc examples...")
         success = run_example_by_category("misc", verbose)
 
     if success:
-        click.echo("✅ Examples completed successfully!")
+        typer.echo("✅ Examples completed successfully!")
     else:
-        click.echo("❌ Some examples failed to run.")
-        raise SystemExit(1)
+        typer.echo("❌ Some examples failed to run.")
+        raise typer.Exit(1)
 
 
-@demo_group.command(name="list", help="List available examples")
+@demo_group.command("list", help="List available examples")
 def list_command() -> None:
     """List available examples."""
     list_available_examples()

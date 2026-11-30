@@ -1,11 +1,14 @@
 # Concepts
 
-Design rationale, architectural decisions, and background understanding for `ezqt-widgets`.
+The notions you need to use `ezqt-widgets` well. These pages explain how the widgets behave; for step-by-step help, see the [Guides](../guides/index.md).
 
 !!! abstract "About this section"
-These pages explain _why_ `ezqt-widgets` works the way it does.
-They are not instructions — for task-oriented help, see [Guides](../guides/index.md).
+    Each page explains one notion in a few paragraphs and links to the tasks that use it.
+    They contain no instructions.
 
-| Page                                            | Description                                                               |
-| ----------------------------------------------- | ------------------------------------------------------------------------- |
-| [About the architecture](about-architecture.md) | Module structure, design principles, CLI design, and dependency rationale |
+| Page                                             | What it explains                                                             |
+| ------------------------------------------------ | ---------------------------------------------------------------------------- |
+| [Widgets in a Qt application](qt-integration.md) | The `QApplication`, widget ownership, signals, properties and the GUI thread |
+| [Styling and themes](styling.md)                 | What QSS controls, which colors are painted, and how icon themes work        |
+
+Contributors looking for the package structure and design rationale should read [About the architecture](about-architecture.md), listed under **Contributing**.

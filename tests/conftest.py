@@ -15,12 +15,16 @@ from __future__ import annotations
 # IMPORTS
 # ///////////////////////////////////////////////////////////////
 # Standard library imports
+import os
 import sys
 
 # Third-party imports
 import pytest
 from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import QApplication
+
+# Keep local tests and CI independent of a graphical desktop.
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 # ///////////////////////////////////////////////////////////////
 # FIXTURES

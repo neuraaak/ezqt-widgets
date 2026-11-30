@@ -16,13 +16,12 @@ from __future__ import annotations
 # IMPORTS
 # ///////////////////////////////////////////////////////////////
 # Standard library imports
-from typing import Any
+from typing import Any, override
 
 # Third-party imports
 from PySide6.QtCore import QSize, Qt, Signal
 from PySide6.QtGui import QColor, QIcon, QPainter, QPixmap
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QSizePolicy, QToolButton
-from typing_extensions import override
 
 # Local imports
 from ...types import IconSourceExtended, SizeType, WidgetParent

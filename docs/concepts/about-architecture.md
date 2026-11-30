@@ -18,7 +18,7 @@ ezqt_widgets/
 │   │             # ToggleIcon, ToggleSwitch
 │   └── shared/   # Animation constants, icon sizes, SVG bytes
 ├── types.py      # Public type aliases (IconSource, SizeType, etc.)
-├── cli/          # Click-based CLI (demo, docs, info, version)
+├── cli/          # Typer CLI (demo, docs, --version)
 └── utils/        # Internal utilities (URL fetching)
 ```
 
@@ -40,10 +40,11 @@ Each widget is a self-contained unit with no runtime dependency on any other *do
 with one deliberate exception: `ThemeIcon`.
 
 All widgets that expose an icon (`IconButton`, `ToggleIcon`, `LoaderButton`, `SearchInput`, …) use `ThemeIcon`
-as their shared icon primitive. This is intentional: `ThemeIcon` acts as a synchronisation point with
-[`ezqt-app`](https://github.com/Neuraaak/ezqt-app), a companion library that manages application-wide theming.
-When `ezqt-app` switches theme, every icon rendered through `ThemeIcon` updates automatically, regardless of
-which widget hosts it.
+as their shared icon primitive. This is intentional: `ThemeIcon` gives every widget the same
+recoloring rule and the same `setTheme(theme)` entry point. Theme changes are explicit: the library
+does not detect the application theme. The host application, or a companion library such as
+[`ezqt-app`](https://github.com/Neuraaak/ezqt-app), calls `setTheme()` on each widget or icon when
+its theme changes.
 
 The independence guarantee therefore holds at the *domain-widget* level (a `ToggleSwitch` never imports a
 `DateButton`), but `ThemeIcon` is a shared infrastructure widget, not a domain widget.
@@ -51,9 +52,9 @@ This distinction eliminates cascading breakage between functional widgets while 
 icon theming across the whole widget set.
 
 **Qt-native patterns.**
-Widgets use `QProperty`, `Signal/Slot`, and `QPropertyAnimation` rather than custom event loops or timers.
-Using Qt's own primitives means widgets compose naturally with any PySide6 application and respond correctly
-to the Qt event model — pause, resume, and destroy behave as expected.
+Widgets use Qt signals, Python properties, `QPropertyAnimation` and `QTimer` rather than custom event loops
+or threads. Using Qt's own primitives means widgets compose naturally with any PySide6 application and run
+on the Qt event loop of the GUI thread.
 
 **Typed API.**
 All public constructors and methods carry type annotations, and the package ships `py.typed`.
@@ -61,7 +62,9 @@ Type safety was prioritised because desktop GUI code tends to evolve slowly with
 a type checker catches parameter mistakes that might otherwise surface only at runtime.
 
 **QSS compatibility.**
-Every widget exposes a `refreshStyle()` method and responds to `setStyleSheet()`.
+Most widgets expose a `refreshStyle()` method and respond to `setStyleSheet()`.
+Colors painted with `QPainter` and stylesheets that a widget sets on itself are outside this contract;
+the [QSS style reference](../guides/style-guide.md#styling-limits) lists them.
 Qt's style system is powerful but fragile: dynamic property changes require re-polishing to take effect.
 The `refreshStyle()` contract makes this explicit and repeatable without each consumer needing to remember
 to call `style().unpolish()` / `style().polish()`.
@@ -75,29 +78,30 @@ Centralisation prevents drift when tuning feel.
 ## 🔌 CLI architecture
 
 The CLI layer is entirely separate from the widget layer.
-It uses [Click](https://click.palletsprojects.com/) for command declaration and
+It uses Typer for command declaration and
 [Rich](https://rich.readthedocs.io/) for formatted terminal output.
 
 The entry point is registered in `pyproject.toml`:
 
 ```toml
 [project.scripts]
-ezqt-widgets = "ezqt_widgets.cli.main:cli"
+ezqt-widgets = "ezqt_widgets.cli.main:main"
 ```
 
-The CLI exposes four commands: `demo` (a group with `run` and `list` subcommands), `docs`, `info`, and `version`.
-The `demo` commands start the example scripts under `examples/` in a subprocess,
-keeping the CLI layer decoupled from the widget code at runtime.
+The CLI exposes `demo` (with `run` and `list` subcommands), `docs`, and the
+root `--version` option. The runner executes bundled example scripts through
+`runpy` and restores the working directory, arguments and import path afterwards.
+Both source checkouts and installed wheels include the example theme assets.
 
 ## ⚖️ Dependency choices
 
-| Dependency          | Reason                                                                           |
-| ------------------- | -------------------------------------------------------------------------------- |
-| `PySide6`           | Official LGPL Qt binding for Python; preferred over PyQt for licence flexibility |
-| `click`             | Declarative CLI; composable with groups and subcommands                          |
-| `rich`              | Rich terminal output without extra configuration                                 |
-| `PyYAML`            | Future-proof configuration loading                                               |
-| `typing_extensions` | Backports newer typing constructs to Python 3.11                                 |
+| Dependency | Reason                                                                           |
+| ---------- | -------------------------------------------------------------------------------- |
+| `PySide6`  | Official LGPL Qt binding for Python; preferred over PyQt for licence flexibility |
+| `typer`    | Typed commands, grouped options and Rich help                                    |
+| `ezplog`   | Logging framework and shared CLI dependencies                                    |
+| `rich`     | Rich terminal output without extra configuration                                 |
+| `PyYAML`   | YAML palettes for the bundled example themes                                     |
 
 ## 🔗 Relationship to the auto-generated architecture graph
 

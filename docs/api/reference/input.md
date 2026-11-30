@@ -71,14 +71,14 @@ A `QWidget` containing a `QLineEdit` in password mode, an optional colored stren
 
 **Constructor parameters:**
 
-| Parameter             | Type                              | Default         | Description                                              |
-| --------------------- | --------------------------------- | --------------- | -------------------------------------------------------- |
-| `parent`              | `QWidget \| None`                 | `None`          | Parent widget                                            |
-| `show_strength`       | `bool`                            | `True`          | Whether to display the strength progress bar             |
-| `strength_bar_height` | `int`                             | `3`             | Height of the strength bar in pixels                     |
-| `show_icon`           | `QIcon \| QPixmap \| str \| None` | icons8 URL      | Icon displayed when the password is hidden (eye-open)    |
-| `hide_icon`           | `QIcon \| QPixmap \| str \| None` | icons8 URL      | Icon displayed when the password is visible (eye-closed) |
-| `icon_size`           | `QSize \| tuple[int, int]`        | `QSize(16, 16)` | Size of the toggle icon                                  |
+| Parameter             | Type                                                    | Default              | Description                                              |
+| --------------------- | ------------------------------------------------------- | -------------------- | -------------------------------------------------------- |
+| `parent`              | `QWidget \| None`                                       | `None`               | Parent widget                                            |
+| `show_strength`       | `bool`                                                  | `True`               | Whether to display the strength progress bar             |
+| `strength_bar_height` | `int`                                                   | `3`                  | Height of the strength bar in pixels                     |
+| `show_icon`           | `QIcon \| QPixmap \| str \| bytes \| ThemeIcon \| None` | Built-in eye SVG     | Icon displayed when the password is hidden (eye-open)    |
+| `hide_icon`           | `QIcon \| QPixmap \| str \| bytes \| ThemeIcon \| None` | Built-in eye-off SVG | Icon displayed when the password is visible (eye-closed) |
+| `icon_size`           | `QSize \| tuple[int, int]`                              | `QSize(16, 16)`      | Size of the toggle icon                                  |
 
 **Properties:**
 
@@ -93,11 +93,11 @@ A `QWidget` containing a `QLineEdit` in password mode, an optional colored stren
 
 **Methods:**
 
-| Method             | Signature             | Description                                         |
-| ------------------ | --------------------- | --------------------------------------------------- |
-| `togglePassword()` | `() -> None`          | Switches the echo mode and updates the toggle icon  |
-| `updateStrength()` | `(text: str) -> None` | Recalculates the strength score and updates the bar |
-| `refreshStyle()`   | `() -> None`          | Triggers a repaint                                  |
+| Method             | Signature              | Description                                         |
+| ------------------ | ---------------------- | --------------------------------------------------- |
+| `togglePassword()` | `() -> None`           | Switches the echo mode and updates the toggle icon  |
+| `updateStrength()` | `(text: str) -> None`  | Recalculates the strength score and updates the bar |
+| `setTheme()`       | `(theme: str) -> None` | Recolors the toggle icons for `"dark"` or `"light"` |
 
 **Strength score:**
 
@@ -169,6 +169,7 @@ A `QLineEdit` subclass that maintains a submission history navigable with the Up
 | `getHistory()`   | `() -> list[str]`                   | Returns a copy of the current history list                                 |
 | `clearHistory()` | `() -> None`                        | Empties the history and resets the navigation index                        |
 | `setHistory()`   | `(history_list: list[str]) -> None` | Replaces history with the provided list, trimmed to `max_history`          |
+| `setTheme()`     | `(theme: str) -> None`              | Recolors the search icon for `"dark"` or `"light"`                         |
 | `refreshStyle()` | `() -> None`                        | Re-applies the QSS stylesheet                                              |
 
 **Keyboard navigation:**
@@ -289,11 +290,11 @@ A composite `QWidget` combining a `QLineEdit` and a folder icon button that open
 
 **Methods:**
 
-| Method           | Signature              | Description                                                       |
-| ---------------- | ---------------------- | ----------------------------------------------------------------- |
-| `clear()`        | `() -> None`           | Clears the current path from the `QLineEdit`                      |
-| `setTheme()`     | `(theme: str) -> None` | Updates the folder icon color; connect to a `themeChanged` signal |
-| `refreshStyle()` | `() -> None`           | Re-applies the QSS stylesheet                                     |
+| Method           | Signature              | Description                                                                 |
+| ---------------- | ---------------------- | --------------------------------------------------------------------------- |
+| `clear()`        | `() -> None`           | Clears the current path from the `QLineEdit`                                |
+| `setTheme()`     | `(theme: str) -> None` | Updates the folder icon color; call it when your application switches theme |
+| `refreshStyle()` | `() -> None`           | Re-applies the QSS stylesheet                                               |
 
 **Behavior notes:**
 

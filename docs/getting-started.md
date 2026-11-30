@@ -4,7 +4,7 @@ By the end of this tutorial you will have `ezqt-widgets` installed and have run 
 
 ## 🔧 Prerequisites
 
-- Python >= 3.11 ([python.org](https://www.python.org/downloads/))
+- Python >= 3.13 ([python.org](https://www.python.org/downloads/))
 - Internet access to install from PyPI
 
 ## Step 1 — Install EzQt Widgets

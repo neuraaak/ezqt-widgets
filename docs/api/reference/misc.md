@@ -12,7 +12,7 @@ A `QWidget` that draws an animated arc representing elapsed time. The arc grows 
 
 | Signal           | Signature | Emitted when                                          |
 | ---------------- | --------- | ----------------------------------------------------- |
-| `timerReset`     | `()`      | `resetTimer()` is called                              |
+| `timerReset`     | `()`      | `reset()` runs, including from `start()` and `stop()` |
 | `clicked`        | `()`      | The widget is clicked                                 |
 | `cycleCompleted` | `()`      | One full cycle ends (whether or not `loop` is `True`) |
 
@@ -45,10 +45,13 @@ A `QWidget` that draws an animated arc representing elapsed time. The arc grows 
 
 | Method           | Signature    | Description                                                 |
 | ---------------- | ------------ | ----------------------------------------------------------- |
-| `startTimer()`   | `() -> None` | Starts the animation from the current elapsed position      |
-| `stopTimer()`    | `() -> None` | Stops the animation and resets elapsed to 0                 |
-| `resetTimer()`   | `() -> None` | Resets elapsed to 0 and emits `timerReset` without stopping |
-| `refreshStyle()` | `() -> None` | Re-applies the QSS stylesheet                               |
+| `start()`        | `() -> None` | Resets elapsed to 0, then starts the animation              |
+| `stop()`         | `() -> None` | Stops the animation and resets elapsed to 0                 |
+| `reset()`        | `() -> None` | Resets elapsed to 0 and emits `timerReset` without stopping |
+| `refreshStyle()` | `() -> None` | Re-polishes the widget and repaints it                      |
+
+The arc and inner circle are painted with `ring_color` and `node_color`.
+QSS rules do not change these colors; set the properties instead.
 
 **Example:**
 
@@ -60,8 +63,8 @@ app = QApplication([])
 
 timer = CircularTimer(duration=10000, ring_color="#0078d4", loop=True)
 timer.cycleCompleted.connect(lambda: print("cycle done"))
-timer.clicked.connect(timer.resetTimer)
-timer.startTimer()
+timer.clicked.connect(timer.reset)
+timer.start()
 timer.show()
 
 app.exec()
@@ -106,8 +109,8 @@ A `QFrame` representing a single item in a `DraggableList`. It embeds a `HoverLa
 | `refreshStyle()` | `() -> None` | Re-applies the QSS stylesheet |
 
 !!! note "Usage with DraggableList"
-`DraggableItem` is designed to be managed by `DraggableList`.
-Use `DraggableList.addItem()` rather than instantiating `DraggableItem` directly in most cases.
+    `DraggableItem` is designed to be managed by `DraggableList`.
+    Use `DraggableList.addItem()` rather than instantiating `DraggableItem` directly in most cases.
 
 ::: ezqt_widgets.widgets.misc.draggable_list.DraggableItem
 
@@ -265,16 +268,18 @@ app.exec()
 
 ## ThemeIcon
 
-A `QIcon` subclass that recolors itself to white (dark theme) or black (light theme) when the active theme changes. Custom colors for each theme can be specified.
+A `QIcon` subclass that renders its source in white for the `"dark"` theme and in black for the `"light"` theme. Custom colors for each theme can be specified; when only one is given, the other is its RGB inverse.
+
+The icon does not detect application theme changes. Call `setTheme()`, or set the `theme` property, whenever your application switches theme.
 
 **Constructor parameters:**
 
-| Parameter     | Type                      | Default  | Description                                       |
-| ------------- | ------------------------- | -------- | ------------------------------------------------- |
-| `icon`        | `QIcon \| QPixmap \| str` | —        | Source icon (required); `None` raises `TypeError` |
-| `theme`       | `str`                     | `"dark"` | Initial theme: `"dark"` or `"light"`              |
-| `dark_color`  | `QColor \| str \| None`   | `None`   | Color applied in dark theme; defaults to white    |
-| `light_color` | `QColor \| str \| None`   | `None`   | Color applied in light theme; defaults to black   |
+| Parameter     | Type                               | Default  | Description                                                                        |
+| ------------- | ---------------------------------- | -------- | ---------------------------------------------------------------------------------- |
+| `icon`        | `QIcon \| QPixmap \| str \| bytes` | —        | Source icon (required); `None` raises `TypeError`                                  |
+| `theme`       | `str`                              | `"dark"` | Initial theme: `"dark"` or `"light"`                                               |
+| `dark_color`  | `QColor \| str \| None`            | `None`   | Color applied in dark theme; defaults to white, or to the inverse of `light_color` |
+| `light_color` | `QColor \| str \| None`            | `None`   | Color applied in light theme; defaults to black, or to the inverse of `dark_color` |
 
 **Properties:**
 
@@ -416,12 +421,12 @@ A `QWidget` that renders an animated toggle switch with a sliding circle. Clicki
 
 **Methods:**
 
-| Method           | Signature    | Description                         |
-| ---------------- | ------------ | ----------------------------------- |
-| `toggle()`       | `() -> None` | Inverts the current `checked` state |
-| `refreshStyle()` | `() -> None` | Re-applies the QSS stylesheet       |
+| Method           | Signature    | Description                            |
+| ---------------- | ------------ | -------------------------------------- |
+| `toggle()`       | `() -> None` | Inverts the current `checked` state    |
+| `refreshStyle()` | `() -> None` | Re-polishes the widget and repaints it |
 
-**Default colors (not configurable via constructor):**
+**Painted colors (fixed; no public setter):**
 
 | Element    | Off state            | On state             |
 | ---------- | -------------------- | -------------------- |
@@ -429,7 +434,7 @@ A `QWidget` that renders an animated toggle switch with a sliding circle. Clicki
 | Circle     | `rgb(255, 255, 255)` | `rgb(255, 255, 255)` |
 | Border     | `rgb(52, 59, 72)`    | `rgb(52, 59, 72)`    |
 
-Apply a QSS stylesheet to the parent or the application to override these colors.
+These colors are painted directly and are not read from QSS. A stylesheet can change the area around the switch, but not its track, circle or border colors.
 
 **Example:**
 
@@ -507,6 +512,11 @@ level = NotificationLevel.SUCCESS
 - The banner tracks parent resize events via an event filter and repositions itself automatically while visible.
 - The `parent` argument is mandatory. Passing `None` will raise an `AttributeError` at initialization.
 
+!!! warning "Known issue: banner stays hidden"
+    `NotificationBanner` fixes its own height to 0 when it is created, so the slide-in
+    animation cannot open it and the banner stays invisible. The message, the
+    auto-dismiss timer and `dismissed()` still run.
+
 **Example:**
 
 ```python
@@ -576,7 +586,7 @@ An accordion-style `QWidget` with a clickable header and smooth expand/collapse 
 | `expand()`           | `() -> None`                | Expands the content area with animation; no-op if already expanded               |
 | `collapse()`         | `() -> None`                | Collapses the content area with animation; no-op if already collapsed            |
 | `toggle()`           | `() -> None`                | Toggles between expanded and collapsed states                                    |
-| `setTheme()`         | `(theme: str) -> None`      | Updates the chevron icon color; connect to a `themeChanged` signal               |
+| `setTheme()`         | `(theme: str) -> None`      | Updates the chevron icon color; call it when your application switches theme     |
 | `refreshStyle()`     | `() -> None`                | Re-applies the QSS stylesheet                                                    |
 
 **Behavior notes:**
