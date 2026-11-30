@@ -137,6 +137,10 @@ ezqt-widgets = "ezqt_widgets.cli.main:main"
 # Developer commands: run with `uv run poe <task>`
 # ///////////////////////////////////////////////////////////////
 
+# uv run selects the environment; tasks must retain that Python version.
+[tool.poe]
+executor = { type = "simple" }
+
 [tool.poe.tasks]
 lint = "ruff check src tests"
 lint-fix = "ruff check --fix src tests"
@@ -196,7 +200,13 @@ exclude = [
     "AGENTS.md",
     "CLAUDE.md",
     "GEMINI.md",
+    ".clinerules",
     # Dev tooling & scripts
+    ".github",
+    ".vscode",
+    ".cspell.json",
+    ".markdownlint.yaml",
+    ".python-version",
     ".scripts",
     ".hooks",
     ".pre-commit-config.yaml",
@@ -355,7 +365,7 @@ reportIncompatibleVariableOverride = true
 reportInconsistentConstructor = true
 
 # ///////////////////////////////////////////////////////////////
-# � IMPORT LINTER CONTRACTS
+# 🧱 IMPORT LINTER CONTRACTS
 # Layer dependency contracts enforced in CI
 # ///////////////////////////////////////////////////////////////
 

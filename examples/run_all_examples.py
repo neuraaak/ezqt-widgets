@@ -28,9 +28,9 @@ from __future__ import annotations
 # IMPORTS
 # ///////////////////////////////////////////////////////////////
 # Standard library imports
-import os
 import sys
 from importlib import import_module
+from pathlib import Path
 
 # Third-party imports
 from PySide6.QtCore import Qt
@@ -49,12 +49,15 @@ from PySide6.QtWidgets import (
 )
 from utils.theme import apply_theme
 
+# Local imports
+from ezqt_widgets import __version__
+
 # ///////////////////////////////////////////////////////////////
 # PATH SETUP
 # ///////////////////////////////////////////////////////////////
 
 # Add current folder to path for relative imports
-current_dir = os.path.dirname(os.path.abspath(__file__))
+current_dir = str(Path(__file__).resolve().parent)
 if current_dir not in sys.path:
     sys.path.insert(0, current_dir)
 
@@ -231,7 +234,9 @@ class EzQtExamplesLauncher(QMainWindow):
         footer_layout.setContentsMargins(20, 10, 20, 10)
 
         # Version information
-        version_info = QLabel("EzQt Widgets v2.3.0 - Custom Qt widgets library")
+        version_info = QLabel(
+            f"EzQt Widgets v{__version__} - Custom Qt widgets library"
+        )
         version_info.setObjectName("footer-text")
         footer_layout.addWidget(version_info)
 
@@ -311,8 +316,8 @@ class EzQtExamplesLauncher(QMainWindow):
 
     def _show_about(self) -> None:
         """Display the about dialog."""
-        about_text = """
-        <h3>EzQt Widgets v2.3.0</h3>
+        about_text = f"""
+        <h3>EzQt Widgets v{__version__}</h3>
 
         <p>Custom Qt widgets library for PySide6.</p>
 
@@ -368,7 +373,7 @@ def main() -> None:
 
     # Application configuration
     app.setApplicationName("EzQt Widgets Examples")
-    app.setApplicationVersion("2.3.0")
+    app.setApplicationVersion(__version__)
     app.setOrganizationName("EzQt Widgets")
 
     # Create and display main window

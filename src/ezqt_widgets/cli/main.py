@@ -15,6 +15,8 @@ from __future__ import annotations
 # IMPORTS
 # ///////////////////////////////////////////////////////////////
 # Standard library imports
+import sys
+from io import TextIOWrapper
 from typing import Annotated
 
 # Third-party imports
@@ -116,6 +118,10 @@ def main() -> None:
 
     This function is called when the CLI is invoked from the command line.
     """
+    # Redirected Windows streams may use an encoding without emoji support.
+    for stream in (sys.stdout, sys.stderr):
+        if isinstance(stream, TextIOWrapper):
+            stream.reconfigure(errors="replace")
     try:
         cli()
     except SystemExit as e:

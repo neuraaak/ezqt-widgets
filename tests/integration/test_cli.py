@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import importlib
+import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -132,3 +134,14 @@ def test_main_handles_missing_examples(
 def test_run_all(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(_demo, "run_all_examples", lambda **_kwargs: True)
     assert CliRunner().invoke(cli, ["demo", "run", "--all"]).exit_code == 0
+
+
+def test_redirected_output_supports_windows_encoding() -> None:
+    result = subprocess.run(
+        [sys.executable, "-m", "ezqt_widgets.cli.main", "demo", "list"],
+        env={**os.environ, "PYTHONIOENCODING": "cp1252:strict"},
+        capture_output=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    assert b"_button" in result.stdout
