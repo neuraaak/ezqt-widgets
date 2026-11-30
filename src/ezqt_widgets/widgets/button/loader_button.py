@@ -16,7 +16,7 @@ from __future__ import annotations
 # IMPORTS
 # ///////////////////////////////////////////////////////////////
 # Standard library imports
-from typing import Any
+from typing import Any, override
 
 # Third-party imports
 from PySide6.QtCore import QSize, Qt, QTimer, Signal
@@ -28,7 +28,6 @@ from PySide6.QtWidgets import (
     QSizePolicy,
     QToolButton,
 )
-from typing_extensions import override
 
 from ...types import AnimationDuration, IconSourceExtended, WidgetParent
 
