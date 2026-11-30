@@ -69,15 +69,24 @@ Apply custom Qt Style Sheet (QSS) rules to `ezqt-widgets` widgets.
 | `DateButton`         | `DateButton`         |
 | `IconButton`         | `IconButton`         |
 | `LoaderButton`       | `LoaderButton`       |
-| `ToggleSwitch`       | `ToggleSwitch`       |
 
-For complete per-widget CSS examples, see the [QSS Style Guide](style-guide.md).
+For complete per-widget CSS examples, see the [QSS style reference](style-guide.md).
+
+!!! warning "What QSS does not change"
+    Painted colors (`CircularTimer`, `ToggleSwitch`), icon colors, and the rules some
+    widgets set on themselves are not controlled by your stylesheet. See
+    [Styling limits](style-guide.md#styling-limits) and, for icons,
+    [Apply a light or dark theme to icons](apply-theme.md).
 
 ## ✅ Result
 
 Your widgets now render with the custom stylesheet applied.
 
+If a rule has no visible effect, see
+[Troubleshooting › A QSS rule has no effect](../troubleshooting.md#a-qss-rule-has-no-effect).
+
 ## ➡️ Next steps
 
-- [QSS Style Guide](style-guide.md)
-- [API Reference](../api/index.md)
+- [QSS style reference](style-guide.md)
+- [Styling and themes](../concepts/styling.md)
+- [API reference](../api/index.md)

@@ -7,6 +7,5 @@ This page renders every public class, method, and attribute defined in the packa
 For a curated, module-by-module navigation, see the [API index](../index.md).
 
 ::: ezqt_widgets
-options:
-show_source: true
-members_order: source
+    options:
+      members_order: source

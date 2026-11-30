@@ -12,7 +12,7 @@
 
 ![EzQt-Widgets Logo](docs/assets/logo-min.png)
 
-**EzQt-Widgets** is a modern collection of custom and reusable Qt widgets for **PySide6** featuring advanced animated components, full type hints, and a simple API suitable for professional desktop applications.
+**EzQt-Widgets** provides ready-made, typed **PySide6** widgets for desktop applications: date pickers, loading buttons, search and password fields, toggle switches, notification banners and more, all usable like standard Qt widgets.
 
 ## 📦 Installation
 
@@ -49,7 +49,7 @@ layout = QVBoxLayout()
 date_button = DateButton(placeholder="Select a date")
 icon_button = IconButton(icon="path/to/icon.png", text="Click me")
 toggle = ToggleSwitch(checked=True)
-auto_input = AutoCompleteInput(completions=["Option 1", "Option 2", "Option 3"])
+auto_input = AutoCompleteInput(suggestions=["Option 1", "Option 2", "Option 3"])
 
 # Connect signals
 date_button.dateChanged.connect(lambda date: print(f"Date: {date}"))
@@ -69,24 +69,24 @@ app.exec()
 
 ## 🎯 Key Features
 
-- **✅ PySide6 Compatible**: All widgets based on PySide6
-- **✅ Full Type Hints**: Complete typing support for IDEs and linters
-- **✅ Qt Signals**: Native integration with Qt signal system
-- **✅ QSS Styling**: Complete Qt stylesheet support
-- **✅ Smooth Animations**: Configurable animations with easing curves
-- **✅ Accessibility**: Accessibility features support
-- **✅ Comprehensive Tests**: Complete test suite (~211 tests, ~80% coverage)
-- **✅ CLI Tools**: Command-line interface for examples and testing
+- **✅ Standard PySide6 Widgets**: Every class works in Qt layouts, signals and slots
+- **✅ Typed API**: Type hints and a `py.typed` marker for IDEs and type checkers
+- **✅ QSS Styling**: Class selectors for application stylesheets, with documented limits
+- **✅ Light and Dark Icons**: One `setTheme()` call recolors a widget's icons
+- **✅ Animated Feedback**: Loading states, sliding toggles, banners and collapsible sections
+- **✅ Interactive Demos**: `ezqt-widgets demo run --all` opens every widget category
 
 ## 📚 Documentation
 
 Full documentation is available online: **[neuraaak.github.io/ezqt-widgets](https://neuraaak.github.io/ezqt-widgets/)**
 
 - **[📖 Getting Started](https://neuraaak.github.io/ezqt-widgets/getting-started/)** – Installation and first steps
-- **[🎯 API Reference](https://neuraaak.github.io/ezqt-widgets/api/)** – Complete widget reference (auto-generated)
-- **[🎨 QSS Style Guide](https://neuraaak.github.io/ezqt-widgets/guides/style-guide/)** – QSS customization and best practices
-- **[💡 Examples](https://neuraaak.github.io/ezqt-widgets/examples/)** – Usage examples and demonstrations
-- **[🖥️ CLI](https://neuraaak.github.io/ezqt-widgets/cli/)** – Command-line interface guide
+- **[🧭 Guides](https://neuraaak.github.io/ezqt-widgets/guides/)** – Choose a widget, read input, show feedback, style and theme
+- **[🎯 API Reference](https://neuraaak.github.io/ezqt-widgets/api/)** – Parameters, properties, methods and signals of every widget
+- **[🎨 QSS Style Reference](https://neuraaak.github.io/ezqt-widgets/guides/style-guide/)** – Selectors and styling limits per widget
+- **[💡 Demos](https://neuraaak.github.io/ezqt-widgets/examples/)** – Explore the bundled demonstrations
+- **[🖥️ CLI](https://neuraaak.github.io/ezqt-widgets/cli/)** – Command-line reference
+- **[🩺 Troubleshooting](https://neuraaak.github.io/ezqt-widgets/troubleshooting/)** and **[❓ FAQ](https://neuraaak.github.io/ezqt-widgets/faq/)** – Fixes and short answers
 - **[🧪 Testing](https://neuraaak.github.io/ezqt-widgets/guides/testing/)** – Test suite documentation
 - **[🔧 Development](https://neuraaak.github.io/ezqt-widgets/guides/development/)** – Environment setup and contribution
 
@@ -207,14 +207,14 @@ icon_btn = IconButton(icon="path/to/icon.png", text="Click")
 loader_btn = LoaderButton(loading_text="Loading...")
 
 # Input examples
-auto_input = AutoCompleteInput(completions=["A", "B", "C"])
+auto_input = AutoCompleteInput(suggestions=["A", "B", "C"])
 search_input = SearchInput(max_history=20)
 spin_box = SpinBoxInput(minimum=0, maximum=100, value=50)
 
 # Misc examples
 timer = CircularTimer(duration=5000, loop=True)
 switch = ToggleSwitch(checked=True)
-selector = OptionSelector(options=["Small", "Medium", "Large"])
+selector = OptionSelector(items=["Small", "Medium", "Large"])
 ```
 
 ## 📄 License
@@ -227,7 +227,7 @@ MIT License – See [LICENSE](LICENSE) file for details.
 - **Issues**: [GitHub Issues](https://github.com/neuraaak/ezqt-widgets/issues)
 - **Documentation**: [neuraaak.github.io/ezqt-widgets](https://neuraaak.github.io/ezqt-widgets/)
 - **PyPI**: [pypi.org/project/ezqt-widgets](https://pypi.org/project/ezqt-widgets/)
-- **Changelog**: [CHANGELOG.md](https://neuraaak.github.io/ezqt-widgets/changelog/)
+- **Release notes**: [neuraaak.github.io/ezqt-widgets/changelog](https://neuraaak.github.io/ezqt-widgets/changelog/)
 
 ---
 

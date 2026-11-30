@@ -164,8 +164,8 @@ A `QLabel` that shows a floating icon in its right margin when the mouse hovers 
 | `refreshStyle()` | `() -> None` | Re-applies the QSS stylesheet                       |
 
 !!! note "URL icons"
-Icon URLs are fetched asynchronously. The icon appears after the network
-response completes.
+    Icon URLs are fetched asynchronously. The icon appears after the network
+    response completes.
 
 **Example:**
 
@@ -249,8 +249,8 @@ Each key is a status name. Each value is a dict with three required keys:
 | `refreshStyle()` | `() -> None`            | Re-applies the QSS stylesheet                                                           |
 
 !!! warning "Unknown status key"
-`setStatus()` raises `ValueError` if the given key is not present in `status_map`.
-Always ensure the key exists before calling it.
+    `setStatus()` raises `ValueError` if the given key is not present in `status_map`.
+    Always ensure the key exists before calling it.
 
 **Example:**
 

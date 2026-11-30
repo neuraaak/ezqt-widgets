@@ -10,11 +10,11 @@
 [![linter](https://img.shields.io/badge/linter-ruff-orange?style=flat&logo=ruff&logoColor=white)](https://github.com/astral-sh/ruff)
 [![type checker](https://img.shields.io/badge/type%20checker-ty-orange?style=flat&logo=astral&logoColor=white)](https://github.com/astral-sh/ty)
 
-**EzQt Widgets** — A collection of custom and reusable Qt widgets for PySide6. Provides advanced, styled graphical components to accelerate the development of modern desktop interfaces.
+**EzQt Widgets** — ready-made, typed PySide6 widgets for desktop applications: date pickers, loading buttons, search and password fields, toggle switches, notification banners and more, all usable like standard Qt widgets.
 
 ## 🚀 Quick start
 
-Install from PyPI and run your first widget in under five minutes.
+Install from PyPI, then follow [Getting started](getting-started.md) to open your first window in a few minutes.
 
 === "uv"
 
@@ -30,43 +30,56 @@ Install from PyPI and run your first widget in under five minutes.
 
 ```python
 from PySide6.QtWidgets import QApplication
-from ezqt_widgets import IconButton, ToggleSwitch
+
+from ezqt_widgets import ToggleSwitch
 
 app = QApplication([])
 
-btn = IconButton(text="Hello EzQt")
-btn.show()
+switch = ToggleSwitch(checked=True)
+switch.toggled.connect(lambda on: print(f"On: {on}"))
+switch.show()
 
 app.exec()
 ```
 
+To try every widget without writing code, run `ezqt-widgets demo run --all`.
+
 ## ✨ Key features
 
-- **Button widgets** — date picker, icon buttons with URL/local/SVG support, loading state buttons
-- **Input widgets** — auto-complete, password field with strength bar, search with history, tab-sanitized text editor, file picker, spin box
-- **Label widgets** — clickable tag labels, framed labels, hover-icon labels, LED status indicators
-- **Misc widgets** — animated circular timer, drag-and-drop list, option selector, theme-aware icon, toggle icon, modern toggle switch, notification banner, collapsible section
-- Fully typed public API (`py.typed` compliant)
-- PySide6 ≥ 6.7.3 compatible
+- **Buttons** — date picker, icon button with text, button with loading, success and error states
+- **Inputs** — auto-complete, password with strength bar, search with history, file picker, spin box, tab-cleaning text editor
+- **Labels** — clickable tags, framed labels, labels with a hover action icon, LED status indicators
+- **Utilities** — circular timer, reorderable list, option selector, toggle switch and icon, notification banner, collapsible section
+- **Light and dark icons** — one call to `setTheme()` recolors a widget's icons
+- **Typed API** — every public class is importable from `ezqt_widgets` and ships type hints (`py.typed`)
+
+## 🧭 Common tasks
+
+- [Choose a widget](guides/choose-widget.md) for the interface element you need
+- [Read values from input widgets](guides/read-input.md) in a form
+- [Show progress and notifications](guides/show-feedback.md) during an operation
+- [Style widgets with QSS](guides/configuration.md) and [apply a light or dark theme to icons](guides/apply-theme.md)
 
 ## 📚 Documentation
 
-| Section                               | Description                                                      |
-| ------------------------------------- | ---------------------------------------------------------------- |
-| [Getting Started](getting-started.md) | Install, first steps, and quickstart in under 5 minutes          |
-| [User Guides](guides/index.md)        | Task-oriented guides for configuration, development, and testing |
-| [Concepts](concepts/index.md)         | Design rationale and architectural background                    |
-| [API Reference](api/index.md)         | Complete class and method reference generated from source        |
-| [CLI Reference](cli/index.md)         | Command-line interface usage and options                         |
-| [Examples](examples/index.md)         | Runnable end-to-end examples by widget category                  |
-| [Architecture](architecture.md)       | Layer dependency graph generated from the source tree            |
-| [Coverage](coverage.md)               | Test coverage report                                             |
-| [Changelog](changelog.md)             | Version history and release notes                                |
+| Section                               | What you will find                                                    |
+| ------------------------------------- | --------------------------------------------------------------------- |
+| [Get started](getting-started.md)     | Install the package and open a first window                           |
+| [Guides](guides/index.md)             | One page per task: choosing, reading input, feedback, styling, themes |
+| [Concepts](concepts/index.md)         | How the widgets fit into a Qt application, styling and themes         |
+| [API reference](api/index.md)         | Every widget's parameters, properties, methods and signals            |
+| [CLI reference](cli/index.md)         | The `ezqt-widgets` command: demos, documentation, version             |
+| [Troubleshooting](troubleshooting.md) | Symptoms, causes and fixes for common problems                        |
+| [FAQ](faq.md)                         | Short answers about versions, Qt, styling and demos                   |
+| [Release notes](changelog.md)         | What changed in each version                                          |
+
+Contributing to the project? See the [development guide](guides/development.md).
 
 ## 📋 Requirements
 
 - Python >= 3.13
-- PySide6 >= 6.7.3
+- PySide6 >= 6.7.3, < 7.0
+- A graphical desktop session to display windows
 
 ## ⚖️ License
 

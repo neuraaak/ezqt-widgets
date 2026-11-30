@@ -1,7 +1,9 @@
-# EzQt Widgets — QSS style guide
+# QSS style reference
 
-Per-widget QSS selector reference for `ezqt-widgets`. Each section lists the relevant
-Qt property selectors and provides a minimal dark-theme stylesheet example.
+Lookup reference for the QSS selectors each `ezqt-widgets` widget responds to, with a
+minimal dark-theme stylesheet per widget. For the step-by-step task, see
+[How to style widgets with QSS](configuration.md); for the reasoning behind the
+limits below, see [Styling and themes](../concepts/styling.md).
 
 !!! tip "Applying a global stylesheet"
     Set your stylesheet on the `QApplication` instance so it cascades to all widgets:
@@ -17,6 +19,15 @@ Qt property selectors and provides a minimal dark-theme stylesheet example.
 !!! note "Type properties"
     Several widgets set a Qt `type` dynamic property on themselves (or on internal
     child frames). Use the `[type="..."]` attribute selector to target them in QSS.
+
+## ⚠️ Styling limits
+
+| Limit                                     | Affected widgets                                                                                                                | What to do instead                                                                                         |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Colors painted with `QPainter`            | `CircularTimer`, `ToggleSwitch`, `HoverLabel` hover icon, `ToggleIcon` icon                                                     | Use the widget's color properties; `ToggleSwitch` colors are fixed                                         |
+| Plain `QWidget` subclasses                | `CollapsibleSection`, `DraggableList`, `FilePickerInput`, `NotificationBanner`, `PasswordInput`, `SpinBoxInput`, `ToggleSwitch` | Background and border rules on the class selector are not painted inside a layout; style the child widgets |
+| Widget-level stylesheet set by the widget | `ClickableTagLabel` text, `FramedLabel` background, `IndicatorLabel` LED, `NotificationBanner`, `PasswordInput` strength bar    | Use constructor parameters or properties; these QSS rules are overridden                                   |
+| Icons                                     | Every widget that shows a `ThemeIcon`                                                                                           | Call `setTheme()`; QSS does not recolor icons                                                              |
 
 ---
 
@@ -92,9 +103,10 @@ PasswordInput QProgressBar::chunk {
 }
 ```
 
-The strength bar color is set programmatically based on the score (red / orange /
-green / dark green). Use `QProgressBar::chunk` only for border-radius overrides;
-color overrides will be ignored at runtime.
+The strength bar receives its own stylesheet each time the score changes
+(`#2d2d2d` track, red / orange / green / dark green chunk). Rules on
+`PasswordInput QProgressBar` that set the same properties are overridden; use
+`strength_bar_height` to change the bar thickness.
 
 ### SearchInput
 
@@ -203,8 +215,9 @@ ClickableTagLabel QLabel {
 }
 ```
 
-Use the `status_color` constructor parameter to customize the selected text color
-without overriding the QSS selector.
+The inner label text color is set by the widget itself: `status_color` when selected,
+`rgb(86, 86, 86)` when unselected. A `color` rule on `ClickableTagLabel QLabel` is
+overridden; use the `status_color` parameter or property instead.
 
 ### FramedLabel
 
@@ -222,8 +235,10 @@ FramedLabel QLabel {
 }
 ```
 
-Use the `style_sheet` constructor parameter for per-instance overrides when a
-global rule is not appropriate.
+`FramedLabel` applies its `style_sheet` argument to itself, or
+`background-color: transparent;` when it is omitted. That widget-level stylesheet
+overrides the `FramedLabel` background rule above; pass the background through the
+`style_sheet` parameter instead.
 
 ### HoverLabel
 
@@ -337,28 +352,14 @@ LoaderButton:focus {
 
 ### CollapsibleSection
 
-The header and the content area can be styled separately.
+The header and content area expose no dedicated selectors. Style the header title
+label, and style the content through the widget passed to `setContentWidget()`.
 
 ```css
-CollapsibleSection {
-  background-color: #2d2d2d;
-  border: 1px solid #444444;
-  border-radius: 6px;
-}
-
-/* Header bar */
-CollapsibleSection [type="CollapsibleSection_Header"] {
-  background-color: #343b48;
-  border-radius: 6px;
-}
-
-CollapsibleSection [type="CollapsibleSection_Header"]:hover {
-  background-color: #3d4556;
-}
-
-/* Content area */
-CollapsibleSection [type="CollapsibleSection_Content"] {
-  background-color: #2d2d2d;
+/* Header title */
+CollapsibleSection QLabel {
+  color: #ffffff;
+  font-weight: 600;
 }
 ```
 
@@ -408,32 +409,10 @@ DraggableList QScrollArea {
 
 ### NotificationBanner
 
-The banner background color is controlled by `NotificationLevel` and is not
-overridable via QSS. Style the text and close button area:
-
-```css
-NotificationBanner {
-  border-radius: 4px;
-}
-
-/* Message label */
-NotificationBanner QLabel {
-  background-color: transparent;
-  color: #ffffff;
-  font-weight: 600;
-}
-
-/* Close button */
-NotificationBanner QToolButton {
-  background-color: transparent;
-  border: none;
-  color: #ffffff;
-}
-NotificationBanner QToolButton:hover {
-  background-color: rgba(255, 255, 255, 0.15);
-  border-radius: 4px;
-}
-```
+The banner sets its own stylesheets: the background follows `NotificationLevel`,
+the message is white, and the close button is transparent with a light hover.
+These widget-level rules override application QSS, so the banner has no effective
+QSS selectors. Choose the level that matches the message instead.
 
 | `NotificationLevel` | Default background |
 | ------------------- | ------------------ |
@@ -444,8 +423,9 @@ NotificationBanner QToolButton:hover {
 
 ### OptionSelector
 
-The `[type="OptionSelector_Selector"]` pseudo-element targets the animated
-selection rectangle that slides behind the active option.
+The `[type="OptionSelector_Selector"]` attribute selector targets the animated
+selection rectangle that slides behind the active option. Each option is a
+`FramedLabel` with `type="OptionSelector_Option"`.
 
 ```css
 OptionSelector {
@@ -495,22 +475,11 @@ The icon color is controlled by the `icon_color` constructor parameter and
 
 ### ToggleSwitch
 
-The switch is drawn via `QPainter`. QSS applies only to the outer `QWidget`
-boundary. The circle and track colors use the built-in defaults unless overridden
-programmatically.
+The switch is drawn entirely with `QPainter` and has no effective QSS selectors.
+Its colors are fixed and have no public setter; only its size (`width`, `height`)
+and `animation` are configurable.
 
-```css
-ToggleSwitch {
-  background-color: #2c313a;
-  border: 2px solid #343b48;
-  border-radius: 12px;
-}
-ToggleSwitch:hover {
-  border: 2px solid #566070;
-}
-```
-
-Default runtime colors (set via `QPainter`, not QSS):
+Painted colors:
 
 | Element    | Off state            | On state             |
 | ---------- | -------------------- | -------------------- |
@@ -533,6 +502,5 @@ Default runtime colors (set via `QPainter`, not QSS):
   Some color properties (especially `selection-background-color`) interact with the
   platform's native style engine.
 - Keep color tokens centralised in one QSS file or a Python constant module.
-  `ANIMATION_DURATION_*` and `ICON_SIZE_*` constants are available from
-  `ezqt_widgets.widgets.shared` if you need to match widget timing in CSS
-  transitions.
+- QSS has no transitions. To match widget timing in your own animations, use the
+  `ANIMATION_DURATION_*` constants from `ezqt_widgets.widgets.shared`.
