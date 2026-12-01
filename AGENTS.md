@@ -123,7 +123,6 @@ and compatibility before doing so.
 
 - Runtime dependencies live in `[project.dependencies]`; development tools use
   PEP 735 groups, with `dev` including `test` and `docs`.
-- Keep `requirements.in` and `requirements-dev.in` aligned with those declarations.
 - Reuse existing dependencies and helpers before adding another dependency.
 - Use Hatchling; preserve PEP 639 license metadata and the PEP 561 marker.
 - Wheels include demonstration scripts and their QSS/YAML theme assets.
