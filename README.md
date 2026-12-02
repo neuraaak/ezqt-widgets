@@ -179,11 +179,11 @@ See the **[Development Guide](https://neuraaak.github.io/ezqt-widgets/guides/dev
 
 ## 📦 Dependencies
 
-- **PySide6>=6.7.3,<7.0.0** – Qt for Python framework
-- **ezplog>=2.4.1** – Logging framework and CLI dependencies
-- **typer>=0.29.3** – Typed command-line interface
-- **rich>=13.0.0** – Terminal formatting and output
-- **PyYAML>=6.0** – YAML configuration support
+- **PySide6>=6.11,<7** – Qt for Python framework
+- **ezplog>=2.5.0,<3** – Logging framework and CLI dependencies
+- **typer>=0.29.3,<0.30** – Typed command-line interface
+- **rich>=14.0,<16** – Terminal formatting and output
+- **PyYAML>=6.0.2,<7** – YAML configuration support
 
 ## 🔧 Quick API Reference
 

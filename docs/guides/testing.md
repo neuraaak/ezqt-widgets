@@ -28,7 +28,7 @@ from ezqt_widgets import IconButton
 
 def test_icon_button_text(qt_application):
     button = IconButton(text="Hello")
-    assert button.text == "Hello"
+    assert button.text() == "Hello"
 ```
 
 Run the relevant file during development:

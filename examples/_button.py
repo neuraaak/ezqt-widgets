@@ -170,7 +170,7 @@ class ButtonExampleWidget(QWidget):
         )
 
         self.icon_button = IconButton()
-        self.icon_button.text = "Button with Icon"
+        self.icon_button.setText("Button with Icon")
         self._set_random_icon()
         self.icon_button.clicked.connect(self._on_icon_button_clicked)
         icon_layout.addWidget(self.icon_button)
@@ -261,12 +261,12 @@ class ButtonExampleWidget(QWidget):
         """Pick a random icon from the local icons folder."""
         if self._icon_paths:
             icon_path = secrets.choice(self._icon_paths)
-            self.icon_button.icon = str(icon_path)
+            self.icon_button.setIcon(str(icon_path))
             return
 
         fallback = QPixmap(32, 32)
         fallback.fill(Qt.GlobalColor.blue)
-        self.icon_button.icon = QIcon(fallback)
+        self.icon_button.setIcon(QIcon(fallback))
 
     def _on_loader_button_clicked(self) -> None:
         """Handle loader button click event."""

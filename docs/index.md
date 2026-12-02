@@ -78,7 +78,7 @@ Contributing to the project? See the [development guide](guides/development.md).
 ## 📋 Requirements
 
 - Python >= 3.13
-- PySide6 >= 6.7.3, < 7.0
+- PySide6 >= 6.11, < 7
 - A graphical desktop session to display windows
 
 ## ⚖️ License

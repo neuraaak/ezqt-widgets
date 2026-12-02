@@ -415,16 +415,15 @@ A `QWidget` that renders an animated toggle switch with a sliding circle. Clicki
 | Property    | Type   | Description                                                           |
 | ----------- | ------ | --------------------------------------------------------------------- |
 | `checked`   | `bool` | Gets or sets the toggle state; emits `toggled` and animates on change |
-| `width`     | `int`  | Gets or sets the switch width                                         |
-| `height`    | `int`  | Gets or sets the switch height                                        |
 | `animation` | `bool` | Gets or sets whether animation is enabled                             |
 
 **Methods:**
 
-| Method           | Signature    | Description                            |
-| ---------------- | ------------ | -------------------------------------- |
-| `toggle()`       | `() -> None` | Inverts the current `checked` state    |
-| `refreshStyle()` | `() -> None` | Re-polishes the widget and repaints it |
+| Method                         | Signature            | Description                                                                  |
+| ------------------------------ | -------------------- | ---------------------------------------------------------------------------- |
+| `toggle()`                     | `() -> None`         | Inverts the current `checked` state                                          |
+| `setSwitchSize(width, height)` | `(int, int) -> None` | Resizes the switch (minimums 20 × 12); read back with `width()` / `height()` |
+| `refreshStyle()`               | `() -> None`         | Re-polishes the widget and repaints it                                       |
 
 **Painted colors (fixed; no public setter):**
 

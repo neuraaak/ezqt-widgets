@@ -293,9 +293,9 @@ class LoaderButton(QToolButton):
 
         # Set initial values
         if icon:
-            self.icon = icon
+            self.setIcon(icon)
         if text:
-            self.text = text
+            self.setText(text)
 
         # Setup icons using the resolved _icon_size
         _sz = self._icon_size.width()
@@ -327,50 +327,44 @@ class LoaderButton(QToolButton):
     # PROPERTIES
     # ///////////////////////////////////////////////////////////////
 
-    @property
     @override
-    def text(
-        self,
-    ) -> str:
-        """Get or set the button text.
+    def text(self) -> str:
+        """Get the button text.
 
         Returns:
             The current button text.
         """
         return self._original_text
 
-    @text.setter
-    def text(self, value: str) -> None:
+    @override
+    def setText(self, text: str) -> None:
         """Set the button text.
 
         Args:
-            value: The new button text.
+            text: The new button text.
         """
-        self._original_text = str(value)
+        self._original_text = str(text)
         if not self._is_loading:
             self._update_display()
 
-    @property
     @override
-    def icon(
-        self,
-    ) -> QIcon | None:
-        """Get or set the button icon.
+    def icon(self) -> QIcon:
+        """Get the button icon.
 
         Returns:
-            The current button icon, or None if no icon is set.
+            The current button icon, or a null ``QIcon`` if no icon is set.
         """
-        return self._original_icon
+        return self._original_icon if self._original_icon is not None else QIcon()
 
-    @icon.setter
-    def icon(self, value: IconSourceExtended) -> None:
+    @override
+    def setIcon(self, icon: IconSourceExtended) -> None:
         """Set the button icon.
 
         Args:
-            value: The icon source (ThemeIcon, QIcon, QPixmap, path, or URL).
+            icon: The icon source (ThemeIcon, QIcon, QPixmap, path, or URL).
         """
-        icon = QIcon(value) if isinstance(value, (str, QPixmap)) else value
-        self._original_icon = ThemeIcon.from_source(icon)
+        source = QIcon(icon) if isinstance(icon, (str, QPixmap)) else icon
+        self._original_icon = ThemeIcon.from_source(source)
         if not self._is_loading:
             self._update_display()
 

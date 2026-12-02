@@ -190,45 +190,17 @@ class ToggleSwitch(QWidget):
                 self.update()
             self.toggled.emit(self._checked)
 
-    @property
-    def width(self) -> int:
-        """Get the width of the toggle.
+    def setSwitchSize(self, width: int, height: int) -> None:
+        """Set the size of the toggle.
 
-        Returns:
-            The current width in pixels.
-        """
-        return self._width
-
-    @width.setter
-    def width(self, value: int) -> None:
-        """Set the width of the toggle.
+        Read the size back with the native ``width()`` and ``height()``.
 
         Args:
-            value: The new width in pixels.
+            width: The new width in pixels (minimum 20).
+            height: The new height in pixels (minimum 12).
         """
-        self._width = max(20, int(value))
-        self._circle_radius = (self._height - 4) // 2
-        self.setFixedSize(self._width, self._height)
-        self._circle_position = self._get_circle_position()
-        self.update()
-
-    @property
-    def height(self) -> int:
-        """Get the height of the toggle.
-
-        Returns:
-            The current height in pixels.
-        """
-        return self._height
-
-    @height.setter
-    def height(self, value: int) -> None:
-        """Set the height of the toggle.
-
-        Args:
-            value: The new height in pixels.
-        """
-        self._height = max(12, int(value))
+        self._width = max(20, int(width))
+        self._height = max(12, int(height))
         self._circle_radius = (self._height - 4) // 2
         self.setFixedSize(self._width, self._height)
         self._circle_position = self._get_circle_position()
