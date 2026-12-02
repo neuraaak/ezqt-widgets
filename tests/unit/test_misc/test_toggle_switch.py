@@ -37,8 +37,8 @@ class TestToggleSwitch:
         switch = ToggleSwitch()
 
         assert not switch.checked  # Default state
-        assert switch.width == 50
-        assert switch.height == 24
+        assert switch.width() == 50
+        assert switch.height() == 24
         assert switch.animation  # Animation enabled by default
 
     def test_should_use_custom_colors_when_created_with_parameters(
@@ -48,8 +48,8 @@ class TestToggleSwitch:
         switch = ToggleSwitch(checked=True, width=80, height=30, animation=False)
 
         assert switch.checked
-        assert switch.width == 80
-        assert switch.height == 30
+        assert switch.width() == 80
+        assert switch.height() == 30
         assert not switch.animation
 
     def test_should_update_state_when_set_checked_is_called(
@@ -76,21 +76,23 @@ class TestToggleSwitch:
         switch.toggle()
         assert not switch.checked
 
-    def test_should_update_width_when_set_width_is_called(self, qt_application) -> None:
+    def test_should_update_width_when_set_switch_size_is_called(
+        self, qt_application
+    ) -> None:
         """Test setting width."""
         switch = ToggleSwitch()
 
-        switch.width = 100
-        assert switch.width == 100
+        switch.setSwitchSize(100, switch.height())
+        assert switch.width() == 100
 
-    def test_should_update_height_when_set_height_is_called(
+    def test_should_update_height_when_set_switch_size_is_called(
         self, qt_application
     ) -> None:
         """Test setting height."""
         switch = ToggleSwitch()
 
-        switch.height = 40
-        assert switch.height == 40
+        switch.setSwitchSize(switch.width(), 40)
+        assert switch.height() == 40
 
     def test_should_configure_animation_duration_when_set_animation_is_called(
         self, qt_application

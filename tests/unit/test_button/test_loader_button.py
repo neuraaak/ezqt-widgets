@@ -102,7 +102,7 @@ class TestLoaderButton:
 
         assert button is not None
         assert isinstance(button, LoaderButton)
-        assert button.text == ""
+        assert button.text() == ""
         assert button.loading_text == "Loading..."
         assert button.animation_speed == 100
         assert button.auto_reset is True
@@ -123,7 +123,7 @@ class TestLoaderButton:
             error_display_time=3000,
         )
 
-        assert button.text == "Test Button"
+        assert button.text() == "Test Button"
         assert button.loading_text == "Loading..."
         assert button.animation_speed == 200
         assert button.auto_reset is False
@@ -137,15 +137,15 @@ class TestLoaderButton:
         button = LoaderButton()
 
         # Test text property
-        button.text = "New Text"
-        assert button.text == "New Text"
+        button.setText("New Text")
+        assert button.text() == "New Text"
 
         # Test icon property
         pixmap = QPixmap(16, 16)
         pixmap.fill(Qt.GlobalColor.red)
         icon = QIcon(pixmap)
-        button.icon = icon
-        assert button.icon is not None
+        button.setIcon(icon)
+        assert not button.icon().isNull()
 
         # Test loading_text property
         button.loading_text = "Custom Loading"

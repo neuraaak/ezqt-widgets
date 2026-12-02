@@ -28,6 +28,7 @@ from ezqt_widgets.widgets.button.icon_button import (
     _colorize_pixmap,
     _load_icon_from_source,
 )
+from ezqt_widgets.widgets.misc.theme_icon import ThemeIcon
 
 pytestmark = pytest.mark.unit
 
@@ -156,7 +157,7 @@ class TestIconButton:
 
         assert button is not None
         assert isinstance(button, IconButton)
-        assert button.text == ""
+        assert button.text() == ""
         assert button.icon_size == QSize(20, 20)
         assert button.text_visible is True
         assert button.spacing == 10
@@ -174,8 +175,9 @@ class TestIconButton:
             spacing=15,
         )
 
-        assert button.icon is not None
-        assert button.text == "Test Button"
+        # mock_icon_path is not a real image: the icon is set but null
+        assert isinstance(button.icon(), ThemeIcon)
+        assert button.text() == "Test Button"
         assert button.icon_size == QSize(32, 32)
         assert button.text_visible is False
         assert button.spacing == 15
@@ -191,12 +193,12 @@ class TestIconButton:
         pixmap.fill(Qt.GlobalColor.blue)
         icon = QIcon(pixmap)
 
-        button.icon = icon
-        assert button.icon is not None
+        button.setIcon(icon)
+        assert not button.icon().isNull()
 
         # Test text property
-        button.text = "New Text"
-        assert button.text == "New Text"
+        button.setText("New Text")
+        assert button.text() == "New Text"
 
         # Test icon_size property
         button.icon_size = QSize(24, 24)
@@ -229,7 +231,7 @@ class TestIconButton:
             assert new_icon is not None
 
         button.iconChanged.connect(on_icon_changed)
-        button.icon = icon
+        button.setIcon(icon)
 
         # Verify that the signal was emitted
         assert signal_received
@@ -243,7 +245,7 @@ class TestIconButton:
             assert new_text == "Signal Test"
 
         button.textChanged.connect(on_text_changed)
-        button.text = "Signal Test"
+        button.setText("Signal Test")
 
         # Verify that the signal was emitted
         assert text_signal_received
@@ -254,11 +256,11 @@ class TestIconButton:
 
         # Test clearIcon
         button.clearIcon()
-        assert button.icon is None
+        assert button.icon().isNull()
 
         # Test clearText
         button.clearText()
-        assert button.text == ""
+        assert button.text() == ""
 
         # Test toggleTextVisibility
         initial_visibility = button.text_visible
@@ -302,7 +304,7 @@ class TestIconButton:
         button.setIconColor("#FF0000", 0.7)
 
         # Verify that the icon was modified
-        assert button.icon is not None
+        assert not button.icon().isNull()
 
     def test_should_not_raise_when_refresh_style_is_called(
         self, qt_widget_cleanup

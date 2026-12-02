@@ -165,7 +165,7 @@ class IconButton(QToolButton):
         - Icon support from various sources (ThemeIcon, QIcon, QPixmap, path, URL, SVG)
         - Optional text display with configurable visibility
         - Customizable icon size and spacing
-        - Property-based access to icon and text
+        - Qt-style icon()/setIcon() and text()/setText() accessors
         - Signals for icon and text changes
         - Hover and click effects
 
@@ -257,9 +257,9 @@ class IconButton(QToolButton):
 
         # Set initial values
         if icon:
-            self.icon = icon
+            self.setIcon(icon)
         if text:
-            self.text = text
+            self.setText(text)
         self.text_visible = text_visible
 
     # ------------------------------------------------
@@ -298,33 +298,30 @@ class IconButton(QToolButton):
     # PROPERTIES
     # ///////////////////////////////////////////////////////////////
 
-    @property
     @override
-    def icon(
-        self,
-    ) -> QIcon | None:
-        """Get or set the button icon.
+    def icon(self) -> QIcon:
+        """Get the button icon.
 
         Returns:
-            The current icon, or None if no icon is set.
+            The current icon, or a null ``QIcon`` if no icon is set.
         """
-        return self._current_icon
+        return self._current_icon if self._current_icon is not None else QIcon()
 
-    @icon.setter
-    def icon(self, value: IconSourceExtended) -> None:
+    @override
+    def setIcon(self, icon: IconSourceExtended) -> None:
         """Set the button icon from various sources.
 
         Args:
-            value: The icon source (ThemeIcon, QIcon, QPixmap, path, URL, or SVG).
+            icon: The icon source (ThemeIcon, QIcon, QPixmap, path, URL, or SVG).
         """
-        if isinstance(value, str) and value.startswith(("http://", "https://")):
-            self._pending_icon_url = value
-            self._start_icon_url_fetch(value)
+        if isinstance(icon, str) and icon.startswith(("http://", "https://")):
+            self._pending_icon_url = icon
+            self._start_icon_url_fetch(icon)
             return
 
-        icon = _load_icon_from_source(value)
-        if icon:
-            themed_icon = ThemeIcon.from_source(icon)
+        loaded = _load_icon_from_source(icon)
+        if loaded:
+            themed_icon = ThemeIcon.from_source(loaded)
             if themed_icon is None:
                 raise ValueError(
                     "ThemeIcon.from_source returned None for a non-None icon source."
@@ -335,28 +332,25 @@ class IconButton(QToolButton):
             self._icon_label.setStyleSheet("background-color: transparent;")
             self.iconChanged.emit(themed_icon)
 
-    @property
     @override
-    def text(
-        self,
-    ) -> str:
-        """Get or set the button text.
+    def text(self) -> str:
+        """Get the button text.
 
         Returns:
             The current button text.
         """
         return self._text_label.text()
 
-    @text.setter
-    def text(self, value: str) -> None:
+    @override
+    def setText(self, text: str) -> None:
         """Set the button text.
 
         Args:
-            value: The new button text.
+            text: The new button text.
         """
-        if value != self._text_label.text():
-            self._text_label.setText(str(value))
-            self.textChanged.emit(str(value))
+        if text != self._text_label.text():
+            self._text_label.setText(str(text))
+            self.textChanged.emit(str(text))
 
     @property
     def icon_size(self) -> QSize:
@@ -487,7 +481,7 @@ class IconButton(QToolButton):
 
     def clearText(self) -> None:
         """Clear the button text."""
-        self.text = ""
+        self.setText("")
 
     def toggleTextVisibility(self) -> None:
         """Toggle text visibility."""
@@ -528,8 +522,8 @@ class IconButton(QToolButton):
         icon_width = self._icon_size.width() if self._current_icon else 0
 
         text_width = 0
-        if self._text_visible and self.text:
-            text_width = self._text_label.fontMetrics().horizontalAdvance(self.text)
+        if self._text_visible and self.text():
+            text_width = self._text_label.fontMetrics().horizontalAdvance(self.text())
 
         total_width = icon_width + text_width + self._spacing + 20  # margins
 
