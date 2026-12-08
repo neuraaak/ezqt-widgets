@@ -375,3 +375,26 @@ class TestIconButton:
         button._on_icon_url_fetched("https://example.com/old.png", None)
 
         assert len(failed_urls) == 0
+
+
+@pytest.mark.usefixtures("qt_widget_cleanup")
+@pytest.mark.parametrize("use_setter", [False, True])
+def test_should_render_svg_pixels_when_bytes_are_provided(use_setter: bool) -> None:
+    svg = b'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><rect width="16" height="16" fill="red"/></svg>'
+    button = IconButton() if use_setter else IconButton(icon=svg)
+    changed = []
+    button.iconChanged.connect(changed.append)
+    if use_setter:
+        button.setIcon(svg)
+        assert len(changed) == 1
+    assert not button.icon().isNull()
+    image = button._icon_label.pixmap().toImage()
+    assert not image.isNull()
+    assert image.pixelColor(image.width() // 2, image.height() // 2).alpha() > 0
+
+
+@pytest.mark.usefixtures("qt_widget_cleanup")
+@pytest.mark.parametrize("data", [b"", b"not an svg", b"<svg>"])
+def test_should_ignore_invalid_svg_bytes(data: bytes) -> None:
+    assert _load_icon_from_source(data) is None
+    assert IconButton(icon=data).icon().isNull()

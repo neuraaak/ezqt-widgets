@@ -13,7 +13,7 @@ A `QFrame` that behaves as a toggleable tag. Clicking it switches between a sele
 | Signal           | Signature | Emitted when                                       |
 | ---------------- | --------- | -------------------------------------------------- |
 | `clicked`        | `()`      | The tag is clicked                                 |
-| `toggle_keyword` | `(str)`   | The tag is toggled; the string is the tag's `name` |
+| `toggleKeyword` | `(str)`   | The tag is toggled; the string is the tag's `name` |
 | `stateChanged`   | `(bool)`  | The `enabled` state changes; `True` means selected |
 
 **Constructor parameters:**
@@ -55,7 +55,7 @@ app = QApplication([])
 
 tag = ClickableTagLabel(name="Python", enabled=False, status_color="#0078d4")
 tag.stateChanged.connect(lambda selected: print(f"Selected: {selected}"))
-tag.toggle_keyword.connect(lambda kw: print(f"Toggled: {kw}"))
+tag.toggleKeyword.connect(lambda kw: print(f"Toggled: {kw}"))
 tag.show()
 
 app.exec()

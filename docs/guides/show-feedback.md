@@ -69,15 +69,9 @@ To report a failure, call `stopLoading(success=False, error_message="Disk full")
 
 ## ✅ Result
 
-Selecting **Export** shows **Exporting...** with a spinner for two seconds, then **Exported**. `showNotification()` receives "Report exported." at the `SUCCESS` (green) level and dismisses it after three seconds; see the known issue below about its visibility. The button returns to **Export** on its own, because `auto_reset` is `True` by default.
+Selecting **Export** shows **Exporting...** with a spinner for two seconds, then **Exported**. `showNotification()` receives "Report exported." at the `SUCCESS` (green) level and dismisses it after three seconds. The button returns to **Export** on its own, because `auto_reset` is `True` by default.
 
 An error banner created with `duration=0` stays until the user closes it with its **×** button.
-
-!!! warning "Known issue in the current release"
-    `NotificationBanner` fixes its own height to 0 when it is created, so the slide-in
-    animation cannot open it and the banner stays invisible. The message, the
-    auto-dismiss timer and `dismissed()` still run. Until this is fixed, the button's
-    own `success_text` and `error_text` are the visible feedback.
 
 If the banner never appears, see [Troubleshooting](../troubleshooting.md#the-notification-banner-does-not-appear).
 

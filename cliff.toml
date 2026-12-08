@@ -4,8 +4,11 @@
 # https://git-cliff.org/docs/configuration
 
 [changelog]
-header = """# Changelog\n
-All notable changes to this project are documented here.\n
+header = """# Release notes\n
+What changed in each published version of `ezqt-widgets`, newest first.\n
+The latest version is available on [PyPI](https://pypi.org/project/ezqt-widgets/#history),
+and release tags are listed on [GitHub](https://github.com/neuraaak/ezqt-widgets/tags).\n
+---\n
 This changelog is automatically generated from [Conventional Commits](https://www.conventionalcommits.org/).\n
 """
 body = """

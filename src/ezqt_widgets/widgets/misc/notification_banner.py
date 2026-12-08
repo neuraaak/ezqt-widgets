@@ -155,7 +155,6 @@ class NotificationBanner(QWidget):
     def _setup_widget(self) -> None:
         """Setup the widget layout and child components."""
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
-        self.setFixedHeight(0)  # Hidden initially
 
         # Icon label
         self._icon_label = QLabel()
