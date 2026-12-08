@@ -511,11 +511,6 @@ level = NotificationLevel.SUCCESS
 - The banner tracks parent resize events via an event filter and repositions itself automatically while visible.
 - The `parent` argument is mandatory. Passing `None` will raise an `AttributeError` at initialization.
 
-!!! warning "Known issue: banner stays hidden"
-    `NotificationBanner` fixes its own height to 0 when it is created, so the slide-in
-    animation cannot open it and the banner stays invisible. The message, the
-    auto-dismiss timer and `dismissed()` still run.
-
 **Example:**
 
 ```python

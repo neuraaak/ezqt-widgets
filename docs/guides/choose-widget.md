@@ -41,6 +41,8 @@ Find the `ezqt-widgets` class that matches the interface element you need.
 | Hide optional settings behind a header          | [`CollapsibleSection`](../api/reference/misc.md#collapsiblesection)  | `expandedChanged(bool)` |
 | Show an expand/collapse arrow                   | [`ToggleIcon`](../api/reference/misc.md#toggleicon)                  | `stateChanged(str)`     |
 | Use one icon in both light and dark themes      | [`ThemeIcon`](../api/reference/misc.md#themeicon)                    | — (call `setTheme()`)   |
+| Open a date picker dialog directly | [`DatePickerDialog`](../api/reference/button.md#datepickerdialog) | `accepted()` (Qt) |
+| Display one draggable, removable item | [`DraggableItem`](../api/reference/misc.md#draggableitem) | `itemRemoved(str)` |
 
 Signals marked "(Qt)" come from the PySide6 base class.
 

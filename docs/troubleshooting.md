@@ -88,7 +88,7 @@ Check other parameters in the [API reference](api/index.md).
 
 1. Check that the URL opens in a browser on the same machine.
 2. For `IconButton`, connect `iconLoadFailed(str)` to log the failing URL.
-3. For offline or packaged applications, use a local file, a Qt resource path or SVG bytes instead of a URL.
+3. For offline or packaged applications, use a local file, a Qt resource path or SVG bytes instead of a URL. For example, pass SVG content to `IconButton(icon=svg_bytes)` or `button.setIcon(svg_bytes)`; `ThemeIcon(svg_bytes)` is also supported.
 
 ## A QSS rule has no effect
 
@@ -106,7 +106,7 @@ Check other parameters in the [API reference](api/index.md).
 
 **Symptom** — `showNotification()` runs but no banner is visible, or `NotificationBanner(None)` raises `AttributeError`.
 
-**Cause** — The banner needs a parent widget, and it is drawn over the top edge of that parent only. In the current release, the banner also keeps a fixed height of 0, so it stays invisible even with a parent; see the known issue in [Show progress and notifications](guides/show-feedback.md).
+**Cause** — The banner needs a parent widget, and it is drawn over the top edge of that parent only.
 
 **Fix**
 

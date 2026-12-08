@@ -34,7 +34,7 @@ the development of modern and ergonomic interfaces.
     >>> icon_btn.show()
     >>>
     >>> # Create an auto-complete input
-    >>> input_widget = AutoCompleteInput(completions=["option1", "option2"])
+    >>> input_widget = AutoCompleteInput(suggestions=["option1", "option2"])
     >>> input_widget.show()
     >>>
     >>> app.exec()
