@@ -237,3 +237,37 @@ class TestNotificationBanner:
             banner.showNotification("Default level test")
         except Exception as exc:
             pytest.fail(f"showNotification with default level raised: {exc}")
+
+
+@pytest.mark.usefixtures("qt_widget_cleanup")
+def test_should_render_dismiss_and_reopen_banner() -> None:
+    from PySide6.QtTest import QSignalSpy, QTest
+
+    parent = QWidget()
+    parent.resize(400, 300)
+    parent.show()
+    banner = NotificationBanner(parent)
+    dismissed = QSignalSpy(banner.dismissed)
+
+    for _ in range(2):
+        banner.showNotification("Visible message", duration=0)
+        QTest.qWait(350)
+        assert banner.height() == 48
+        assert not banner.visibleRegion().isEmpty()
+        assert not banner._message_label.visibleRegion().isEmpty()
+        parent.resize(parent.width() + 40, 300)
+        QTest.qWait(10)
+        assert banner.width() == parent.width()
+        banner._close_btn.click()
+        QTest.qWait(350)
+        assert not banner.isVisible()
+        assert banner.height() == 0
+
+    assert dismissed.count() == 2
+    banner.showNotification("Temporary message", duration=400)
+    QTest.qWait(350)
+    assert banner.height() == 48
+    QTest.qWait(500)
+    assert not banner.isVisible()
+    assert dismissed.count() == 3
+    parent.close()
