@@ -72,6 +72,19 @@ def _load_icon_from_source(source: IconSourceExtended) -> QIcon | None:
         return QIcon(source)
     elif isinstance(source, QIcon):
         return source
+    elif isinstance(source, bytes):
+        from PySide6.QtCore import QByteArray
+        from PySide6.QtSvg import QSvgRenderer
+
+        renderer = QSvgRenderer(QByteArray(source))
+        if not renderer.isValid():
+            return None
+        pixmap = QPixmap(QSize(16, 16))
+        pixmap.fill(Qt.GlobalColor.transparent)
+        painter = QPainter(pixmap)
+        renderer.render(painter)
+        painter.end()
+        return QIcon(pixmap)
     elif isinstance(source, str):
         if source.startswith(("http://", "https://")):
             image_data = fetch_url_bytes(source)
