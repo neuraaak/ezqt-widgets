@@ -11900,12 +11900,6 @@ switch.show()</p>
 <li>The banner tracks parent resize events via an event filter and repositions itself automatically while visible.</li>
 <li>The <code>parent</code> argument is mandatory. Passing <code>None</code> will raise an <code>AttributeError</code> at initialization.</li>
 </ul>
-<div class="admonition warning">
-<p class="admonition-title">Known issue: banner stays hidden</p>
-<p><code>NotificationBanner</code> fixes its own height to 0 when it is created, so the slide-in
-animation cannot open it and the banner stays invisible. The message, the
-auto-dismiss timer and <code>dismissed()</code> still run.</p>
-</div>
 <p><strong>Example:</strong></p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">PySide6.QtWidgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">QApplication</span><span class="p">,</span> <span class="n">QWidget</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_widgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">NotificationBanner</span><span class="p">,</span> <span class="n">NotificationLevel</span>

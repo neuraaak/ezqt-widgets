@@ -1787,15 +1787,8 @@
 </ol>
 <p>To report a failure, call <code>stopLoading(success=False, error_message="Disk full")</code>: the button shows <strong>Export failed: Disk full</strong>, and <code>loadingFailed</code> carries the message.</p>
 <h2 id="result">✅ Result<a class="headerlink" href="#result" title="Anchor link to this section">&para;</a></h2>
-<p>Selecting <strong>Export</strong> shows <strong>Exporting...</strong> with a spinner for two seconds, then <strong>Exported</strong>. <code>showNotification()</code> receives "Report exported." at the <code>SUCCESS</code> (green) level and dismisses it after three seconds; see the known issue below about its visibility. The button returns to <strong>Export</strong> on its own, because <code>auto_reset</code> is <code>True</code> by default.</p>
+<p>Selecting <strong>Export</strong> shows <strong>Exporting...</strong> with a spinner for two seconds, then <strong>Exported</strong>. <code>showNotification()</code> receives "Report exported." at the <code>SUCCESS</code> (green) level and dismisses it after three seconds. The button returns to <strong>Export</strong> on its own, because <code>auto_reset</code> is <code>True</code> by default.</p>
 <p>An error banner created with <code>duration=0</code> stays until the user closes it with its <strong>×</strong> button.</p>
-<div class="admonition warning">
-<p class="admonition-title">Known issue in the current release</p>
-<p><code>NotificationBanner</code> fixes its own height to 0 when it is created, so the slide-in
-animation cannot open it and the banner stays invisible. The message, the
-auto-dismiss timer and <code>dismissed()</code> still run. Until this is fixed, the button's
-own <code>success_text</code> and <code>error_text</code> are the visible feedback.</p>
-</div>
 <p>If the banner never appears, see <a href="../../troubleshooting/#the-notification-banner-does-not-appear">Troubleshooting</a>.</p>
 <h2 id="next-steps">➡️ Next steps<a class="headerlink" href="#next-steps" title="Anchor link to this section">&para;</a></h2>
 <ul>

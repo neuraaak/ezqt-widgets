@@ -1871,7 +1871,7 @@
 <ol>
 <li>Check that the URL opens in a browser on the same machine.</li>
 <li>For <code>IconButton</code>, connect <code>iconLoadFailed(str)</code> to log the failing URL.</li>
-<li>For offline or packaged applications, use a local file, a Qt resource path or SVG bytes instead of a URL.</li>
+<li>For offline or packaged applications, use a local file, a Qt resource path or SVG bytes instead of a URL. For example, pass SVG content to <code>IconButton(icon=svg_bytes)</code> or <code>button.setIcon(svg_bytes)</code>; <code>ThemeIcon(svg_bytes)</code> is also supported.</li>
 </ol>
 <h2 id="a-qss-rule-has-no-effect">A QSS rule has no effect<a class="headerlink" href="#a-qss-rule-has-no-effect" title="Anchor link to this section">&para;</a></h2>
 <p><strong>Symptom</strong> — A rule in your stylesheet does not change the widget.</p>
@@ -1884,7 +1884,7 @@
 </ol>
 <h2 id="the-notification-banner-does-not-appear">The notification banner does not appear<a class="headerlink" href="#the-notification-banner-does-not-appear" title="Anchor link to this section">&para;</a></h2>
 <p><strong>Symptom</strong> — <code>showNotification()</code> runs but no banner is visible, or <code>NotificationBanner(None)</code> raises <code>AttributeError</code>.</p>
-<p><strong>Cause</strong> — The banner needs a parent widget, and it is drawn over the top edge of that parent only. In the current release, the banner also keeps a fixed height of 0, so it stays invisible even with a parent; see the known issue in <a href="../guides/show-feedback/">Show progress and notifications</a>.</p>
+<p><strong>Cause</strong> — The banner needs a parent widget, and it is drawn over the top edge of that parent only.</p>
 <p><strong>Fix</strong></p>
 <ol>
 <li>Create the banner with the window as its parent: <code>NotificationBanner(window)</code>.</li>

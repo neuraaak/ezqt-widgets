@@ -2648,7 +2648,7 @@
 <td>The tag is clicked</td>
 </tr>
 <tr>
-<td><code>toggle_keyword</code></td>
+<td><code>toggleKeyword</code></td>
 <td><code>(str)</code></td>
 <td>The tag is toggled; the string is the tag's <code>name</code></td>
 </tr>
@@ -2771,7 +2771,7 @@
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">tag</span> <span class="o">=</span> <span class="n">ClickableTagLabel</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Python"</span><span class="p">,</span> <span class="n">enabled</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">status_color</span><span class="o">=</span><span class="s2">"#0078d4"</span><span class="p">)</span>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">tag</span><span class="o">.</span><span class="n">stateChanged</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="k">lambda</span> <span class="n">selected</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Selected: </span><span class="si">{</span><span class="n">selected</span><span class="si">}</span><span class="s2">"</span><span class="p">))</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">tag</span><span class="o">.</span><span class="n">toggle_keyword</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="k">lambda</span> <span class="n">kw</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Toggled: </span><span class="si">{</span><span class="n">kw</span><span class="si">}</span><span class="s2">"</span><span class="p">))</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">tag</span><span class="o">.</span><span class="n">toggleKeyword</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="k">lambda</span> <span class="n">kw</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Toggled: </span><span class="si">{</span><span class="n">kw</span><span class="si">}</span><span class="s2">"</span><span class="p">))</span>
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">tag</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
 </span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">app</span><span class="o">.</span><span class="n">exec</span><span class="p">()</span>
