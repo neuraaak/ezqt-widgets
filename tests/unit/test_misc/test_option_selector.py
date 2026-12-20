@@ -195,3 +195,19 @@ class TestOptionSelector:
         min_size_hint = selector.minimumSizeHint()
         assert min_size_hint.width() > 0
         assert min_size_hint.height() > 0
+
+
+@pytest.mark.usefixtures("qt_widget_cleanup")
+def test_reorient_populated_selector() -> None:
+    selector = OptionSelector(["a", "b"])
+    selector.show()
+    selector.toggleSelection(1)
+    selector.orientation = "vertical"
+    assert selector.value_id == 1
+    assert selector._selector.geometry() == selector._selector_geometry_for_option(
+        selector._options[1]
+    )
+    selector.addOption(2, "c")
+    for index, option in selector._options.items():
+        assert selector._grid.itemAtPosition(index, 0).widget() is option
+    selector.close()

@@ -273,6 +273,14 @@ class OptionSelector(QFrame):
         """
         if value.lower() in ["horizontal", "vertical"]:
             self._orientation = value.lower()
+            if self._selector_animation is not None:
+                self._selector_animation.stop()
+            for index, option in enumerate(self._options.values()):
+                self._grid.removeWidget(option)
+                self._place_option(option, index)
+            self._grid.activate()
+            if self._value_id in self._options:
+                self._set_selector_geometry(self._options[self._value_id])
             self.updateGeometry()
 
     @property
@@ -351,6 +359,10 @@ class OptionSelector(QFrame):
                 self._selector.lower()  # Ensure selector stays below
                 self._selector.update()  # Force refresh if needed
 
+    def _place_option(self, option: FramedLabel, index: int) -> None:
+        row, column = (0, index) if self._orientation == "horizontal" else (index, 0)
+        self._grid.addWidget(option, row, column)
+
     def addOption(self, option_id: int, option_text: str) -> None:
         """Add a new option to the selector.
 
@@ -367,11 +379,7 @@ class OptionSelector(QFrame):
         option.setProperty("type", "OptionSelector_Option")
 
         # Add to grid based on orientation
-        option_index = len(self._options.items())
-        if self._orientation == "horizontal":
-            self._grid.addWidget(option, 0, option_index)
-        else:  # vertical
-            self._grid.addWidget(option, option_index, 0)
+        self._place_option(option, len(self._options))
 
         # Store option
         self._options[option_id] = option
