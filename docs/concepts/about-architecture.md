@@ -99,7 +99,6 @@ Both source checkouts and installed wheels include the example theme assets.
 | ---------- | -------------------------------------------------------------------------------- |
 | `PySide6`  | Official LGPL Qt binding for Python; preferred over PyQt for licence flexibility |
 | `typer`    | Typed commands, grouped options and Rich help                                    |
-| `ezplog`   | Logging framework and shared CLI dependencies                                    |
 | `rich`     | Rich terminal output without extra configuration                                 |
 | `PyYAML`   | YAML palettes for the bundled example themes                                     |
 
