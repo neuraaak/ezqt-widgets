@@ -215,3 +215,13 @@ def test_single_reset_at_completion() -> None:
     assert completed.wait(1000)
     assert completed.count() == resets.count() == 1
     assert not timer._timer.isActive()
+
+
+@pytest.mark.usefixtures("qt_widget_cleanup")
+def test_nonpositive_duration_paints() -> None:
+    timer = CircularTimer(duration=0)
+    assert timer.duration == 1
+    assert not timer.grab().isNull()
+    timer.duration = -10
+    assert timer.duration == 1
+    assert not timer.grab().isNull()
