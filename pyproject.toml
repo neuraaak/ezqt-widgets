@@ -72,12 +72,8 @@ test = [
     "import-linter>=2.17,<3",
 ]
 docs = [
-    "mkdocs>=1.6.1,<2",
-    "mkdocs-material>=9.7,<10",
+    "zensical>=0.1.6,<0.2",
     "mkdocstrings[python]>=1.0,<2",
-    "mkdocs-section-index>=0.3.11,<0.4",
-    "mkdocs-coverage>=2.0,<3",
-    "mike>=2.1,<3",
     "pymdown-extensions>=13.0,<15",
     "git-cliff>=2.12,<3",
     "grimp>=3.20,<4",
@@ -86,6 +82,8 @@ docs = [
     # only `docs` + `test`, so poethepoet must be reachable from this group.
     "poethepoet>=0.49,<0.50",
 ]
+# Versioned deploy uses the Zensical mike fork, built only by the deploy job.
+deploy = ["mike>=2.2,<3"]
 dev = [
     # Tests (single source of truth, no duplication)
     { include-group = "test" },
@@ -135,6 +133,9 @@ ezqt-widgets = "ezqt_widgets.cli.main:main"
 # ///////////////////////////////////////////////////////////////
 
 # uv run selects the environment; tasks must retain that Python version.
+[tool.uv.sources]
+mike = { git = "https://github.com/squidfunk/mike.git" }
+
 [tool.poe]
 executor = { type = "simple" }
 
@@ -152,9 +153,9 @@ test = "pytest"
 test-ci = "pytest --cov-fail-under=70"
 test-unit = "pytest tests/unit"
 test-fast = "pytest -n auto -m 'not slow'"
-docs = "mkdocs serve"
-docs-build = { sequence = [{ ref = "graph" }, { cmd = "mkdocs build --strict" }] }
-docs-coverage = "pytest --cov=src/ezqt_widgets --cov-report=html --cov-report=xml -q"
+docs = "zensical serve"
+docs-build = { sequence = [{ ref = "graph" }, { cmd = "zensical build --clean --strict" }] }
+docs-coverage = "pytest --cov=src/ezqt_widgets --cov-report=html:docs/coverage/report --cov-report=xml -q"
 graph = "python .scripts/dev/generate_architecture_graph.py"
 version = "python .scripts/dev/update_version.py"
 read-version = '''python -c "import tomllib, pathlib; print(tomllib.loads(pathlib.Path('pyproject.toml').read_text(encoding='utf-8'))['project']['version'])"'''

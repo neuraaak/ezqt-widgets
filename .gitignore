@@ -275,3 +275,6 @@ user_settings/
 
 # Local documentation audit artifacts
 .docs-audit/
+
+# Generated coverage embedded in the Zensical site
+docs/coverage/report/
