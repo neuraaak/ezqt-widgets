@@ -352,7 +352,6 @@ class CircularTimer(QWidget):
                 self._last_update = now
                 # Timer continues (no stop)
             else:
-                self.reset()
                 self.stop()
         self.update()
 

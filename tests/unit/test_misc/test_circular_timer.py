@@ -202,3 +202,16 @@ class TestCircularTimer:
         # Size hints may be (-1, -1) but widget itself must have a size
         assert timer.width() >= 24  # Minimum size defined in widget
         assert timer.height() >= 24
+
+
+@pytest.mark.usefixtures("qt_widget_cleanup")
+def test_single_reset_at_completion() -> None:
+    from PySide6.QtTest import QSignalSpy
+
+    timer = CircularTimer(duration=20)
+    timer.start()
+    completed = QSignalSpy(timer.cycleCompleted)
+    resets = QSignalSpy(timer.timerReset)
+    assert completed.wait(1000)
+    assert completed.count() == resets.count() == 1
+    assert not timer._timer.isActive()
