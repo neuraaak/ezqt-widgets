@@ -34,8 +34,8 @@ from PySide6.QtWidgets import QLabel
 
 # Local imports
 from ...types import ColorType, IconSourceExtended, WidgetParent
-from ...utils._network_utils import fetch_url_bytes
 from ..misc.theme_icon import ThemeIcon
+from ..shared._remote_icon import RemoteIcon
 
 # ///////////////////////////////////////////////////////////////
 # FUNCTIONS
@@ -72,10 +72,10 @@ def _colorize_pixmap(pixmap: QPixmap, color: QColor) -> QPixmap:
 def _load_icon_from_source(
     source: IconSourceExtended, size: QSize | None = None
 ) -> QPixmap:
-    """Load an icon from various sources (path, URL, QIcon, QPixmap).
+    """Load an icon from various sources (path, QIcon, QPixmap).
 
     Args:
-        source: Icon source (ThemeIcon, QIcon, QPixmap, file path, or URL).
+        source: Icon source (ThemeIcon, QIcon, QPixmap, or file path).
         size: Desired size for the icon (default: None).
 
     Returns:
@@ -94,15 +94,7 @@ def _load_icon_from_source(
             )
         pixmap = themed_icon.pixmap(size or QSize(16, 16))
     elif isinstance(source, str):
-        if source.startswith(("http://", "https://")):
-            image_data = fetch_url_bytes(source)
-            if image_data:
-                pixmap = QPixmap()
-                pixmap.loadFromData(image_data)
-            else:
-                pixmap = QPixmap(16, 16)
-                pixmap.fill(Qt.GlobalColor.transparent)
-        elif source.lower().endswith(".svg"):
+        if source.lower().endswith(".svg"):
             renderer = QSvgRenderer(source)
             if renderer.isValid():
                 pixmap = QPixmap(size or QSize(16, 16))
@@ -206,29 +198,16 @@ class ToggleIcon(QLabel):
         self._min_height = min_height
         self._state = initial_state
 
-        # Setup icons
-        self._use_custom_icons = opened_icon is not None or closed_icon is not None
-
-        if self._use_custom_icons:
-            # Use provided icons
-            self._opened_icon = (
-                _load_icon_from_source(
-                    opened_icon, QSize(self._icon_size, self._icon_size)
-                )
-                if opened_icon is not None
-                else None
-            )
-            self._closed_icon = (
-                _load_icon_from_source(
-                    closed_icon, QSize(self._icon_size, self._icon_size)
-                )
-                if closed_icon is not None
-                else None
-            )
-        else:
-            # Use paintEvent to draw icons
-            self._opened_icon = None
-            self._closed_icon = None
+        self._opened_request = RemoteIcon(self)
+        self._opened_request.ready.connect(self._set_opened_icon)
+        self._closed_request = RemoteIcon(self)
+        self._closed_request.ready.connect(self._set_closed_icon)
+        self._opened_icon: QPixmap | None = None
+        self._closed_icon: QPixmap | None = None
+        if opened_icon is not None:
+            self.opened_icon = opened_icon
+        if closed_icon is not None:
+            self.closed_icon = closed_icon
 
         # Setup widget
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
@@ -278,6 +257,11 @@ class ToggleIcon(QLabel):
         Args:
             value: The icon source (str, QIcon, or QPixmap).
         """
+        if self._opened_request.request(value):
+            return
+        self._set_opened_icon(value)
+
+    def _set_opened_icon(self, value: IconSourceExtended) -> None:
         self._opened_icon = _load_icon_from_source(
             value, QSize(self._icon_size, self._icon_size)
         )
@@ -300,6 +284,11 @@ class ToggleIcon(QLabel):
         Args:
             value: The icon source (str, QIcon, or QPixmap).
         """
+        if self._closed_request.request(value):
+            return
+        self._set_closed_icon(value)
+
+    def _set_closed_icon(self, value: IconSourceExtended) -> None:
         self._closed_icon = _load_icon_from_source(
             value, QSize(self._icon_size, self._icon_size)
         )
@@ -535,11 +524,10 @@ class ToggleIcon(QLabel):
             self.setProperty("class", "drop_down")
         else:
             self.setProperty("class", "drop_up")
-        if self._use_custom_icons:
-            icon = self._opened_icon if self._state == "opened" else self._closed_icon
-            if icon is not None:
-                colored_icon = _colorize_pixmap(icon, self._icon_color)
-                self.setPixmap(colored_icon)
+        icon = self._opened_icon if self._state == "opened" else self._closed_icon
+        self._use_custom_icons = icon is not None and not icon.isNull()
+        if icon is not None and self._use_custom_icons:
+            self.setPixmap(_colorize_pixmap(icon, self._icon_color))
             self.setAlignment(Qt.AlignmentFlag.AlignCenter)
         else:
             self.setPixmap(QPixmap())

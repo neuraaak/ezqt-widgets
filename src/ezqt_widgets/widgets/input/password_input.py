@@ -25,11 +25,11 @@ from PySide6.QtGui import QIcon, QMouseEvent, QPainter, QPaintEvent, QPixmap
 from PySide6.QtWidgets import QLineEdit, QProgressBar, QVBoxLayout, QWidget
 
 from ...types import IconSourceExtended
-
-# Local imports
-from ...utils._network_utils import fetch_url_bytes
 from ..misc.theme_icon import ThemeIcon
 from ..shared import SVG_EYE_CLOSED, SVG_EYE_OPEN
+
+# Local imports
+from ..shared._remote_icon import RemoteIcon
 
 # ///////////////////////////////////////////////////////////////
 # UTILITY FUNCTIONS
@@ -82,18 +82,16 @@ def _get_strength_color(score: int) -> str:
 
 
 def _load_icon_from_source(source: IconSourceExtended) -> QIcon | None:
-    """Load icon from various sources (ThemeIcon, QIcon, QPixmap, path, URL, etc.).
+    """Decode local icon sources or downloaded bytes.
 
     Supports loading icons from:
         - ThemeIcon/QIcon objects (returned as-is)
         - QPixmap objects (wrapped into QIcon)
         - Local file paths (PNG, JPG, etc.)
         - Local SVG files
-        - Remote URLs (HTTP/HTTPS)
-        - Remote SVG URLs
 
     Args:
-        source: Icon source (QIcon, path, resource, URL, or SVG).
+        source: Icon source (QIcon, path, resource, bytes, or SVG).
 
     Returns:
         Loaded icon or None if loading failed.
@@ -121,33 +119,7 @@ def _load_icon_from_source(source: IconSourceExtended) -> QIcon | None:
             return None
         return ThemeIcon.from_source(QIcon(pixmap))
     elif isinstance(source, str):
-        # Handle URL
-        if source.startswith(("http://", "https://")):
-            image_data = fetch_url_bytes(source)
-            if not image_data:
-                return None
-
-            # Handle SVG from URL
-            if source.lower().endswith(".svg"):
-                from PySide6.QtCore import QByteArray
-                from PySide6.QtSvg import QSvgRenderer
-
-                renderer = QSvgRenderer(QByteArray(image_data))
-                pixmap = QPixmap(QSize(16, 16))
-                pixmap.fill(Qt.GlobalColor.transparent)
-                painter = QPainter(pixmap)
-                renderer.render(painter)
-                painter.end()
-                return ThemeIcon.from_source(QIcon(pixmap))
-
-            # Handle raster image from URL
-            pixmap = QPixmap()
-            if not pixmap.loadFromData(image_data):
-                return None
-            return ThemeIcon.from_source(QIcon(pixmap))
-
-        # Handle local SVG
-        elif source.lower().endswith(".svg"):
+        if source.lower().endswith(".svg"):
             from PySide6.QtSvg import QSvgRenderer
 
             renderer = QSvgRenderer(source)
@@ -244,8 +216,10 @@ class PasswordInput(QWidget):
         self._strength_bar_height: int = strength_bar_height
         self._show_icon: QIcon | None = None
         self._hide_icon: QIcon | None = None
-        self._show_icon_source: IconSourceExtended = show_icon
-        self._hide_icon_source: IconSourceExtended = hide_icon
+        self._show_request = RemoteIcon(self)
+        self._show_request.ready.connect(self._set_show_icon)
+        self._hide_request = RemoteIcon(self)
+        self._hide_request.ready.connect(self._set_hide_icon)
         self._icon_size: QSize = (
             QSize(*icon_size) if isinstance(icon_size, (tuple, list)) else icon_size
         )
@@ -303,13 +277,6 @@ class PasswordInput(QWidget):
             self._password_input.setRightIcon(self._hide_icon, self._icon_size)
         elif not self._password_visible and self._show_icon:
             self._password_input.setRightIcon(self._show_icon, self._icon_size)
-        # Handle case where icons are not yet loaded
-        elif not self._password_visible and self._show_icon_source:
-            # Try to load icon from source if not already loaded
-            icon = _load_icon_from_source(self._show_icon_source)
-            if icon:
-                self._show_icon = icon
-                self._password_input.setRightIcon(icon, self._icon_size)
 
     def _update_strength_color(self, score: int) -> None:
         """Update strength bar color based on score.
@@ -406,7 +373,14 @@ class PasswordInput(QWidget):
         Args:
             value: The icon source (ThemeIcon, QIcon, QPixmap, path, URL, or None).
         """
-        self._show_icon_source = value
+        if self._show_request.request(value):
+            if self._show_icon is None:
+                self._show_icon = _load_icon_from_source(SVG_EYE_OPEN)
+                self._update_icon()
+            return
+        self._set_show_icon(value)
+
+    def _set_show_icon(self, value: IconSourceExtended) -> None:
         self._show_icon = _load_icon_from_source(value)
         if not self._password_visible:
             self._update_icon()
@@ -427,7 +401,14 @@ class PasswordInput(QWidget):
         Args:
             value: The icon source (ThemeIcon, QIcon, QPixmap, path, URL, or None).
         """
-        self._hide_icon_source = value
+        if self._hide_request.request(value):
+            if self._hide_icon is None:
+                self._hide_icon = _load_icon_from_source(SVG_EYE_CLOSED)
+                self._update_icon()
+            return
+        self._set_hide_icon(value)
+
+    def _set_hide_icon(self, value: IconSourceExtended) -> None:
         self._hide_icon = _load_icon_from_source(value)
         if self._password_visible:
             self._update_icon()

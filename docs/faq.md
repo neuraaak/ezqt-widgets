@@ -2,7 +2,7 @@
 
 ## Which Python versions are supported?
 
-Python 3.13 and newer. Python 3.13 and 3.14 are tested. Older interpreters raise an error on import — see [Troubleshooting](troubleshooting.md#import-fails-with-requires-python-313-or-higher).
+Python 3.13 and newer. Python 3.13, 3.14 and 3.15 are tested. Older interpreters raise an error on import — see [Troubleshooting](troubleshooting.md#import-fails-with-requires-python-313-or-higher).
 
 ## Which Qt binding does it use?
 

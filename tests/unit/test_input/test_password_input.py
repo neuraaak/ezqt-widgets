@@ -143,37 +143,32 @@ class TestLoadIconFromSource:
         icon = load_icon_from_source(original_icon)
         assert isinstance(icon, QIcon)
 
-    @patch("ezqt_widgets.widgets.input.password_input.fetch_url_bytes")
-    def test_should_load_icon_from_url_when_source_is_url_string(
-        self, mock_fetch, qt_widget_cleanup
-    ) -> None:
-        """Test load_icon_from_source with URL."""
+    @patch("ezqt_widgets.utils._network_utils.UrlFetcher.fetch", autospec=True)
+    def test_remote_icons_keep_fallback_and_ignore_stale_data(self, fetch, qt_widget_cleanup):
         from PySide6.QtCore import QBuffer, QIODevice
-        from PySide6.QtGui import QColor
+
+        url = "https://example.com/icon.png"
+        widget = PasswordInput(show_icon=url, hide_icon=url)
+        assert fetch.call_count == 2
+        show, hide = (call.args[0] for call in fetch.call_args_list)
+        fallback = widget.show_icon
+        assert fallback and not fallback.isNull()
+        hidden = widget.hide_icon
+        hide.fetched.emit(url, None)
+        assert widget.hide_icon is hidden
 
         pixmap = QPixmap(16, 16)
-        pixmap.fill(QColor(255, 0, 0))
-
+        pixmap.fill(Qt.GlobalColor.red)
         buffer = QBuffer()
         buffer.open(QIODevice.OpenModeFlag.WriteOnly)
-        pixmap.save(buffer, "PNG")
-        png_content = buffer.data()
-        buffer.close()
-
-        mock_fetch.return_value = bytes(png_content)
-
-        # Test icon loading from URL
-        icon = load_icon_from_source("https://example.com/icon.png")
-        assert isinstance(icon, QIcon)
-
-    @patch("ezqt_widgets.widgets.input.password_input.fetch_url_bytes")
-    def test_should_return_none_when_url_fetch_fails(self, mock_fetch) -> None:
-        """Test load_icon_from_source with URL failure."""
-        mock_fetch.return_value = None
-
-        # Test loading failure
-        icon = load_icon_from_source("https://example.com/icon.png")
-        assert icon is None
+        assert pixmap.save(buffer, "PNG")
+        data = bytes(buffer.data())
+        widget.show_icon = url
+        assert widget.show_icon is fallback
+        show.fetched.emit(url, data)
+        assert widget.show_icon is fallback
+        fetch.call_args.args[0].fetched.emit(url, data)
+        assert widget.show_icon is not fallback and not widget.show_icon.isNull()
 
 
 class Test_PasswordLineEdit:

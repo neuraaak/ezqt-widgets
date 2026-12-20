@@ -16,7 +16,7 @@
 
 ## 📦 Installation
 
-Requires Python 3.13 or newer; Python 3.13 and 3.14 are tested.
+Requires Python 3.13 or newer; Python 3.13, 3.14 and 3.15 are tested.
 
 ```bash
 uv add ezqt-widgets
@@ -92,7 +92,7 @@ Full documentation is available online: **[neuraaak.github.io/ezqt-widgets](http
 
 ## 🧪 Testing
 
-The test suite covers widgets, CLI contracts and development tooling on Python 3.13 and 3.14.
+The test suite covers widgets, CLI contracts and development tooling on Python 3.13, 3.14 and 3.15.
 
 ```bash
 # Install dev dependencies
@@ -180,7 +180,6 @@ See the **[Development Guide](https://neuraaak.github.io/ezqt-widgets/guides/dev
 ## 📦 Dependencies
 
 - **PySide6>=6.11,<7** – Qt for Python framework
-- **ezplog>=2.5.0,<3** – Logging framework and CLI dependencies
 - **typer>=0.29.3,<0.30** – Typed command-line interface
 - **rich>=14.0,<16** – Terminal formatting and output
 - **PyYAML>=6.0.2,<7** – YAML configuration support

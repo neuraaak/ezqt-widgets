@@ -663,3 +663,22 @@ def test_reset_during_and_after_loading(enabled: bool) -> None:
     button.stopLoading()
     button.resetLoading()
     assert button.isEnabled() == enabled
+
+
+@pytest.mark.usefixtures("qt_widget_cleanup")
+def test_spinner_bounds_and_icon_changes() -> None:
+    button = LoaderButton(animation_speed=5)
+    icon = button.loading_icon
+    button.startLoading()
+    timer = button._animation_timer
+    assert timer and timer.interval() == 10
+    button.animation_speed = 200
+    assert timer.interval() == 20
+    button.loading_icon = None
+    assert not timer.isActive() and button._animation_timer is None
+    button.resetLoading()
+    button.startLoading()
+    assert button._animation_timer is None
+    button.loading_icon = icon
+    assert button._animation_timer and button._animation_timer.isActive()
+    button.resetLoading()

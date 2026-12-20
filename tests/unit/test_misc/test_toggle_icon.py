@@ -189,3 +189,29 @@ class TestToggleIcon:
         # Set to closed
         icon.setStateClosed()
         assert icon.state == "closed"
+
+
+@pytest.mark.usefixtures("qt_widget_cleanup")
+def test_remote_icons_load_independently() -> None:
+    from unittest.mock import patch
+
+    from PySide6.QtGui import QPixmap
+
+    url = "https://example.com/icon.svg"
+    data = b'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><circle cx="8" cy="8" r="6"/></svg>'
+    with patch(
+        "ezqt_widgets.utils._network_utils.UrlFetcher.fetch", autospec=True
+    ) as fetch:
+        widget = ToggleIcon(opened_icon=url, closed_icon=url)
+        assert fetch.call_count == 2
+        opened, closed = (call.args[0] for call in fetch.call_args_list)
+        assert not widget._use_custom_icons
+        closed.fetched.emit(url, data)
+        assert widget.closed_icon and widget._use_custom_icons
+        previous = widget.closed_icon
+        widget.closed_icon = url
+        assert widget.closed_icon is previous
+        widget.opened_icon = QPixmap(16, 16)
+        local = widget.opened_icon
+        opened.fetched.emit(url, data)
+        assert widget.opened_icon is local
