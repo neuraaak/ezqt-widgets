@@ -50,10 +50,18 @@ def test_usage_error(args: list[str]) -> None:
 
 @pytest.mark.parametrize("opened", [True, False])
 def test_docs(opened: bool, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(_docs.webbrowser, "open", lambda *_args, **_kwargs: opened)
+    expected_url = f"https://neuraaak.github.io/ezqt-widgets/{__version__}/"
+    calls = []
+
+    def open_browser(url: str, *, new: int) -> bool:
+        calls.append((url, new))
+        return opened
+
+    monkeypatch.setattr(_docs.webbrowser, "open", open_browser)
     result = CliRunner().invoke(cli, ["docs"])
     assert result.exit_code == 0
-    assert _docs.DOCS_URL in result.output
+    assert expected_url in result.output
+    assert calls == [(expected_url, 2)]
 
 
 def test_docs_error(monkeypatch: pytest.MonkeyPatch) -> None:
