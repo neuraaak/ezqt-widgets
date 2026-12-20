@@ -98,6 +98,7 @@ class DraggableItem(QFrame):
         self._text = text
         self._is_dragging = False
         self._drag_start_pos = QPoint()
+        self._click_pending = False
         self._compact = compact
 
         # Configure widget
@@ -241,6 +242,7 @@ class DraggableItem(QFrame):
             event: The mouse event.
         """
         if event.button() == Qt.MouseButton.LeftButton:
+            self._click_pending = True
             self._drag_start_pos = event.position().toPoint()
         super().mousePressEvent(event)
 
@@ -259,6 +261,7 @@ class DraggableItem(QFrame):
             ).manhattanLength() < 10:
                 return
 
+            self._click_pending = False
             self._is_dragging = True
             self.setProperty("dragging", True)
             self.style().unpolish(self)
@@ -289,6 +292,13 @@ class DraggableItem(QFrame):
         self.setProperty("dragging", False)
         self.style().unpolish(self)
         self.style().polish(self)
+        if event.button() == Qt.MouseButton.LeftButton:
+            clicked = self._click_pending and self.rect().contains(
+                event.position().toPoint()
+            )
+            self._click_pending = False
+            if clicked:
+                self.itemClicked.emit(self._item_id)
         super().mouseReleaseEvent(event)
 
     # ///////////////////////////////////////////////////////////////
@@ -651,6 +661,7 @@ class DraggableList(QWidget):
         )
 
         # Connect signals
+        item_widget.itemClicked.connect(self.itemClicked)
         item_widget.itemRemoved.connect(self._on_item_removed)
 
         # Hide removal icon if necessary
@@ -775,6 +786,7 @@ class DraggableList(QWidget):
             )
 
             # Connect signals
+            item_widget.itemClicked.connect(self.itemClicked)
             item_widget.itemRemoved.connect(self._on_item_removed)
 
             # Hide removal icon if necessary

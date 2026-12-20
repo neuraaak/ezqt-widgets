@@ -636,3 +636,24 @@ def test_move_bounds() -> None:
         assert widget.getItemPosition("a") == expected
         assert widget._container_layout.indexOf(widget._item_widgets["a"]) == expected
         assert moved.at(index) == ["a", 1 - expected, expected]
+
+
+@pytest.mark.usefixtures("qt_widget_cleanup")
+def test_click_both_creation_paths() -> None:
+    from PySide6.QtTest import QSignalSpy, QTest
+
+    widget = DraggableList(items=["a"])
+    widget.addItem("b")
+    clicked = QSignalSpy(widget.itemClicked)
+    for index, key in enumerate(["a", "b"]):
+        item = widget._item_widgets[key]
+        local = QSignalSpy(item.itemClicked)
+        QTest.mouseClick(item, Qt.MouseButton.RightButton)
+        QTest.mouseClick(item, Qt.MouseButton.LeftButton)
+        assert local.count() == 1
+        assert clicked.at(index) == [key]
+    QTest.mousePress(item, Qt.MouseButton.LeftButton)
+    QTest.mouseMove(item, QPoint(1, 1))
+    QTest.mouseRelease(item, Qt.MouseButton.LeftButton)
+    item.content_widget.hoverIconClicked.emit()
+    assert clicked.count() == 2
