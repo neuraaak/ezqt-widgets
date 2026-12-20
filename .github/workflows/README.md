@@ -1,13 +1,13 @@
 # CI/CD Pipeline
 
-Numbered reusable workflows, one responsibility each, numbered by dependency
+Numbered workflows, one responsibility each, numbered by dependency
 order. The number sorts them in the file tree and documents the cascade.
 
 ```text
 00-install-deps  ← primes the uv cache (keyed on uv.lock)
 01-ci            ← quality ∥ type-check ∥ security → test matrix; the quality gate
-02-tag-sync      ← orchestrator: CI gate → tag_action → cascade 03 then 04
-03-publish       ← build always; upload to PyPI on `create` only (OIDC)
+02-tag-sync      ← orchestrator: CI gate → tag_action → dispatch 03 (skip → 04)
+03-publish       ← standalone dispatch; build, upload on create (OIDC), then 04
 04-docs          ← build (strict) on PRs; deploy latest / dev / none by tag_action
 ```
 
@@ -34,22 +34,21 @@ branch before it ever runs for real on `main`.
 - **`vX-latest`** — floating major alias, force-pushed to the latest **release**
   only (on `create`), never on every commit.
 
-## Why a single orchestrator (`02`)
+## Dispatch and recovery
 
-A tag pushed by `GITHUB_TOKEN` does **not** trigger another workflow (loop
-protection). So `02-tag-sync` calls `03` and `04` directly via `uses:` rather
-than relying on a `push: tags` event that would never fire.
+A tag pushed by `GITHUB_TOKEN` does not trigger a push workflow. `02` therefore
+dispatches `03-publish.yml` as a separate run, with `actions: write` and the
+expected commit SHA. Release mode runs from the immutable version tag; preview
+mode runs from the source branch. `03` checks the SHA and version, re-runs the
+quality gate, builds once, then publishes that artifact with OIDC attestations.
+It calls `04` after successful publication, or in preview mode without pushing.
+`02` calls `04` directly only for `skip`.
 
-## Gating is keyed on inputs, not `github.event_name`
-
-In a reusable workflow the `github` context is **inherited from the caller**, so
-`github.event_name` inside `03`/`04` is the caller's event (`push`), never
-`workflow_call`. Publish/deploy steps therefore gate on the `tag_action` input.
-
-The one legitimate use of `github.event_name` is the opposite question — "was
-there an upstream gate?". A `workflow_dispatch` of `03` runs without `02`'s CI
-gate, so `03` re-runs `poe check` under `event_name == 'workflow_dispatch'`;
-on the cascade path that condition never matches and the gate is not repeated.
+The dispatch job succeeding means that `03` was started, not that publication
+finished. Check the separate `03 · Publish` run for the final result.
+To recover an interrupted upload, run `03-publish.yml` from `vX.Y.Z` with
+`tag_action=create`. Uploads skip existing files and docs deploys are replay-safe.
+Manual dispatch defaults to `preview`.
 
 ## No `secrets: inherit`
 

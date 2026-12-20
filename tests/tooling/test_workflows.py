@@ -84,7 +84,7 @@ def test_publish_checks_wheel_contents(complete: bool, tmp_path: Path) -> None:
 
 
 def test_release_requires_matching_tag(tmp_path: Path) -> None:
-    script = _step("03-publish.yml", "Verify release tag")
+    script = _step("03-publish.yml", "Verify the build commit matches the version tag")
     bash = shutil.which("bash")
     if not bash:
         pytest.skip("Bash unavailable")
@@ -110,7 +110,7 @@ def test_release_requires_matching_tag(tmp_path: Path) -> None:
         return (
             subprocess.run(
                 [bash, "-ec", script],
-                env={**os.environ, "VERSION": "1.2.3"},
+                env={**os.environ, "TAG": "v1.2.3", "BUILD_REF": "refs/tags/v1.2.3"},
                 cwd=tmp_path,
                 check=False,
             ).returncode
@@ -118,9 +118,49 @@ def test_release_requires_matching_tag(tmp_path: Path) -> None:
         )
 
     git("init")
+    git("remote", "add", "origin", str(tmp_path))
     git("commit", "--allow-empty", "-m", "release")
     assert not matches()
     git("tag", "v1.2.3")
     assert matches()
     git("commit", "--allow-empty", "-m", "later")
     assert not matches()
+
+
+@pytest.mark.parametrize("expected_sha", ["", "current", "stale"])
+def test_dispatch_rejects_moved_ref(expected_sha: str, tmp_path: Path) -> None:
+    script = _step("03-publish.yml", "Verify the dispatched commit")
+    bash = shutil.which("bash")
+    assert bash
+    result = subprocess.run(
+        [bash, "-ec", "git() { echo current; };\n" + script],
+        env={**os.environ, "EXPECTED_SHA": expected_sha},
+        cwd=tmp_path,
+        check=False,
+        capture_output=True,
+    )
+    assert result.returncode == (1 if expected_sha == "stale" else 0)
+
+
+def test_publish_dispatch_and_docs_ownership() -> None:
+    def workflow(name: str) -> dict:
+        return yaml.safe_load((WORKFLOWS / name).read_text(encoding="utf-8"))
+
+    orchestrator = workflow("02-tag-sync.yml")
+    publisher = workflow("03-publish.yml")
+    # PyYAML's YAML 1.1 parser reads the unquoted `on` key as True.
+    triggers = publisher[True]
+    assert "workflow_call" not in triggers
+    assert triggers["workflow_dispatch"]["inputs"]["tag_action"]["default"] == "preview"
+    dispatch = orchestrator["jobs"]["publish"]
+    assert dispatch["permissions"] == {"actions": "write"}
+    assert dispatch["if"] == "needs.tag-sync.outputs.tag_action != 'skip'"
+    assert orchestrator["jobs"]["docs"]["with"]["tag_action"] == "skip"
+    publish = publisher["jobs"]["publish"]
+    assert publish["if"] == "inputs.tag_action == 'create'"
+    upload = next(
+        step for step in publish["steps"] if step.get("name") == "Publish (OIDC)"
+    )
+    assert upload["with"]["attestations"] is True
+    assert upload["with"]["skip-existing"] is True
+    assert "needs.publish.result == 'success'" in publisher["jobs"]["docs"]["if"]
