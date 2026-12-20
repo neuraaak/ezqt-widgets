@@ -32,6 +32,7 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QScrollArea,
     QSizePolicy,
+    QStyle,
     QVBoxLayout,
     QWidget,
 )
@@ -121,9 +122,8 @@ class DraggableItem(QFrame):
             layout.setContentsMargins(8, 4, 8, 4)  # Normal margins
         layout.setSpacing(8)
 
-        # Default icon for drag & drop if no icon is provided
         if icon is None:
-            icon = "https://img.icons8.com/?size=100&id=8329&format=png&color=000000"
+            icon = self.style().standardIcon(QStyle.StandardPixmap.SP_TrashIcon)
 
         # Content widget (HoverLabel with removal icon)
         icon_size = QSize(16, 16) if self._compact else QSize(20, 20)

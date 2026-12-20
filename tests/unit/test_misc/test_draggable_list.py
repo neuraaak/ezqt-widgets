@@ -615,3 +615,11 @@ class TestDraggableListIntegration:
         # Verify that all items have removal disabled
         for widget in draggable_list._item_widgets.values():
             assert widget.content_widget.icon_enabled is False
+
+
+@pytest.mark.usefixtures("qt_widget_cleanup")
+def test_default_icon_is_local() -> None:
+    item = DraggableItem("a", "Alpha")
+    label = item.content_widget
+    assert label._url_fetcher is None
+    assert label.hover_icon and not label.hover_icon.isNull()

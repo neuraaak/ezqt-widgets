@@ -61,6 +61,8 @@ class UrlFetcher(QObject):
         manager = _get_network_manager()
         request = QNetworkRequest(QUrl(url))
         reply = manager.get(request)
+        # Destroy pending replies with the fetcher, before their timers disappear.
+        reply.setParent(self)
 
         timer = QTimer(self)
         timer.setSingleShot(True)
@@ -73,10 +75,6 @@ class UrlFetcher(QObject):
             reply.deleteLater()
             self.fetched.emit(url, data)
 
-        def _on_timeout() -> None:
-            reply.abort()
-            _cleanup(None)
-
         def _on_finished() -> None:
             if reply.error() != QNetworkReply.NetworkError.NoError:
                 _cleanup(None)
@@ -84,7 +82,7 @@ class UrlFetcher(QObject):
             data = bytes(reply.readAll().data())
             _cleanup(data)
 
-        timer.timeout.connect(_on_timeout)
+        timer.timeout.connect(reply.abort)  # abort also emits finished
         reply.finished.connect(_on_finished)
         timer.start(timeout_ms)
         self._pending[reply] = timer
