@@ -59,6 +59,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
 
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
@@ -86,6 +88,17 @@ jobs:
           fi
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "Version: $VERSION"
+
+      - name: Verify release tag
+        if: inputs.tag_action == 'create'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          TAG_COMMIT=$(git rev-parse --verify "refs/tags/v${VERSION}^{commit}")
+          if [ "$(git rev-parse HEAD)" != "$TAG_COMMIT" ]; then
+            echo "::error::Checkout does not match v$VERSION"
+            exit 1
+          fi
 
       - name: Install Qt runtime libraries
         run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends libegl1 libopengl0 libgl1 libxkbcommon0 libdbus-1-3
