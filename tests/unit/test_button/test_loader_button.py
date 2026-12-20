@@ -646,3 +646,20 @@ class TestLoaderButton:
         button._cleanup_timer()
 
         assert button._animation_timer is None
+
+
+@pytest.mark.usefixtures("qt_widget_cleanup")
+@pytest.mark.parametrize("enabled", [True, False])
+def test_reset_during_and_after_loading(enabled: bool) -> None:
+    button = LoaderButton(auto_reset=False)
+    button.setEnabled(enabled)
+    button.startLoading()
+    timer = button._animation_timer
+    assert timer and timer.isActive()
+    button.resetLoading()
+    assert not timer.isActive()
+    assert not button.is_loading and button.isEnabled() == enabled
+    button.startLoading()
+    button.stopLoading()
+    button.resetLoading()
+    assert button.isEnabled() == enabled

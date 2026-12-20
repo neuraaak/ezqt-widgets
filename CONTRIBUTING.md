@@ -39,3 +39,11 @@ Include the following so reviewers can reproduce your results.
 
 Follow [SECURITY.md](SECURITY.md) for private vulnerability reports. Remove
 credentials and personal data from logs and examples before sharing them.
+
+## Retry a failed PyPI upload
+
+If tag sync created the immutable version tag but the upload failed, run
+`03-publish.yml` manually from that exact tag (for example, `v1.2.3`) with
+`tag_action` set to `create`. The checkout must match the commit of the tag
+derived from the project version. Never move a tag to retry an upload.
+Use the default preview mode for validation without publishing.

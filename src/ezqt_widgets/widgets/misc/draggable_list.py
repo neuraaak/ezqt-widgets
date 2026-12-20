@@ -32,6 +32,7 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QScrollArea,
     QSizePolicy,
+    QStyle,
     QVBoxLayout,
     QWidget,
 )
@@ -97,6 +98,7 @@ class DraggableItem(QFrame):
         self._text = text
         self._is_dragging = False
         self._drag_start_pos = QPoint()
+        self._click_pending = False
         self._compact = compact
 
         # Configure widget
@@ -121,9 +123,8 @@ class DraggableItem(QFrame):
             layout.setContentsMargins(8, 4, 8, 4)  # Normal margins
         layout.setSpacing(8)
 
-        # Default icon for drag & drop if no icon is provided
         if icon is None:
-            icon = "https://img.icons8.com/?size=100&id=8329&format=png&color=000000"
+            icon = self.style().standardIcon(QStyle.StandardPixmap.SP_TrashIcon)
 
         # Content widget (HoverLabel with removal icon)
         icon_size = QSize(16, 16) if self._compact else QSize(20, 20)
@@ -241,6 +242,7 @@ class DraggableItem(QFrame):
             event: The mouse event.
         """
         if event.button() == Qt.MouseButton.LeftButton:
+            self._click_pending = True
             self._drag_start_pos = event.position().toPoint()
         super().mousePressEvent(event)
 
@@ -259,6 +261,7 @@ class DraggableItem(QFrame):
             ).manhattanLength() < 10:
                 return
 
+            self._click_pending = False
             self._is_dragging = True
             self.setProperty("dragging", True)
             self.style().unpolish(self)
@@ -289,6 +292,13 @@ class DraggableItem(QFrame):
         self.setProperty("dragging", False)
         self.style().unpolish(self)
         self.style().polish(self)
+        if event.button() == Qt.MouseButton.LeftButton:
+            clicked = self._click_pending and self.rect().contains(
+                event.position().toPoint()
+            )
+            self._click_pending = False
+            if clicked:
+                self.itemClicked.emit(self._item_id)
         super().mouseReleaseEvent(event)
 
     # ///////////////////////////////////////////////////////////////
@@ -651,6 +661,7 @@ class DraggableList(QWidget):
         )
 
         # Connect signals
+        item_widget.itemClicked.connect(self.itemClicked)
         item_widget.itemRemoved.connect(self._on_item_removed)
 
         # Hide removal icon if necessary
@@ -713,7 +724,7 @@ class DraggableList(QWidget):
 
         Args:
             item_id: Identifier of the item to move.
-            new_position: New position (0-based).
+            new_position: Zero-based position, clamped to the first or last item.
 
         Returns:
             True if the item was moved, False otherwise.
@@ -721,6 +732,7 @@ class DraggableList(QWidget):
         if item_id not in self._items:
             return False
 
+        new_position = max(0, min(new_position, len(self._items) - 1))
         old_position = self._items.index(item_id)
         if old_position == new_position:
             return True
@@ -774,6 +786,7 @@ class DraggableList(QWidget):
             )
 
             # Connect signals
+            item_widget.itemClicked.connect(self.itemClicked)
             item_widget.itemRemoved.connect(self._on_item_removed)
 
             # Hide removal icon if necessary

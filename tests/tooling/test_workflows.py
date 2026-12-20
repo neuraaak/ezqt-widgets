@@ -81,3 +81,46 @@ def test_publish_checks_wheel_contents(complete: bool, tmp_path: Path) -> None:
         [sys.executable, "-c", script], cwd=tmp_path, check=False, capture_output=True
     )
     assert result.returncode == (0 if complete else 1), result.stderr
+
+
+def test_release_requires_matching_tag(tmp_path: Path) -> None:
+    script = _step("03-publish.yml", "Verify release tag")
+    bash = shutil.which("bash")
+    if not bash:
+        pytest.skip("Bash unavailable")
+
+    executable = shutil.which("git")
+    assert executable
+
+    def git(*args: str) -> None:
+        subprocess.run(
+            [
+                executable,
+                "-c",
+                "user.name=Test",
+                "-c",
+                "user.email=test@example.org",
+                *args,
+            ],
+            cwd=tmp_path,
+            check=True,
+        )
+
+    def matches() -> bool:
+        return (
+            subprocess.run(
+                [bash, "-ec", script],
+                env={**os.environ, "VERSION": "1.2.3"},
+                cwd=tmp_path,
+                check=False,
+            ).returncode
+            == 0
+        )
+
+    git("init")
+    git("commit", "--allow-empty", "-m", "release")
+    assert not matches()
+    git("tag", "v1.2.3")
+    assert matches()
+    git("commit", "--allow-empty", "-m", "later")
+    assert not matches()

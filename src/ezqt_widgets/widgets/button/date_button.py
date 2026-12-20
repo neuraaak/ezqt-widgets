@@ -193,7 +193,15 @@ class DatePickerDialog(QDialog):
         button_layout.addWidget(ok_button)
         layout.addLayout(button_layout)
 
+        self._initial_selection = self._calendar.selectedDate()
         self._calendar.activated.connect(self.accept)
+
+    def accept(self) -> None:
+        """Confirm the calendar selection, preserving an untouched empty date."""
+        date = self._calendar.selectedDate()
+        if self._selected_date is not None or date != self._initial_selection:
+            self._selected_date = date
+        super().accept()
 
     def _on_date_selected(self, date: QDate) -> None:
         """Handle date selection from calendar.

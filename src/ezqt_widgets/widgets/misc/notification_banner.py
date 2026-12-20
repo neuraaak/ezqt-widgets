@@ -18,7 +18,6 @@ from __future__ import annotations
 # ///////////////////////////////////////////////////////////////
 # Standard library imports
 import base64
-import contextlib
 from enum import Enum
 
 # Third-party imports
@@ -136,6 +135,7 @@ class NotificationBanner(QWidget):
         # Initialize private state
         self._duration: int = 3000
         self._dismiss_timer: QTimer | None = None
+        self._dismissing = False
         self._animation: QPropertyAnimation | None = None
 
         # Build UI before hiding
@@ -274,21 +274,22 @@ class NotificationBanner(QWidget):
 
         animation.setStartValue(current)
         animation.setEndValue(end_rect)
+        self._dismissing = True
         animation.finished.connect(self._finish_dismiss)
         animation.start()
 
     def _finish_dismiss(self) -> None:
         """Hide the widget and emit the dismissed signal."""
-        # Disconnect to avoid cumulative connections on next show
-        animation = self._animation
-        if animation is None:
-            self.hide()
-            self.dismissed.emit()
-            return
-        with contextlib.suppress(RuntimeError):
-            animation.finished.disconnect(self._finish_dismiss)
+        self._cancel_animation()
         self.hide()
         self.dismissed.emit()
+
+    def _cancel_animation(self) -> None:
+        if self._animation is not None:
+            self._animation.stop()
+            if self._dismissing:
+                self._animation.finished.disconnect(self._finish_dismiss)
+        self._dismissing = False
 
     def _stop_timer(self) -> None:
         """Stop the auto-dismiss timer if active."""
@@ -300,6 +301,7 @@ class NotificationBanner(QWidget):
     def _dismiss(self) -> None:
         """Dismiss the banner with slide-out animation."""
         self._stop_timer()
+        self._cancel_animation()
         self._slide_out()
 
     # ///////////////////////////////////////////////////////////////
@@ -322,6 +324,7 @@ class NotificationBanner(QWidget):
                 (default: 3000).
         """
         self._stop_timer()
+        self._cancel_animation()
         self._duration = duration
 
         self._message_label.setText(message)

@@ -755,6 +755,7 @@ class LoaderButton(QToolButton):
         if self._is_loading:
             return
 
+        self._was_enabled = self.isEnabled()
         self._is_loading = True
         self._progress = 0
         self.setEnabled(False)
@@ -762,7 +763,7 @@ class LoaderButton(QToolButton):
 
         # Start spinner animation using timer
         self._rotation_angle = 0
-        self._animation_timer = QTimer()
+        self._animation_timer = QTimer(self)
         self._animation_timer.timeout.connect(self._rotate_spinner)
         self._animation_timer.start(self._animation_speed // 10)
 
@@ -778,22 +779,13 @@ class LoaderButton(QToolButton):
         if not self._is_loading:
             return
 
-        self._is_loading = False
-
-        # Stop spinner animation
-        if self._animation_timer is not None:
-            self._animation_timer.stop()
-            self._animation_timer.deleteLater()
-            self._animation_timer = None
+        self._end_loading()
 
         # Show result state
         if success:
             self._show_success_state()
         else:
             self._show_error_state(error_message)
-
-        # Enable button
-        self.setEnabled(True)
 
         if success:
             self.loadingFinished.emit()
@@ -807,12 +799,21 @@ class LoaderButton(QToolButton):
             )
             QTimer.singleShot(display_time, self._reset_to_original)
 
+    def _end_loading(self) -> None:
+        self._is_loading = False
+        self.setEnabled(self._was_enabled)
+        if self._animation_timer is not None:
+            self._animation_timer.stop()
+            self._animation_timer.deleteLater()
+            self._animation_timer = None
+
     def resetLoading(self) -> None:
         """Reset the button to its original state.
 
         Can be called manually when auto_reset is False.
         """
-        self._is_loading = False
+        if self._is_loading:
+            self._end_loading()
         self._reset_to_original()
 
     def setTheme(self, theme: str) -> None:

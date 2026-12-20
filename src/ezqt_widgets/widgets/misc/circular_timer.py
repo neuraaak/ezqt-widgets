@@ -80,7 +80,7 @@ class CircularTimer(QWidget):
 
     Args:
         parent: Parent widget (default: None).
-        duration: Total animation duration in milliseconds (default: 5000).
+        duration: Animation duration in milliseconds, minimum 1 (default: 5000).
         ring_color: Color of the progress arc (default: "#0078d4").
             Supports: hex (#ff0000), rgb(255,0,0), rgba(255,0,0,0.5), names (red).
         node_color: Color of the center (default: "#2d2d2d").
@@ -131,7 +131,7 @@ class CircularTimer(QWidget):
         self.setProperty("type", "CircularTimer")
 
         # Initialize properties
-        self._duration: int = duration
+        self._duration: int = max(1, int(duration))
         self._elapsed: int = 0
         self._running: bool = False
         self._ring_color: QColor = _parse_css_color(ring_color)
@@ -166,7 +166,7 @@ class CircularTimer(QWidget):
         Args:
             value: The new duration in milliseconds.
         """
-        self._duration = int(value)
+        self._duration = max(1, int(value))
         self.update()
 
     @property
@@ -352,7 +352,6 @@ class CircularTimer(QWidget):
                 self._last_update = now
                 # Timer continues (no stop)
             else:
-                self.reset()
                 self.stop()
         self.update()
 
