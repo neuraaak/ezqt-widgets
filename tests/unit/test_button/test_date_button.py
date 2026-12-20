@@ -517,3 +517,23 @@ class TestDateButton:
         _, kwargs = mock_dialog_class.call_args
         assert kwargs.get("min_date") == min_d
         assert kwargs.get("max_date") == max_d
+
+
+@pytest.mark.usefixtures("qt_widget_cleanup")
+def test_keyboard_accept_and_cancel() -> None:
+    from PySide6.QtTest import QTest
+
+    date = QDate(2025, 1, 1)
+    for confirm in (True, False):
+        dialog = DatePickerDialog(current_date=date)
+        QTest.keyClick(
+            dialog._calendar.focusProxy() or dialog._calendar, Qt.Key.Key_Right
+        )
+        if confirm:
+            dialog.accept()
+        else:
+            dialog.reject()
+        assert dialog.selectedDate() == (date.addDays(1) if confirm else date)
+    empty = DatePickerDialog()
+    empty.accept()
+    assert empty.selectedDate() is None
