@@ -16,7 +16,7 @@
 
 ## 📦 Installation
 
-Requires Python 3.13 or newer; Python 3.13 and 3.14 are tested.
+Requires Python 3.13 or newer; Python 3.13, 3.14 and 3.15 are tested.
 
 ```bash
 uv add ezqt-widgets
@@ -92,7 +92,7 @@ Full documentation is available online: **[neuraaak.github.io/ezqt-widgets](http
 
 ## 🧪 Testing
 
-The test suite covers widgets, CLI contracts and development tooling on Python 3.13 and 3.14.
+The test suite covers widgets, CLI contracts and development tooling on Python 3.13, 3.14 and 3.15.
 
 ```bash
 # Install dev dependencies

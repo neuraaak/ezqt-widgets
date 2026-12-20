@@ -96,7 +96,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.13", "3.14"]
+        python: ["3.13", "3.14", "3.15"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
@@ -117,3 +117,31 @@ jobs:
             coverage.xml
             htmlcov/
           retention-days: 7
+
+  desktop-smoke:
+    name: Qt smoke (${{ matrix.os }})
+    needs: [quality, type-check]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      QT_QPA_PLATFORM: offscreen
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.14"
+          enable-cache: true
+      - run: uv sync --frozen --no-build --group test
+      - name: Exercise Qt widgets offscreen
+        run: >-
+          uv run --frozen --no-build pytest --no-cov
+          tests/unit/test_button/test_loader_button.py
+          tests/unit/test_input/test_password_input.py
+          tests/unit/test_misc/test_circular_timer.py
+          tests/unit/test_misc/test_toggle_icon.py
