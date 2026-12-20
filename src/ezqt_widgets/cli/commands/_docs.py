@@ -16,11 +16,13 @@ import webbrowser
 # Third-party imports
 import typer
 
+from ..._version import __version__
+
 # ///////////////////////////////////////////////////////////////
 # CONSTANTS
 # ///////////////////////////////////////////////////////////////
 
-DOCS_URL = "https://neuraaak.github.io/ezqt-widgets/"
+DOCS_URL = f"https://neuraaak.github.io/ezqt-widgets/{__version__}/"
 
 
 # ///////////////////////////////////////////////////////////////
@@ -29,7 +31,7 @@ DOCS_URL = "https://neuraaak.github.io/ezqt-widgets/"
 
 
 def docs_command() -> None:
-    """Open the ezqt-widgets documentation website in the default browser."""
+    """Open documentation for the installed ezqt-widgets version."""
     try:
         opened = webbrowser.open(DOCS_URL, new=2)
     except (OSError, RuntimeError, webbrowser.Error) as e:

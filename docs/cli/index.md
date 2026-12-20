@@ -43,8 +43,9 @@ The demonstrations require a graphical desktop and include their theme assets.
 ezqt-widgets docs
 ```
 
-Opens the online documentation in the default browser. If a browser cannot be
-opened, the command prints the documentation URL.
+Opens the documentation for the installed package version in the default
+browser (`https://neuraaak.github.io/ezqt-widgets/<version>/`). If a browser
+cannot be opened, the command prints the same versioned URL.
 
 ## Exit codes
 
