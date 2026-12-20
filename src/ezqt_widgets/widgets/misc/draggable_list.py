@@ -713,7 +713,7 @@ class DraggableList(QWidget):
 
         Args:
             item_id: Identifier of the item to move.
-            new_position: New position (0-based).
+            new_position: Zero-based position, clamped to the first or last item.
 
         Returns:
             True if the item was moved, False otherwise.
@@ -721,6 +721,7 @@ class DraggableList(QWidget):
         if item_id not in self._items:
             return False
 
+        new_position = max(0, min(new_position, len(self._items) - 1))
         old_position = self._items.index(item_id)
         if old_position == new_position:
             return True
