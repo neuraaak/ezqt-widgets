@@ -8,7 +8,7 @@ order. The number sorts them in the file tree and documents the cascade.
 01-ci            ← quality ∥ type-check ∥ security → test matrix; the quality gate
 02-tag-sync      ← orchestrator: CI gate → tag_action → dispatch 03 (skip → 04)
 03-publish       ← standalone dispatch; build, upload on create (OIDC), then 04
-04-docs          ← build (strict) on PRs; deploy latest / dev / none by tag_action
+04-docs          ← build (strict) on PRs; deploy latest / unreleased / none by tag_action
 ```
 
 ## The three-state `tag_action`
@@ -19,7 +19,7 @@ order. The number sorts them in the file tree and documents the cascade.
 | `tag_action` | When                                        | Tag                           | 03 Publish            | 04 Docs                   |
 | ------------ | ------------------------------------------- | ----------------------------- | --------------------- | ------------------------- |
 | `create`     | push to `main`, `vX.Y.Z` doesn't exist yet  | create `vX.Y.Z` + `vX-latest` | upload (OIDC)         | deploy `X.Y.Z` + `latest` |
-| `skip`       | push to `main`, `vX.Y.Z` already exists     | none                          | **not called**        | deploy `dev` alias        |
+| `skip`       | push to `main`, `vX.Y.Z` already exists     | none                          | **not called**        | deploy `unreleased` alias        |
 | `preview`    | `workflow_dispatch` off a non-`main` branch | none                          | build only, no upload | build only, no push       |
 
 `create` is **release mode**; `skip` and `preview` are **validation mode**
