@@ -271,3 +271,24 @@ def test_should_render_dismiss_and_reopen_banner() -> None:
     assert not banner.isVisible()
     assert dismissed.count() == 3
     parent.close()
+
+
+@pytest.mark.usefixtures("qt_widget_cleanup")
+def test_replacement_survives_pending_dismissal() -> None:
+    from PySide6.QtTest import QSignalSpy, QTest
+
+    parent = QWidget()
+    parent.show()
+    banner = NotificationBanner(parent)
+    dismissed = QSignalSpy(banner.dismissed)
+    banner.showNotification("First", duration=0)
+    QTest.qWait(300)
+    banner._dismiss()
+    QTest.qWait(40)
+    banner.showNotification("Second", duration=0)
+    QTest.qWait(350)
+    assert banner.isVisible() and dismissed.count() == 0
+    banner._dismiss()
+    assert dismissed.wait(1000)
+    assert dismissed.count() == 1
+    parent.close()
