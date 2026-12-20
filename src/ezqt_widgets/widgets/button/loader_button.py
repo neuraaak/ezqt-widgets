@@ -265,7 +265,6 @@ class LoaderButton(QToolButton):
         self._min_width = min_width
         self._min_height = min_height
         self._animation_group = None
-        self._spinner_animation = None
         self._animation_timer: QTimer | None = None
 
         # Setup UI components
@@ -406,6 +405,9 @@ class LoaderButton(QToolButton):
         """
         icon = QIcon(value) if isinstance(value, (str, QPixmap)) else value
         self._loading_icon = ThemeIcon.from_source(icon)
+        if self._is_loading:
+            self._update_display()
+            self._sync_spinner()
 
     @property
     def success_icon(self) -> QIcon | None:
@@ -594,8 +596,8 @@ class LoaderButton(QToolButton):
             value: The animation speed in milliseconds.
         """
         self._animation_speed = int(value)
-        if self._spinner_animation:
-            self._spinner_animation.setDuration(self._animation_speed)
+        if self._is_loading:
+            self._sync_spinner()
 
     @property
     def auto_reset(self) -> bool:
@@ -665,6 +667,7 @@ class LoaderButton(QToolButton):
         """
         if self._animation_timer is not None:
             self._animation_timer.stop()
+            self._animation_timer.deleteLater()
             self._animation_timer = None
 
     def _show_success_state(self) -> None:
@@ -763,9 +766,7 @@ class LoaderButton(QToolButton):
 
         # Start spinner animation using timer
         self._rotation_angle = 0
-        self._animation_timer = QTimer(self)
-        self._animation_timer.timeout.connect(self._rotate_spinner)
-        self._animation_timer.start(self._animation_speed // 10)
+        self._sync_spinner()
 
         self.loadingStarted.emit()
 
@@ -802,10 +803,19 @@ class LoaderButton(QToolButton):
     def _end_loading(self) -> None:
         self._is_loading = False
         self.setEnabled(self._was_enabled)
-        if self._animation_timer is not None:
-            self._animation_timer.stop()
-            self._animation_timer.deleteLater()
-            self._animation_timer = None
+        self._cleanup_timer()
+
+    def _sync_spinner(self) -> None:
+        """Limit redraws to 100 Hz and skip invisible spinners."""
+        if self._loading_icon is None or self._loading_icon.isNull():
+            self._cleanup_timer()
+            return
+        if self._animation_timer is None:
+            self._animation_timer = QTimer(self)
+            self._animation_timer.timeout.connect(self._rotate_spinner)
+        self._animation_timer.start(
+            max(10, min(self._animation_speed // 10, 2_147_483_647))
+        )
 
     def resetLoading(self) -> None:
         """Reset the button to its original state.
