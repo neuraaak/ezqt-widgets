@@ -144,12 +144,12 @@ def test_should_capture_every_picture_of_the_pages(tmp_path: Path) -> None:
     for name, image in pictures.items():
         size = WIDGETS["DEMO_SIZE" if name.startswith("demo-") else "GALLERY_SIZE"]
         assert (image.width(), image.height()) == tuple(2 * side for side in size)
-        colours = {
-            image.pixel(x, y)
-            for x in range(0, image.width(), 2)
-            for y in range(0, image.height(), 2)
-        }
-        assert len(colours) > 3, f"{name} shows no widget"
+        area = captures["painted_area"](image)
+        assert min(area.width(), area.height()) >= 16, f"{name} shows no widget"
+        # The banner covers the top edge of its window; the others are not cut.
+        if not name.startswith(("demo-", "notification-banner")):
+            inside = image.rect().adjusted(8, 8, -8, -8)
+            assert inside.contains(area), f"{name} is cut: {area}"
         if "-light" in name:
             assert image != pictures[name.replace("-light", "-dark")]
     # Each step of the demo changes the window.

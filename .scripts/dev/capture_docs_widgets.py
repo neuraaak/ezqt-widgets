@@ -37,8 +37,8 @@ if sys.platform == "linux":
 
 # Third-party imports
 import yaml
-from PySide6.QtCore import QEventLoop, QPointF, Qt, QTimer
-from PySide6.QtGui import QEnterEvent, QFont, QFontDatabase, QPixmap
+from PySide6.QtCore import QEventLoop, QPointF, QRect, Qt, QTimer
+from PySide6.QtGui import QEnterEvent, QFont, QFontDatabase, QImage, QPixmap
 from PySide6.QtWidgets import QApplication, QVBoxLayout, QWidget
 
 # ///////////////////////////////////////////////////////////////
@@ -133,6 +133,22 @@ def save(window: QWidget, path: Path) -> None:
     window.render(pixmap)
     if not pixmap.save(str(path)):
         raise OSError(f"Cannot write {path}")
+
+
+def painted_area(image: QImage) -> QRect:
+    """Return the part of a picture that differs from its bottom right corner."""
+    width, height = image.width(), image.height()
+    background = image.pixel(width - 1, height - 1)
+    points = [
+        (x, y)
+        for y in range(height)
+        for x in range(width)
+        if image.pixel(x, y) != background
+    ]
+    if not points:
+        return QRect()
+    left, right = min(x for x, _ in points), max(x for x, _ in points)
+    return QRect(left, points[0][1], right - left + 1, points[-1][1] - points[0][1] + 1)
 
 
 # ///////////////////////////////////////////////////////////////
@@ -243,6 +259,11 @@ def main() -> None:
     if not QFontDatabase.families():
         raise SystemExit("No font found: the pictures would have no text.")
     pictures = capture_all()
+    for path in pictures:
+        area = painted_area(QImage(str(path)))
+        print(
+            f"{path.name}: {area.width()} x {area.height()} at {area.x()}, {area.y()}"
+        )
     print(f"Wrote {len(pictures)} pictures to {OUTPUT.relative_to(ROOT).as_posix()}")
     app.quit()
 
