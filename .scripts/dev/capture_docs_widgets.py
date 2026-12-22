@@ -55,6 +55,9 @@ FRAME_MS = 60
 # Long enough for the 300 ms animations of the widgets.
 SETTLE_MS = 400
 
+# Small widgets of the other families, not made to fill a row.
+CENTRED = {"CircularTimer", "ToggleIcon", "ToggleSwitch"}
+
 # Same keys as examples/bin/theme.yaml.
 LIGHT_PALETTE = {
     "surface_sunken": "rgb(238, 240, 244)",
@@ -173,7 +176,7 @@ def capture_entry(
     if widget.parent() is None:
         layout.addWidget(widget, alignment=Qt.AlignmentFlag.AlignVCenter)
         # A widget as wide as its text would be lost in the middle of the picture.
-        if entry["family"] in ("button", "label") or widget.width() < 100:
+        if entry["family"] in ("button", "label") or entry["name"] in CENTRED:
             layout.setAlignment(widget, Qt.AlignmentFlag.AlignCenter)
     set_icon_theme(window)
     wait(SETTLE_MS)

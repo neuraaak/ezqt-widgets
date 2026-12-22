@@ -2,7 +2,7 @@
 
 <div class="ez-demo" markdown>
 
-<script type="application/json">[{"line": 22, "label": "SearchInput", "frames": 1}, {"line": 25, "label": "OptionSelector", "frames": 1}, {"line": 28, "label": "LoaderButton", "frames": 1}, {"line": 38, "label": "Click Export", "frames": 6}, {"line": 38, "label": "Exported", "frames": 5}]</script>
+<script type="application/json">[{"line": 22, "label": "SearchInput", "frames": 1}, {"line": 26, "label": "OptionSelector", "frames": 1}, {"line": 29, "label": "LoaderButton", "frames": 1}, {"line": 39, "label": "Click Export", "frames": 6}, {"line": 39, "label": "Exported", "frames": 5}]</script>
 
 <div class="ez-demo__stage" markdown>
 <div class="ez-window" markdown>

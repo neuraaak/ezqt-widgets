@@ -22,6 +22,7 @@ search.setPlaceholderText("Find a report")
 layout.addWidget(search)
 
 period = OptionSelector(items=["Day", "Week", "Month"], default_id=1)
+period.setFixedHeight(40)
 layout.addWidget(period)
 
 export = LoaderButton(text="Export", loading_text="Exporting...")
