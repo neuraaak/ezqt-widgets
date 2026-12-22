@@ -16,6 +16,7 @@ from __future__ import annotations
 # ///////////////////////////////////////////////////////////////
 # Third-party imports
 import pytest
+from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QWidget
 
 # Local imports
@@ -223,6 +224,32 @@ class TestNotificationBanner:
             banner.refreshStyle()
         except Exception as exc:
             pytest.fail(f"refreshStyle() raised an exception: {exc}")
+
+    @pytest.mark.parametrize(
+        ("level", "color"),
+        [
+            (NotificationLevel.INFO, "#3b82f6"),
+            (NotificationLevel.WARNING, "#f59e0b"),
+            (NotificationLevel.ERROR, "#ef4444"),
+            (NotificationLevel.SUCCESS, "#22c55e"),
+        ],
+    )
+    def test_should_paint_the_level_color_when_banner_is_shown(
+        self, level: NotificationLevel, color: str, qt_widget_cleanup
+    ) -> None:
+        """Test that the background is really painted, not only declared."""
+        parent = QWidget()
+        parent.resize(400, 300)
+        parent.show()
+        banner = NotificationBanner(parent)
+
+        banner.showNotification("Test", level, duration=0)
+        QTest.qWait(400)  # Slide-in animation
+
+        # Left margin of the banner: neither icon nor text.
+        image = parent.grab().toImage()
+        assert image.pixelColor(4, banner.height() // 2).name() == color
+        parent.close()
 
     def test_should_use_info_level_as_default_when_level_is_not_provided(
         self, qt_widget_cleanup
