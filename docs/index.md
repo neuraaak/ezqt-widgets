@@ -1,4 +1,37 @@
+---
+hide:
+  - navigation
+  - toc
+---
+
+<div class="ez-hero" markdown>
+
+![](assets/logo-min.png){ .ez-hero__logo }
+
 # EzQt Widgets
+
+Ready-made PySide6 widgets: drop one in your window, connect its signal, done.
+{ .ez-hero__tagline }
+
+[Get started](getting-started.md){ .md-button .md-button--primary }
+[See the widgets](guides/choose-widget.md){ .md-button }
+
+<div class="ez-hero__flow" markdown>
+
+1. [`SearchInput()`](guides/choose-widget.md)
+2. [`searchSubmitted`](guides/read-input.md)
+3. [Your function](examples/index.md#build-your-own-example)
+
+</div>
+
+</div>
+
+--8<-- "includes/window-demo.md"
+
+The window is captured from a real run of this script, with the theme of the bundled demos.
+{ .ez-demo__caption }
+
+**EzQt Widgets** — ready-made, typed PySide6 widgets for desktop applications: date pickers, loading buttons, search and password fields, toggle switches, notification banners and more, all usable like standard Qt widgets.
 
 [![PyPI version](https://img.shields.io/pypi/v/ezqt-widgets?style=flat&logo=pypi&logoColor=white&cacheSeconds=900)](https://pypi.org/project/ezqt-widgets/)
 [![Python versions](https://img.shields.io/pypi/pyversions/ezqt-widgets?style=flat&logo=python&logoColor=white&cacheSeconds=900)](https://pypi.org/project/ezqt-widgets/)
@@ -9,8 +42,7 @@
 [![uv](https://img.shields.io/badge/package%20manager-uv-DE5FE9?style=flat&logo=uv&logoColor=white&cacheSeconds=900)](https://github.com/astral-sh/uv)
 [![linter](https://img.shields.io/badge/linter-ruff-orange?style=flat&logo=ruff&logoColor=white&cacheSeconds=900)](https://github.com/astral-sh/ruff)
 [![type checker](https://img.shields.io/badge/type%20checker-ty-orange?style=flat&logo=astral&logoColor=white&cacheSeconds=900)](https://github.com/astral-sh/ty)
-
-**EzQt Widgets** — ready-made, typed PySide6 widgets for desktop applications: date pickers, loading buttons, search and password fields, toggle switches, notification banners and more, all usable like standard Qt widgets.
+[![tests](https://img.shields.io/badge/tests-pytest-0A9EDC?style=flat&logo=pytest&logoColor=white&cacheSeconds=900)](https://github.com/pytest-dev/pytest)
 
 ## 🚀 Quick start
 
@@ -53,27 +85,73 @@ To try every widget without writing code, run `ezqt-widgets demo run --all`.
 - **Light and dark icons** — one call to `setTheme()` recolors a widget's icons
 - **Typed API** — every public class is importable from `ezqt_widgets` and ships type hints (`py.typed`)
 
-## 🧭 Common tasks
-
-- [Choose a widget](guides/choose-widget.md) for the interface element you need
-- [Read values from input widgets](guides/read-input.md) in a form
-- [Show progress and notifications](guides/show-feedback.md) during an operation
-- [Style widgets with QSS](guides/configuration.md) and [apply a light or dark theme to icons](guides/apply-theme.md)
+See them all in the [widget gallery](guides/choose-widget.md).
 
 ## 📚 Documentation
 
-| Section                               | What you will find                                                    |
-| ------------------------------------- | --------------------------------------------------------------------- |
-| [Get started](getting-started.md)     | Install the package and open a first window                           |
-| [Guides](guides/index.md)             | One page per task: choosing, reading input, feedback, styling, themes |
-| [Concepts](concepts/index.md)         | How the widgets fit into a Qt application, styling and themes         |
-| [API reference](api/index.md)         | Every widget's parameters, properties, methods and signals            |
-| [CLI reference](cli/index.md)         | The `ezqt-widgets` command: demos, documentation, version             |
-| [Troubleshooting](troubleshooting.md) | Symptoms, causes and fixes for common problems                        |
-| [FAQ](faq.md)                         | Short answers about versions, Qt, styling and demos                   |
-| [Release notes](changelog.md)         | What changed in each version                                          |
+<div class="grid cards" markdown>
 
-Contributing to the project? See the [development guide](guides/development.md).
+- :material-rocket-launch: **[Getting started](getting-started.md)**
+
+    ---
+
+    Install the package and open a first window.
+
+- :material-lightbulb-on: **[Concepts](concepts/index.md)**
+
+    ---
+
+    How the widgets fit into a Qt application, styling and themes.
+
+- :material-view-grid-outline: **[Widget gallery](guides/choose-widget.md)**
+
+    ---
+
+    Every widget, in light and dark, with its code.
+
+- :material-map: **[User guides](guides/index.md)**
+
+    ---
+
+    One page per task: reading input, feedback, styling, themes.
+
+- :material-api: **[API reference](api/index.md)**
+
+    ---
+
+    Parameters, properties, methods and signals of each widget.
+
+- :material-console: **[CLI reference](cli/index.md)**
+
+    ---
+
+    The `ezqt-widgets` command: demos, documentation, version.
+
+- :material-code-braces: **[Examples](examples/index.md)**
+
+    ---
+
+    An example generator and the bundled demos.
+
+- :material-graph: **[Architecture](architecture.md)**
+
+    ---
+
+    Import graph of the package, generated from code.
+
+- :material-shield-check: **[Coverage](coverage.md)**
+
+    ---
+
+    Test coverage report of the package.
+
+- :material-history: **[Changelog](changelog.md)**
+
+    ---
+
+    Released versions and their changes.
+
+</div>
 
 ## 📋 Requirements
 

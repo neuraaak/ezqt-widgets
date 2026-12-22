@@ -41,7 +41,13 @@ uv run poe docs
 ```
 
 The coverage report is a documentation input. `docs-build` refreshes the
-architecture graph and builds the site in strict mode. Release history is
+architecture graph, captures the widgets and builds the site in strict mode.
+
+The pictures of the widgets are not committed: `uv run poe docs-captures` runs
+the gallery code and saves what Qt paints to `docs/assets/widgets/`. The gallery,
+the demo and the example generator come from
+`.scripts/dev/generate_docs_widgets.py`. After changing it, or a constructor
+default, run `uv run poe docs-widgets` and commit the fragments in `includes/`. Release history is
 generated from commits by the documentation workflow; reference pages describe
 the current API and commands.
 

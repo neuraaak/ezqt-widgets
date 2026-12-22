@@ -278,3 +278,5 @@ user_settings/
 
 # Generated coverage embedded in the Zensical site
 docs/coverage/report/
+# Captured from the widgets by `poe docs-captures` before each docs build.
+docs/assets/widgets/

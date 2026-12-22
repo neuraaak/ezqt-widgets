@@ -23,21 +23,34 @@ validation:
 
 theme:
   name: material
+  custom_dir: overrides
   language: en
   palette:
-    - scheme: default
+    - media: "(prefers-color-scheme)"
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
       primary: indigo
       accent: indigo
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
-    - scheme: slate
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
       primary: indigo
       accent: indigo
       toggle:
         icon: material/brightness-4
-        name: Switch to light mode
+        name: Switch to system preference
   features:
+    - announce.dismiss
+    - navigation.instant
+    - navigation.instant.prefetch
+    - navigation.instant.progress
     - navigation.tabs
     - navigation.tabs.sticky
     - navigation.sections
@@ -49,7 +62,9 @@ theme:
     - search.highlight
     - search.share
     - content.code.copy
+    - content.code.select
     - content.code.annotate
+    - content.footnote.tooltips
     - content.tabs.link
     - content.tooltips
     - toc.follow
@@ -57,8 +72,8 @@ theme:
     repo: fontawesome/brands/github
     edit: material/pencil
     view: material/eye
-  # logo: assets/logo.png       # Uncomment when docs/assets/logo.png exists
-  # favicon: assets/favicon.ico  # Uncomment when docs/assets/favicon.ico exists
+  logo: assets/logo-min.png
+  favicon: assets/favicon.ico
 
 # ///////////////////////////////////////////////////////////////
 # NAVIGATION
@@ -66,38 +81,40 @@ theme:
 
 nav:
   - Home: index.md
-  - Get started: getting-started.md
-  - Guides:
+  - Getting Started: getting-started.md
+  - Concepts:
+      - concepts/index.md
+      - Widgets in a Qt application: concepts/qt-integration.md
+      - Styling and themes: concepts/styling.md
+      - About the architecture: concepts/about-architecture.md
+  - User Guides:
       - guides/index.md
       - Choose a widget: guides/choose-widget.md
       - Read values from input widgets: guides/read-input.md
       - Show progress and notifications: guides/show-feedback.md
       - Style widgets with QSS: guides/configuration.md
       - Apply a light or dark theme to icons: guides/apply-theme.md
-      - Explore the bundled demos: examples/index.md
-  - Concepts:
-      - concepts/index.md
-      - Widgets in a Qt application: concepts/qt-integration.md
-      - Styling and themes: concepts/styling.md
-  - Reference:
-      - api/index.md
-      - Button: api/reference/button.md
-      - Input: api/reference/input.md
-      - Label: api/reference/label.md
-      - Misc: api/reference/misc.md
-      - Shared constants: api/reference/shared.md
-      - QSS style reference: guides/style-guide.md
-      - CLI: cli/index.md
-      - Full API reference: api/reference/index.md
-  - Troubleshooting: troubleshooting.md
-  - FAQ: faq.md
-  - Release notes: changelog.md
-  - Contributing:
+      - Troubleshooting: troubleshooting.md
+      - FAQ: faq.md
       - Development: guides/development.md
       - Testing: guides/testing.md
-      - About the architecture: concepts/about-architecture.md
-      - Dependency graph: architecture.md
-      - Coverage: coverage.md
+  - API Reference:
+      - api/index.md
+      - QSS style reference: guides/style-guide.md
+      - Auto-Generated:
+          - api/reference/index.md
+          - Button: api/reference/button.md
+          - Input: api/reference/input.md
+          - Label: api/reference/label.md
+          - Misc: api/reference/misc.md
+          - Shared constants: api/reference/shared.md
+  - CLI Reference:
+      - cli/index.md
+  - Examples:
+      - examples/index.md
+  - Architecture: architecture.md
+  - Coverage: coverage.md
+  - Changelog: changelog.md
 
 # ///////////////////////////////////////////////////////////////
 # PLUGINS
@@ -160,6 +177,12 @@ markdown_extensions:
       repo_url_shorthand: true
       user: neuraaak
       repo: ezqt-widgets
+  # Hovering an internal link shows the section it points to.
+  - zensical.extensions.preview:
+      targets:
+        include:
+          - "*.md"
+          - "**/*.md"
   - pymdownx.keys
   - pymdownx.mark
   - pymdownx.smartsymbols
@@ -192,7 +215,18 @@ extra:
       name: PyPI Package
 
 extra_css:
-  - stylesheets/extra.css
+  - stylesheets/ez-base.css
+  - stylesheets/theme.css
+
+# Sortable tables, re-initialised on each page through document$ (instant
+# navigation). Only plain Markdown tables (no class) are made sortable.
+# tablesort 5.3.0 (MIT) is vendored so the site loads nothing from a CDN.
+extra_javascript:
+  - javascripts/vendor/tablesort.min.js
+  - javascripts/vendor/tablesort.number.min.js
+  - javascripts/tablesort.js
+  - javascripts/window-demo.js
+  - javascripts/example-generator.js
 
 copyright: >
   Copyright &copy; 2026 Neuraaak -

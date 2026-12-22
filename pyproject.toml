@@ -153,8 +153,10 @@ test = "pytest"
 test-ci = "pytest --cov-fail-under=70"
 test-unit = "pytest tests/unit"
 test-fast = "pytest -n auto -m 'not slow'"
-docs = "zensical serve"
-docs-build = { sequence = [{ ref = "graph" }, { cmd = "zensical build --clean --strict" }] }
+docs = { sequence = [{ ref = "docs-captures" }, { cmd = "zensical serve" }] }
+docs-build = { sequence = [{ ref = "graph" }, { ref = "docs-captures" }, { cmd = "zensical build --clean --strict" }] }
+docs-captures = "python .scripts/dev/capture_docs_widgets.py"
+docs-widgets = "python .scripts/dev/generate_docs_widgets.py"
 docs-coverage = "pytest --cov=src/ezqt_widgets --cov-report=html:docs/coverage/report --cov-report=xml -q"
 graph = "python .scripts/dev/generate_architecture_graph.py"
 version = "python .scripts/dev/update_version.py"
@@ -216,7 +218,9 @@ exclude = [
     ".pytest_cache",
     # Documentation
     "docs",
+    "includes",
     "mkdocs.yml",
+    "overrides",
     "cliff.toml",
     # VCS & caches
     ".git",
