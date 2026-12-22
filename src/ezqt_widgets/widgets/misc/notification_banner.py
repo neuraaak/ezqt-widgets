@@ -155,6 +155,8 @@ class NotificationBanner(QWidget):
     def _setup_widget(self) -> None:
         """Setup the widget layout and child components."""
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+        # Without it, Qt ignores the stylesheet background of a QWidget subclass.
+        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
 
         # Icon label
         self._icon_label = QLabel()
