@@ -1,0 +1,2587 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A collection of custom and reusable Qt widgets for PySide6">
+      
+      
+        <meta name="author" content="Neuraaak">
+      
+      
+        <link rel="canonical" href="https://neuraaak.github.io/ezqt-widgets/unreleased/guides/choose-widget/">
+      
+      
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../read-input/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.ico">
+      <meta name="generator" content="zensical-0.1.7">
+    
+    
+      
+        <title>Choose a widget - EzQt Widgets Documentation</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/ez-base.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+              <button class="md-banner__button md-icon" aria-label="Don't show this again">
+                
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            
+            
+  New releases are listed in the
+  <a href="https://neuraaak.github.io/ezqt-widgets/latest/changelog/">changelog</a>.
+  Install or upgrade with <code>pip install -U ezqt-widgets</code>.
+
+          </div>
+          
+            <script>var el=document.querySelector("[data-md-component=announce]");if(el){var content=el.querySelector(".md-typeset");__md_hash(content.innerHTML)===__md_get("__announce")&&(el.hidden=!0)}</script>
+          
+        </aside>
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="EzQt Widgets Documentation" class="md-header__button md-logo" aria-label="EzQt Widgets Documentation" data-md-component="logo">
+      
+  <img src="../../assets/logo-min.png" alt="EzQt Widgets Documentation">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            EzQt Widgets Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Choose a widget
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/neuraaak/ezqt-widgets" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    neuraaak/ezqt-widgets
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../getting-started/" class="md-tabs__link">
+        
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../concepts/" class="md-tabs__link">
+          
+  
+  Concepts
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  User Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../api/" class="md-tabs__link">
+          
+  
+  API Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../cli/" class="md-tabs__link">
+          
+  
+  CLI Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../examples/" class="md-tabs__link">
+          
+  
+  Examples
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../coverage/" class="md-tabs__link">
+        
+  
+  Coverage
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../changelog/" class="md-tabs__link">
+        
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="EzQt Widgets Documentation" class="md-nav__button md-logo" aria-label="EzQt Widgets Documentation" data-md-component="logo">
+      
+  <img src="../../assets/logo-min.png" alt="EzQt Widgets Documentation">
+
+    </a>
+    EzQt Widgets Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/neuraaak/ezqt-widgets" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    neuraaak/ezqt-widgets
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting Started
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../concepts/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Concepts
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Concepts
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/qt-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Widgets in a Qt application
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/styling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Styling and themes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/about-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  About the architecture
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  User Guides
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  User Guides
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Choose a widget
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Choose a widget
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#gallery" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🖼️ Gallery
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🖼️ Gallery">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#buttons" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Buttons
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Inputs
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#labels" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Labels
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#utilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Utilities
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🔧 Prerequisites
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📝 Steps
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#result" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ✅ Result
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ➡️ Next steps
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../read-input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Read values from input widgets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../show-feedback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Show progress and notifications
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Style widgets with QSS
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apply-theme/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Apply a light or dark theme to icons
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Troubleshooting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FAQ
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Development
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Testing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../api/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API Reference
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  API Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../style-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  QSS style reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../api/reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Auto-Generated
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Auto-Generated
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/reference/button/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Button
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/reference/input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Input
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/reference/label/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Label
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/reference/misc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Misc
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/reference/shared/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared constants
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../cli/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  CLI Reference
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../examples/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Examples
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Architecture
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../coverage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Coverage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#gallery" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🖼️ Gallery
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🖼️ Gallery">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#buttons" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Buttons
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Inputs
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#labels" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Labels
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#utilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Utilities
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🔧 Prerequisites
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📝 Steps
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#result" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ✅ Result
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ➡️ Next steps
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    User Guides
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="choose-a-widget">Choose a widget<a class="headerlink" href="#choose-a-widget" title="Anchor link to this section">&para;</a></h1>
+<p>Find the <code>ezqt-widgets</code> class that matches the interface element you need.</p>
+<h2 id="gallery">🖼️ Gallery<a class="headerlink" href="#gallery" title="Anchor link to this section">&para;</a></h2>
+<p>These pictures are captured from the real widgets each time this site is built,
+with the theme of the <a data-preview="" href="../../examples/">bundled demos</a>. They follow the light
+or dark mode of this page. To run a widget with your own options, use the
+<a data-preview="" href="../../examples/#build-your-own-example">example generator</a>.</p>
+<!-- Generated by `uv run poe docs-widgets`. Do not edit. -->
+
+<h3 id="buttons">Buttons<a class="headerlink" href="#buttons" title="Anchor link to this section">&para;</a></h3>
+<div class="ez-gallery">
+<div class="ez-window ez-gallery__item">
+<p><img alt="DateButton widget" height="200" loading="lazy" src="../../assets/widgets/date-button-light.png#only-light" width="360" />
+<img alt="DateButton widget" height="200" loading="lazy" src="../../assets/widgets/date-button-dark.png#only-dark" width="360" /></p>
+<p><strong><a data-preview="" href="../../api/reference/button/#datebutton"><code>DateButton</code></a></strong></p>
+<p>Let the user pick a date in a calendar. Signal: <code>dateChanged(QDate)</code>.</p>
+<details class="example">
+<summary>Code</summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_widgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">DateButton</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">date</span> <span class="o">=</span> <span class="n">DateButton</span><span class="p">(</span><span class="n">date</span><span class="o">=</span><span class="s2">"24/12/2026"</span><span class="p">)</span>
+</span></code></pre></div>
+</details>
+</div>
+<div class="ez-window ez-gallery__item">
+<p><img alt="IconButton widget" height="200" loading="lazy" src="../../assets/widgets/icon-button-light.png#only-light" width="360" />
+<img alt="IconButton widget" height="200" loading="lazy" src="../../assets/widgets/icon-button-dark.png#only-dark" width="360" /></p>
+<p><strong><a data-preview="" href="../../api/reference/button/#iconbutton"><code>IconButton</code></a></strong></p>
+<p>Show a button with an icon and text. Signal: <code>clicked()</code>.</p>
+<details class="example">
+<summary>Code</summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_widgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">IconButton</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_widgets.widgets.shared</span><span class="w"> </span><span class="kn">import</span> <span class="n">SVG_FOLDER</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">button</span> <span class="o">=</span> <span class="n">IconButton</span><span class="p">(</span><span class="n">icon</span><span class="o">=</span><span class="n">SVG_FOLDER</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="s2">"Open folder"</span><span class="p">)</span>
+</span></code></pre></div>
+</details>
+</div>
+<div class="ez-window ez-gallery__item">
+<p><img alt="LoaderButton widget" height="200" loading="lazy" src="../../assets/widgets/loader-button-light.png#only-light" width="360" />
+<img alt="LoaderButton widget" height="200" loading="lazy" src="../../assets/widgets/loader-button-dark.png#only-dark" width="360" /></p>
+<p><strong><a data-preview="" href="../../api/reference/button/#loaderbutton"><code>LoaderButton</code></a></strong></p>
+<p>Show progress on the button that started an operation. Signal: <code>loadingFinished()</code>.</p>
+<details class="example">
+<summary>Code</summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_widgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">LoaderButton</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">export</span> <span class="o">=</span> <span class="n">LoaderButton</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">"Export"</span><span class="p">,</span> <span class="n">loading_text</span><span class="o">=</span><span class="s2">"Exporting..."</span><span class="p">)</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">export</span><span class="o">.</span><span class="n">startLoading</span><span class="p">()</span>
+</span></code></pre></div>
+</details>
+</div>
+</div>
+<h3 id="inputs">Inputs<a class="headerlink" href="#inputs" title="Anchor link to this section">&para;</a></h3>
+<div class="ez-gallery">
+<div class="ez-window ez-gallery__item">
+<p><img alt="AutoCompleteInput widget" height="200" loading="lazy" src="../../assets/widgets/auto-complete-input-light.png#only-light" width="360" />
+<img alt="AutoCompleteInput widget" height="200" loading="lazy" src="../../assets/widgets/auto-complete-input-dark.png#only-dark" width="360" /></p>
+<p><strong><a data-preview="" href="../../api/reference/input/#autocompleteinput"><code>AutoCompleteInput</code></a></strong></p>
+<p>Suggest values while the user types. Signal: <code>textChanged(str)</code>.</p>
+<details class="example">
+<summary>Code</summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_widgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoCompleteInput</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">language</span> <span class="o">=</span> <span class="n">AutoCompleteInput</span><span class="p">(</span><span class="n">suggestions</span><span class="o">=</span><span class="p">[</span><span class="s2">"Python"</span><span class="p">,</span> <span class="s2">"Rust"</span><span class="p">,</span> <span class="s2">"Go"</span><span class="p">])</span>
+</span></code></pre></div>
+</details>
+</div>
+<div class="ez-window ez-gallery__item">
+<p><img alt="PasswordInput widget" height="200" loading="lazy" src="../../assets/widgets/password-input-light.png#only-light" width="360" />
+<img alt="PasswordInput widget" height="200" loading="lazy" src="../../assets/widgets/password-input-dark.png#only-dark" width="360" /></p>
+<p><strong><a data-preview="" href="../../api/reference/input/#passwordinput"><code>PasswordInput</code></a></strong></p>
+<p>Ask for a password and show its strength. Signal: <code>strengthChanged(int)</code>.</p>
+<details class="example">
+<summary>Code</summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_widgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">PasswordInput</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">password</span> <span class="o">=</span> <span class="n">PasswordInput</span><span class="p">(</span><span class="n">show_strength</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span></code></pre></div>
+</details>
+</div>
+<div class="ez-window ez-gallery__item">
+<p><img alt="SearchInput widget" height="200" loading="lazy" src="../../assets/widgets/search-input-light.png#only-light" width="360" />
+<img alt="SearchInput widget" height="200" loading="lazy" src="../../assets/widgets/search-input-dark.png#only-dark" width="360" /></p>
+<p><strong><a data-preview="" href="../../api/reference/input/#searchinput"><code>SearchInput</code></a></strong></p>
+<p>Run a search and keep a history. Signal: <code>searchSubmitted(str)</code>.</p>
+<details class="example">
+<summary>Code</summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_widgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">SearchInput</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_widgets.widgets.shared</span><span class="w"> </span><span class="kn">import</span> <span class="n">SVG_SEARCH</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">search</span> <span class="o">=</span> <span class="n">SearchInput</span><span class="p">(</span><span class="n">search_icon</span><span class="o">=</span><span class="n">SVG_SEARCH</span><span class="p">)</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">search</span><span class="o">.</span><span class="n">setPlaceholderText</span><span class="p">(</span><span class="s2">"Find a report"</span><span class="p">)</span>
+</span></code></pre></div>
+</details>
+</div>
+<div class="ez-window ez-gallery__item">
+<p><img alt="SpinBoxInput widget" height="200" loading="lazy" src="../../assets/widgets/spin-box-input-light.png#only-light" width="360" />
+<img alt="SpinBoxInput widget" height="200" loading="lazy" src="../../assets/widgets/spin-box-input-dark.png#only-dark" width="360" /></p>
+<p><strong><a data-preview="" href="../../api/reference/input/#spinboxinput"><code>SpinBoxInput</code></a></strong></p>
+<p>Enter a whole number with − and + buttons. Signal: <code>valueChanged(int)</code>.</p>
+<details class="example">
+<summary>Code</summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_widgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">SpinBoxInput</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">team</span> <span class="o">=</span> <span class="n">SpinBoxInput</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">minimum</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s2">" people"</span><span class="p">)</span>
+</span></code></pre></div>
+</details>
+</div>
+<div class="ez-window ez-gallery__item">
+<p><img alt="FilePickerInput widget" height="200" loading="lazy" src="../../assets/widgets/file-picker-input-light.png#only-light" width="360" />
+<img alt="FilePickerInput widget" height="200" loading="lazy" src="../../assets/widgets/file-picker-input-dark.png#only-dark" width="360" /></p>
+<p><strong><a data-preview="" href="../../api/reference/input/#filepickerinput"><code>FilePickerInput</code></a></strong></p>
+<p>Pick a file or a folder. Signal: <code>fileSelected(str)</code>.</p>
+<details class="example">
+<summary>Code</summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_widgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">FilePickerInput</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">report</span> <span class="o">=</span> <span class="n">FilePickerInput</span><span class="p">(</span><span class="nb">filter</span><span class="o">=</span><span class="s2">"PDF files (*.pdf)"</span><span class="p">)</span>
+</span></code></pre></div>
+</details>
+</div>
+<div class="ez-window ez-gallery__item">
+<p><img alt="TabReplaceTextEdit widget" height="200" loading="lazy" src="../../assets/widgets/tab-replace-text-edit-light.png#only-light" width="360" />
+<img alt="TabReplaceTextEdit widget" height="200" loading="lazy" src="../../assets/widgets/tab-replace-text-edit-dark.png#only-dark" width="360" /></p>
+<p><strong><a data-preview="" href="../../api/reference/input/#tabreplacetextedit"><code>TabReplaceTextEdit</code></a></strong></p>
+<p>Paste spreadsheet cells as clean text. Signal: <code>textChanged()</code>.</p>
+<details class="example">
+<summary>Code</summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_widgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">TabReplaceTextEdit</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">cells</span> <span class="o">=</span> <span class="n">TabReplaceTextEdit</span><span class="p">()</span>
+</span></code></pre></div>
+</details>
+</div>
+</div>
+<h3 id="labels">Labels<a class="headerlink" href="#labels" title="Anchor link to this section">&para;</a></h3>
+<div class="ez-gallery">
+<div class="ez-window ez-gallery__item">
+<p><img alt="ClickableTagLabel widget" height="200" loading="lazy" src="../../assets/widgets/clickable-tag-label-light.png#only-light" width="360" />
+<img alt="ClickableTagLabel widget" height="200" loading="lazy" src="../../assets/widgets/clickable-tag-label-dark.png#only-dark" width="360" /></p>
+<p><strong><a data-preview="" href="../../api/reference/label/#clickabletaglabel"><code>ClickableTagLabel</code></a></strong></p>
+<p>Toggle a filter tag on and off. Signal: <code>stateChanged(bool)</code>.</p>
+<details class="example">
+<summary>Code</summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_widgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClickableTagLabel</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">tag</span> <span class="o">=</span> <span class="n">ClickableTagLabel</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Python"</span><span class="p">,</span> <span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span></code></pre></div>
+</details>
+</div>
+<div class="ez-window ez-gallery__item">
+<p><img alt="FramedLabel widget" height="200" loading="lazy" src="../../assets/widgets/framed-label-light.png#only-light" width="360" />
+<img alt="FramedLabel widget" height="200" loading="lazy" src="../../assets/widgets/framed-label-dark.png#only-dark" width="360" /></p>
+<p><strong><a data-preview="" href="../../api/reference/label/#framedlabel"><code>FramedLabel</code></a></strong></p>
+<p>Show a styled text block or a section header. Signal: <code>textChanged(str)</code>.</p>
+<details class="example">
+<summary>Code</summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_widgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">FramedLabel</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">title</span> <span class="o">=</span> <span class="n">FramedLabel</span><span class="p">(</span><span class="s2">"Monthly report"</span><span class="p">)</span>
+</span></code></pre></div>
+</details>
+</div>
+<div class="ez-window ez-gallery__item">
+<p><img alt="HoverLabel widget" height="200" loading="lazy" src="../../assets/widgets/hover-label-light.png#only-light" width="360" />
+<img alt="HoverLabel widget" height="200" loading="lazy" src="../../assets/widgets/hover-label-dark.png#only-dark" width="360" /></p>
+<p><strong><a data-preview="" href="../../api/reference/label/#hoverlabel"><code>HoverLabel</code></a></strong></p>
+<p>Show an action icon when the mouse is over text. Signal: <code>hoverIconClicked()</code>.</p>
+<details class="example">
+<summary>Code</summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_widgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">HoverLabel</span><span class="p">,</span> <span class="n">ThemeIcon</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_widgets.widgets.shared</span><span class="w"> </span><span class="kn">import</span> <span class="n">SVG_CLOSE</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="n">item</span> <span class="o">=</span> <span class="n">HoverLabel</span><span class="p">(</span><span class="n">icon</span><span class="o">=</span><span class="n">ThemeIcon</span><span class="p">(</span><span class="n">SVG_CLOSE</span><span class="p">),</span> <span class="n">text</span><span class="o">=</span><span class="s2">"report.pdf"</span><span class="p">)</span>
+</span></code></pre></div>
+</details>
+</div>
+<div class="ez-window ez-gallery__item">
+<p><img alt="IndicatorLabel widget" height="200" loading="lazy" src="../../assets/widgets/indicator-label-light.png#only-light" width="360" />
+<img alt="IndicatorLabel widget" height="200" loading="lazy" src="../../assets/widgets/indicator-label-dark.png#only-dark" width="360" /></p>
+<p><strong><a data-preview="" href="../../api/reference/label/#indicatorlabel"><code>IndicatorLabel</code></a></strong></p>
+<p>Show a status with a colored LED. Signal: <code>statusChanged(str)</code>.</p>
+<details class="example">
+<summary>Code</summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_widgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">IndicatorLabel</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="n">server</span> <span class="o">=</span> <span class="n">IndicatorLabel</span><span class="p">(</span><span class="n">initial_status</span><span class="o">=</span><span class="s2">"online"</span><span class="p">)</span>
+</span></code></pre></div>
+</details>
+</div>
+</div>
+<h3 id="utilities">Utilities<a class="headerlink" href="#utilities" title="Anchor link to this section">&para;</a></h3>
+<div class="ez-gallery">
+<div class="ez-window ez-gallery__item">
+<p><img alt="ToggleSwitch widget" height="200" loading="lazy" src="../../assets/widgets/toggle-switch-light.png#only-light" width="360" />
+<img alt="ToggleSwitch widget" height="200" loading="lazy" src="../../assets/widgets/toggle-switch-dark.png#only-dark" width="360" /></p>
+<p><strong><a data-preview="" href="../../api/reference/misc/#toggleswitch"><code>ToggleSwitch</code></a></strong></p>
+<p>Switch a setting on or off. Signal: <code>toggled(bool)</code>.</p>
+<details class="example">
+<summary>Code</summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_widgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">ToggleSwitch</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="n">notify</span> <span class="o">=</span> <span class="n">ToggleSwitch</span><span class="p">(</span><span class="n">checked</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span></code></pre></div>
+</details>
+</div>
+<div class="ez-window ez-gallery__item">
+<p><img alt="OptionSelector widget" height="200" loading="lazy" src="../../assets/widgets/option-selector-light.png#only-light" width="360" />
+<img alt="OptionSelector widget" height="200" loading="lazy" src="../../assets/widgets/option-selector-dark.png#only-dark" width="360" /></p>
+<p><strong><a data-preview="" href="../../api/reference/misc/#optionselector"><code>OptionSelector</code></a></strong></p>
+<p>Choose one option from a short list. Signal: <code>valueChanged(str)</code>.</p>
+<details class="example">
+<summary>Code</summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_widgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">OptionSelector</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="n">period</span> <span class="o">=</span> <span class="n">OptionSelector</span><span class="p">(</span><span class="n">items</span><span class="o">=</span><span class="p">[</span><span class="s2">"Day"</span><span class="p">,</span> <span class="s2">"Week"</span><span class="p">,</span> <span class="s2">"Month"</span><span class="p">],</span> <span class="n">default_id</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span></code></pre></div>
+</details>
+</div>
+<div class="ez-window ez-gallery__item">
+<p><img alt="DraggableList widget" height="200" loading="lazy" src="../../assets/widgets/draggable-list-light.png#only-light" width="360" />
+<img alt="DraggableList widget" height="200" loading="lazy" src="../../assets/widgets/draggable-list-dark.png#only-dark" width="360" /></p>
+<p><strong><a data-preview="" href="../../api/reference/misc/#draggablelist"><code>DraggableList</code></a></strong></p>
+<p>Let the user reorder or remove items. Signal: <code>orderChanged(list)</code>.</p>
+<details class="example">
+<summary>Code</summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_widgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">DraggableList</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="n">steps</span> <span class="o">=</span> <span class="n">DraggableList</span><span class="p">(</span><span class="n">items</span><span class="o">=</span><span class="p">[</span><span class="s2">"Build"</span><span class="p">,</span> <span class="s2">"Test"</span><span class="p">,</span> <span class="s2">"Publish"</span><span class="p">])</span>
+</span></code></pre></div>
+</details>
+</div>
+<div class="ez-window ez-gallery__item">
+<p><img alt="CircularTimer widget" height="200" loading="lazy" src="../../assets/widgets/circular-timer-light.png#only-light" width="360" />
+<img alt="CircularTimer widget" height="200" loading="lazy" src="../../assets/widgets/circular-timer-dark.png#only-dark" width="360" /></p>
+<p><strong><a data-preview="" href="../../api/reference/misc/#circulartimer"><code>CircularTimer</code></a></strong></p>
+<p>Show a countdown or a repeating cycle. Signal: <code>cycleCompleted()</code>.</p>
+<details class="example">
+<summary>Code</summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_widgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">CircularTimer</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="n">timer</span> <span class="o">=</span> <span class="n">CircularTimer</span><span class="p">(</span><span class="n">duration</span><span class="o">=</span><span class="mi">5000</span><span class="p">,</span> <span class="n">loop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="n">timer</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+</span></code></pre></div>
+</details>
+</div>
+<div class="ez-window ez-gallery__item">
+<p><img alt="NotificationBanner widget" height="200" loading="lazy" src="../../assets/widgets/notification-banner-light.png#only-light" width="360" />
+<img alt="NotificationBanner widget" height="200" loading="lazy" src="../../assets/widgets/notification-banner-dark.png#only-dark" width="360" /></p>
+<p><strong><a data-preview="" href="../../api/reference/misc/#notificationbanner"><code>NotificationBanner</code></a></strong></p>
+<p>Show a temporary message at the top of a window. Signal: <code>dismissed()</code>.</p>
+<details class="example">
+<summary>Code</summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_widgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">NotificationBanner</span><span class="p">,</span> <span class="n">NotificationLevel</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="n">banner</span> <span class="o">=</span> <span class="n">NotificationBanner</span><span class="p">(</span><span class="n">window</span><span class="p">)</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="n">banner</span><span class="o">.</span><span class="n">showNotification</span><span class="p">(</span><span class="s2">"Report exported"</span><span class="p">,</span> <span class="n">NotificationLevel</span><span class="o">.</span><span class="n">SUCCESS</span><span class="p">)</span>
+</span></code></pre></div>
+</details>
+</div>
+<div class="ez-window ez-gallery__item">
+<p><img alt="CollapsibleSection widget" height="200" loading="lazy" src="../../assets/widgets/collapsible-section-light.png#only-light" width="360" />
+<img alt="CollapsibleSection widget" height="200" loading="lazy" src="../../assets/widgets/collapsible-section-dark.png#only-dark" width="360" /></p>
+<p><strong><a data-preview="" href="../../api/reference/misc/#collapsiblesection"><code>CollapsibleSection</code></a></strong></p>
+<p>Hide optional settings behind a header. Signal: <code>expandedChanged(bool)</code>.</p>
+<details class="example">
+<summary>Code</summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">PySide6.QtWidgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">QCheckBox</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_widgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">CollapsibleSection</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="n">options</span> <span class="o">=</span> <span class="n">CollapsibleSection</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">"Advanced options"</span><span class="p">)</span>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="n">options</span><span class="o">.</span><span class="n">setContentWidget</span><span class="p">(</span><span class="n">QCheckBox</span><span class="p">(</span><span class="s2">"Include drafts"</span><span class="p">))</span>
+</span></code></pre></div>
+</details>
+</div>
+<div class="ez-window ez-gallery__item">
+<p><img alt="ToggleIcon widget" height="200" loading="lazy" src="../../assets/widgets/toggle-icon-light.png#only-light" width="360" />
+<img alt="ToggleIcon widget" height="200" loading="lazy" src="../../assets/widgets/toggle-icon-dark.png#only-dark" width="360" /></p>
+<p><strong><a data-preview="" href="../../api/reference/misc/#toggleicon"><code>ToggleIcon</code></a></strong></p>
+<p>Show an expand or collapse arrow. Signal: <code>stateChanged(str)</code>.</p>
+<details class="example">
+<summary>Code</summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_widgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">ToggleIcon</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="n">arrow</span> <span class="o">=</span> <span class="n">ToggleIcon</span><span class="p">(</span><span class="n">initial_state</span><span class="o">=</span><span class="s2">"opened"</span><span class="p">,</span> <span class="n">icon_size</span><span class="o">=</span><span class="mi">32</span><span class="p">)</span>
+</span></code></pre></div>
+</details>
+</div>
+</div>
+<h2 id="prerequisites">🔧 Prerequisites<a class="headerlink" href="#prerequisites" title="Anchor link to this section">&para;</a></h2>
+<ul>
+<li><code>ezqt-widgets</code> installed — see <a data-preview="" href="../../getting-started/">Getting started</a>.</li>
+</ul>
+<h2 id="steps">📝 Steps<a class="headerlink" href="#steps" title="Anchor link to this section">&para;</a></h2>
+<ol>
+<li>Find your need in the first column of the table below.</li>
+<li>Note the widget and the signal you will connect to.</li>
+<li>
+<p>Import the widget from the top-level package:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_widgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">SearchInput</span>
+</span></code></pre></div>
+</li>
+<li>
+<p>Open the linked reference section for its constructor parameters, properties and methods.</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>I need to…</th>
+<th>Widget</th>
+<th>Signal to connect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Let the user pick a date</td>
+<td><a data-preview="" href="../../api/reference/button/#datebutton"><code>DateButton</code></a></td>
+<td><code>dateChanged(QDate)</code></td>
+</tr>
+<tr>
+<td>Show a button with an icon and text</td>
+<td><a data-preview="" href="../../api/reference/button/#iconbutton"><code>IconButton</code></a></td>
+<td><code>clicked()</code></td>
+</tr>
+<tr>
+<td>Show progress on a button during an operation</td>
+<td><a data-preview="" href="../../api/reference/button/#loaderbutton"><code>LoaderButton</code></a></td>
+<td><code>loadingFinished()</code></td>
+</tr>
+<tr>
+<td>Suggest values while the user types</td>
+<td><a data-preview="" href="../../api/reference/input/#autocompleteinput"><code>AutoCompleteInput</code></a></td>
+<td><code>textChanged(str)</code> (Qt)</td>
+</tr>
+<tr>
+<td>Ask for a password and show its strength</td>
+<td><a data-preview="" href="../../api/reference/input/#passwordinput"><code>PasswordInput</code></a></td>
+<td><code>strengthChanged(int)</code></td>
+</tr>
+<tr>
+<td>Run a search and keep a history</td>
+<td><a data-preview="" href="../../api/reference/input/#searchinput"><code>SearchInput</code></a></td>
+<td><code>searchSubmitted(str)</code></td>
+</tr>
+<tr>
+<td>Enter a whole number with − and + buttons</td>
+<td><a data-preview="" href="../../api/reference/input/#spinboxinput"><code>SpinBoxInput</code></a></td>
+<td><code>valueChanged(int)</code></td>
+</tr>
+<tr>
+<td>Pick a file or a folder</td>
+<td><a data-preview="" href="../../api/reference/input/#filepickerinput"><code>FilePickerInput</code></a></td>
+<td><code>fileSelected(str)</code></td>
+</tr>
+<tr>
+<td>Paste spreadsheet cells as clean text</td>
+<td><a data-preview="" href="../../api/reference/input/#tabreplacetextedit"><code>TabReplaceTextEdit</code></a></td>
+<td><code>textChanged()</code> (Qt)</td>
+</tr>
+<tr>
+<td>Toggle a filter tag on and off</td>
+<td><a data-preview="" href="../../api/reference/label/#clickabletaglabel"><code>ClickableTagLabel</code></a></td>
+<td><code>stateChanged(bool)</code></td>
+</tr>
+<tr>
+<td>Show a styled text block or section header</td>
+<td><a data-preview="" href="../../api/reference/label/#framedlabel"><code>FramedLabel</code></a></td>
+<td><code>textChanged(str)</code></td>
+</tr>
+<tr>
+<td>Show an action icon when the mouse is over text</td>
+<td><a data-preview="" href="../../api/reference/label/#hoverlabel"><code>HoverLabel</code></a></td>
+<td><code>hoverIconClicked()</code></td>
+</tr>
+<tr>
+<td>Show a status with a colored LED</td>
+<td><a data-preview="" href="../../api/reference/label/#indicatorlabel"><code>IndicatorLabel</code></a></td>
+<td><code>statusChanged(str)</code></td>
+</tr>
+<tr>
+<td>Switch a setting on or off</td>
+<td><a data-preview="" href="../../api/reference/misc/#toggleswitch"><code>ToggleSwitch</code></a></td>
+<td><code>toggled(bool)</code></td>
+</tr>
+<tr>
+<td>Choose one option from a short list</td>
+<td><a data-preview="" href="../../api/reference/misc/#optionselector"><code>OptionSelector</code></a></td>
+<td><code>valueChanged(str)</code></td>
+</tr>
+<tr>
+<td>Let the user reorder or remove items</td>
+<td><a data-preview="" href="../../api/reference/misc/#draggablelist"><code>DraggableList</code></a></td>
+<td><code>orderChanged(list)</code></td>
+</tr>
+<tr>
+<td>Show a countdown or a repeating cycle</td>
+<td><a data-preview="" href="../../api/reference/misc/#circulartimer"><code>CircularTimer</code></a></td>
+<td><code>cycleCompleted()</code></td>
+</tr>
+<tr>
+<td>Show a temporary message at the top of a window</td>
+<td><a data-preview="" href="../../api/reference/misc/#notificationbanner"><code>NotificationBanner</code></a></td>
+<td><code>dismissed()</code></td>
+</tr>
+<tr>
+<td>Hide optional settings behind a header</td>
+<td><a data-preview="" href="../../api/reference/misc/#collapsiblesection"><code>CollapsibleSection</code></a></td>
+<td><code>expandedChanged(bool)</code></td>
+</tr>
+<tr>
+<td>Show an expand/collapse arrow</td>
+<td><a data-preview="" href="../../api/reference/misc/#toggleicon"><code>ToggleIcon</code></a></td>
+<td><code>stateChanged(str)</code></td>
+</tr>
+<tr>
+<td>Use one icon in both light and dark themes</td>
+<td><a data-preview="" href="../../api/reference/misc/#themeicon"><code>ThemeIcon</code></a></td>
+<td>— (call <code>setTheme()</code>)</td>
+</tr>
+<tr>
+<td>Open a date picker dialog directly</td>
+<td><a data-preview="" href="../../api/reference/button/#datepickerdialog"><code>DatePickerDialog</code></a></td>
+<td><code>accepted()</code> (Qt)</td>
+</tr>
+<tr>
+<td>Display one draggable, removable item</td>
+<td><a data-preview="" href="../../api/reference/misc/#draggableitem"><code>DraggableItem</code></a></td>
+<td><code>itemRemoved(str)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Signals marked "(Qt)" come from the PySide6 base class.</p>
+<h2 id="result">✅ Result<a class="headerlink" href="#result" title="Anchor link to this section">&para;</a></h2>
+<p>You know which widget to create and which signal carries the user's action.</p>
+<h2 id="next-steps">➡️ Next steps<a class="headerlink" href="#next-steps" title="Anchor link to this section">&para;</a></h2>
+<ul>
+<li><a data-preview="" href="../read-input/">Read values from input widgets</a></li>
+<li><a data-preview="" href="../show-feedback/">Show progress and notifications</a></li>
+<li>Try every widget interactively in the <a data-preview="" href="../../examples/">bundled demos</a>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Guides">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Guides
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../read-input/" class="md-footer__link md-footer__link--next" aria-label="Next: Read values from input widgets">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Read values from input widgets
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Neuraaak - <a href="https://github.com/neuraaak/ezqt-widgets/blob/main/LICENSE">MIT License</a>
+
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/neuraaak/ezqt-widgets" target="_blank" rel="noopener" title="GitHub Repository" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://pypi.org/project/ezqt-widgets/" target="_blank" rel="noopener" title="PyPI Package" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.8 200.5c-7.7-30.9-22.3-54.2-53.4-54.2h-40.1v47.4c0 36.8-31.2 67.8-66.8 67.8H172.7c-29.2 0-53.4 25-53.4 54.3v101.8c0 29 25.2 46 53.4 54.3 33.8 9.9 66.3 11.7 106.8 0 26.9-7.8 53.4-23.5 53.4-54.3v-40.7H226.2v-13.6h160.2c31.1 0 42.6-21.7 53.4-54.2 11.2-33.5 10.7-65.7 0-108.6M286.2 444.7a20.4 20.4 0 1 1 0-40.7 20.4 20.4 0 1 1 0 40.7M167.8 248.1h106.8c29.7 0 53.4-24.5 53.4-54.3V91.9c0-29-24.4-50.7-53.4-55.6-35.8-5.9-74.7-5.6-106.8.1-45.2 8-53.4 24.7-53.4 55.6v40.7h106.9v13.6h-147c-31.1 0-58.3 18.7-66.8 54.2-9.8 40.7-10.2 66.1 0 108.6 7.6 31.6 25.7 54.2 56.8 54.2H101v-48.8c0-35.3 30.5-66.4 66.8-66.4m-6.6-183.4a20.4 20.4 0 1 1 0 40.8 20.4 20.4 0 1 1 0-40.8"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["announce.dismiss","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","search.suggest","search.highlight","search.share","content.code.copy","content.code.select","content.code.annotate","content.footnote.tooltips","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      
+      
+        <script src="../../javascripts/vendor/tablesort.min.js"></script>
+      
+        <script src="../../javascripts/vendor/tablesort.number.min.js"></script>
+      
+        <script src="../../javascripts/tablesort.js"></script>
+      
+        <script src="../../javascripts/window-demo.js"></script>
+      
+        <script src="../../javascripts/example-generator.js"></script>
+      
+    
+  </body>
+</html>
