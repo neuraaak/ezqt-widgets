@@ -1,0 +1,145 @@
+/* EzQt Widgets theme: what differs from the other ez* sites (see ez-base.css). */
+
+:root {
+  --ez-primary: #16788a;
+  --ez-secondary: #b0601a;
+  --ez-button: linear-gradient(100deg, #16788a, #b0601a);
+  --ez-terminal-accent: #5cc4d6;
+}
+
+[data-md-color-scheme="slate"] {
+  --ez-primary: #5cc4d6;
+  --ez-secondary: #ffb45c;
+}
+
+/* ---- Hero background ---- */
+
+/* Signals of the widgets, wired to functions, around the title: the last mask
+   keeps them away from the text. */
+.ez-hero::before {
+  --lines:
+    "switch.toggled.connect(save_setting)        search.searchSubmitted.connect(find)        date.dateChanged.connect(reload_day)  \A"
+    "export.clicked.connect(export.startLoading)  period.valueChanged.connect(refresh)   team.valueChanged.connect(update_price)   \A"
+    "steps.orderChanged.connect(save_order)      report.fileSelected.connect(open_report)  tag.stateChanged.connect(filter_rows)   \A"
+    "password.strengthChanged.connect(check)     timer.cycleCompleted.connect(poll)        banner.dismissed.connect(focus_form)    \A"
+    "switch.toggled.connect(save_setting)        search.searchSubmitted.connect(find)        date.dateChanged.connect(reload_day)  \A"
+    "export.clicked.connect(export.startLoading)  period.valueChanged.connect(refresh)   team.valueChanged.connect(update_price)   \A"
+    "steps.orderChanged.connect(save_order)      report.fileSelected.connect(open_report)  tag.stateChanged.connect(filter_rows)   \A"
+    "password.strengthChanged.connect(check)     timer.cycleCompleted.connect(poll)        banner.dismissed.connect(focus_form)    ";
+  color: var(--ez-primary);
+  content: var(--lines);
+  content: var(--lines) / "";
+  font: 0.85rem/2.6 var(--md-code-font-family, monospace);
+  inset: 0.6rem auto auto 50%;
+  mask-image: linear-gradient(100deg, #0005 40%, #000 50%, #0005 60%),
+    radial-gradient(farthest-side, #000 65%, transparent),
+    radial-gradient(22rem 11rem at 50% 66%, #0000 55%, #000);
+  mask-composite: intersect;
+  mask-size: 300% 100%, 100% 100%, 100% 100%;
+  mask-position: 50% 0, 0 0, 0 0;
+  opacity: 0.7;
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: pre;
+  z-index: -1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ez-hero::before {
+    animation: ez-read 9s linear infinite;
+  }
+}
+
+@keyframes ez-read {
+  from { mask-position: 100% 0, 0 0, 0 0; }
+  to { mask-position: 0 0, 0 0, 0 0; }
+}
+
+/* ---- Demo ---- */
+
+@container (min-width: 45rem) {
+  .ez-demo__stage {
+    align-items: start;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+
+  /* The window stays in sight while the script goes on. */
+  .md-typeset .ez-demo__screen {
+    position: sticky;
+    top: 6rem;
+  }
+}
+
+.ez-demo__controls {
+  margin-top: 0.8rem;
+}
+
+.md-typeset .ez-demo__screen {
+  display: grid;
+}
+
+.ez-demo__title {
+  border-bottom: 0.05rem solid var(--ez-line);
+  color: var(--md-default-fg-color--light);
+  font-size: 0.62rem;
+  font-weight: 600;
+  padding: 0.5rem 0.8rem;
+}
+
+/* All pictures share one cell, so that nothing moves between two of them. */
+.ez-frame {
+  grid-area: 2 / 1;
+}
+
+.ez-frame--pending {
+  visibility: hidden;
+}
+
+.md-typeset :is(.ez-frame, .ez-gallery__item) p:has(> img) {
+  line-height: 0;
+  margin: 0;
+}
+
+.md-typeset :is(.ez-frame, .ez-gallery__item) img {
+  height: auto;
+  width: 100%;
+}
+
+::highlight(ez-demo-pending) {
+  color: transparent;
+}
+
+.ez-demo code > span {
+  transition: background-color 0.4s;
+}
+
+.ez-demo code > .ez-demo__line--running {
+  background-color: color-mix(in srgb, var(--ez-primary) 18%, transparent);
+}
+
+/* ---- Widget gallery ---- */
+
+.ez-gallery {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+}
+
+.md-typeset .ez-gallery__item {
+  font-size: 0.7rem;
+}
+
+.md-typeset .ez-gallery__item > :not(p:has(> img)) {
+  margin: 0.6rem 0.8rem;
+}
+
+.md-typeset .ez-gallery__item p:has(> img) {
+  border-bottom: 0.05rem solid var(--ez-line);
+}
+
+/* ---- Example generator ---- */
+
+/* Short choices: several of them fit on a row. */
+.ez-generator__options fieldset {
+  grid-column: auto;
+}

@@ -2,6 +2,15 @@
 
 Find the `ezqt-widgets` class that matches the interface element you need.
 
+## 🖼️ Gallery
+
+These pictures are captured from the real widgets each time this site is built,
+with the theme of the [bundled demos](../examples/index.md). They follow the light
+or dark mode of this page. To run a widget with your own options, use the
+[example generator](../examples/index.md#build-your-own-example).
+
+--8<-- "includes/widget-gallery.md"
+
 ## 🔧 Prerequisites
 
 - `ezqt-widgets` installed — see [Getting started](../getting-started.md).
@@ -41,8 +50,8 @@ Find the `ezqt-widgets` class that matches the interface element you need.
 | Hide optional settings behind a header          | [`CollapsibleSection`](../api/reference/misc.md#collapsiblesection)  | `expandedChanged(bool)` |
 | Show an expand/collapse arrow                   | [`ToggleIcon`](../api/reference/misc.md#toggleicon)                  | `stateChanged(str)`     |
 | Use one icon in both light and dark themes      | [`ThemeIcon`](../api/reference/misc.md#themeicon)                    | — (call `setTheme()`)   |
-| Open a date picker dialog directly | [`DatePickerDialog`](../api/reference/button.md#datepickerdialog) | `accepted()` (Qt) |
-| Display one draggable, removable item | [`DraggableItem`](../api/reference/misc.md#draggableitem) | `itemRemoved(str)` |
+| Open a date picker dialog directly              | [`DatePickerDialog`](../api/reference/button.md#datepickerdialog)    | `accepted()` (Qt)       |
+| Display one draggable, removable item           | [`DraggableItem`](../api/reference/misc.md#draggableitem)            | `itemRemoved(str)`      |
 
 Signals marked "(Qt)" come from the PySide6 base class.
 

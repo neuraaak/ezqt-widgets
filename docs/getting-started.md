@@ -57,6 +57,11 @@ app.exec()
 
 You should see a window with an `IconButton` and a `ToggleSwitch`.
 
+This longer script adds a search field, an option selector, and an export button
+that reports its result in a banner:
+
+--8<-- "includes/window-demo.md"
+
 ## Step 3 — Run the interactive demos
 
 The CLI ships interactive demos for all widget categories.
@@ -80,6 +85,7 @@ You installed `ezqt-widgets` from PyPI, created a minimal window combining an `I
 
 ## ➡️ Next steps
 
+- [Build your own example](examples/index.md#build-your-own-example)
 - [How to style widgets with QSS](guides/configuration.md)
 - [API Reference](api/index.md)
 - [Contributing — set up a dev environment](guides/development.md)

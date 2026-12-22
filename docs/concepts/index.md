@@ -11,4 +11,4 @@ The notions you need to use `ezqt-widgets` well. These pages explain how the wid
 | [Widgets in a Qt application](qt-integration.md) | The `QApplication`, widget ownership, signals, properties and the GUI thread |
 | [Styling and themes](styling.md)                 | What QSS controls, which colors are painted, and how icon themes work        |
 
-Contributors looking for the package structure and design rationale should read [About the architecture](about-architecture.md), listed under **Contributing**.
+Contributors looking for the package structure and design rationale should read [About the architecture](about-architecture.md).
