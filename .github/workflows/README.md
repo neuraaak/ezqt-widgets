@@ -9,7 +9,14 @@ order. The number sorts them in the file tree and documents the cascade.
 02-tag-sync      ← orchestrator: CI gate → tag_action → dispatch 03 (skip → 04)
 03-publish       ← standalone dispatch; build, upload on create (OIDC), then 04
 04-docs          ← build (strict) on PRs; deploy latest / unreleased / none by tag_action
+06-macos         ← macOS tests on PRs; informative, outside the release chain
+07-weekly-audit  ← Monday security scan of main, even without changes
 ```
+
+**CI result** (in `01`) is the only status check to require in the branch
+rules. It fails if a blocking job fails, is cancelled or is skipped. `Security
+scan` is part of it: a known CVE blocks every PR and release until it is
+fixed. Only the macOS tests are left out.
 
 ## The three-state `tag_action`
 
@@ -80,9 +87,9 @@ publication and documentation deployment are remote side effects.
 
 ## Qt and Python compatibility
 
-The test matrix runs Python 3.13 and 3.14. Qt tests and documentation coverage
+The test matrix runs Python 3.13, 3.14 and 3.15 on Ubuntu and Windows. Qt tests and documentation coverage
 run with `QT_QPA_PLATFORM=offscreen`; Linux jobs install the native Qt libraries.
-Each Python version uploads a separate coverage artifact.
+Each OS and Python version uploads a separate coverage artifact.
 
 The PyPI trusted publisher must name `03-publish.yml` and the `pypi` environment.
 Configure it before the first release through this workflow. The package version
