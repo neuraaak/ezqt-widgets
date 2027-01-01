@@ -10,7 +10,7 @@
 [![linter](https://img.shields.io/badge/linter-ruff-orange?style=flat&logo=ruff&logoColor=white&cacheSeconds=900)](https://github.com/astral-sh/ruff)
 [![type checker](https://img.shields.io/badge/type%20checker-ty-orange?style=flat&logo=astral&logoColor=white&cacheSeconds=900)](https://github.com/astral-sh/ty)
 
-![EzQt-Widgets Logo](docs/assets/logo-min.png)
+<img src="docs/assets/logo.svg" alt="EzQt-Widgets logo" width="128">
 
 **EzQt-Widgets** provides ready-made, typed **PySide6** widgets for desktop applications: date pickers, loading buttons, search and password fields, toggle switches, notification banners and more, all usable like standard Qt widgets.
 
